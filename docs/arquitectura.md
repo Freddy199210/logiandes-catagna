@@ -10,6 +10,8 @@ LogiAndes es un operador logístico de distribución B2B y de última milla con 
 
 **Objetivo.** Diseñar una arquitectura inicial sencilla e implementable que (a) mantenga los pedidos disponibles 24/7, (b) reduzca la pérdida de datos de horas a minutos, (c) escale el rastreo sin intervención humana y (d) permita despliegues frecuentes e independientes por servicio.
 
+**Requisito de recuperación del caso.** LogiAndes acepta perder, como máximo, los últimos 5 minutos de datos ante un desastre. Por tanto, el RPO de los datos de negocio debe ser ≤ 5 min en cualquier escenario, incluido un desastre regional.
+
 **Supuestos.** Como el material de la Sesión 1 no detalla todas las cifras, se adoptan estos supuestos, que deberán validarse con el negocio:
 
 - Flota de 350 vehículos que crecerá a unos 1.000 (×3) en 18 meses; cada vehículo envía una posición GPS cada 30 s (≈ 12 mensajes/s hoy, ≈ 35 mensajes/s con la flota triplicada y picos de ≈ 170 mensajes/s cuando muchos vehículos recuperan cobertura a la vez).
@@ -24,7 +26,7 @@ LogiAndes es un operador logístico de distribución B2B y de última milla con 
 
 Los requisitos funcionales principales son: RF-01, registrar y consultar pedidos por portal y API (incluida la integración con el ERP del cliente); RF-02, recibir posiciones GPS y eventos de entrega desde la aplicación del conductor; RF-03, mostrar la posición y el estado de cada envío casi en tiempo real; RF-04, emitir, firmar y enviar al SRI el comprobante electrónico de cada entrega; RF-05, almacenar la prueba de entrega (foto y firma) y los comprobantes; y RF-06, notificar al cliente por correo los cambios de estado.
 
-Las preocupaciones de negocio que guían la arquitectura son: PN-1, los clientes registran pedidos a cualquier hora; PN-2, no volver a perder horas de pedidos; PN-3, la flota se triplicará y hay picos estacionales; PN-4, lanzar funcionalidades antes que la competencia; PN-5, proteger los datos personales de los destinatarios y el certificado de firma electrónica; y PN-6, un presupuesto limitado. Siguiendo a Richards y Ford (2025), cada preocupación se tradujo en características medibles y se priorizaron pocas, porque cada característica adicional agrega complejidad y compite con las demás. La Tabla 1 recoge el resultado.
+Las preocupaciones de negocio que guían la arquitectura son: PN-1, los clientes registran pedidos a cualquier hora; PN-2, no perder más de 5 minutos de datos ante un desastre (hoy se perdieron 6 h); PN-3, la flota se triplicará y hay picos estacionales; PN-4, lanzar funcionalidades antes que la competencia; PN-5, proteger los datos personales de los destinatarios y el certificado de firma electrónica; y PN-6, un presupuesto limitado. Siguiendo a Richards y Ford (2025), cada preocupación se tradujo en características medibles y se priorizaron pocas, porque cada característica adicional agrega complejidad y compite con las demás. La Tabla 1 recoge el resultado.
 
 **Tabla 1.** Características arquitectónicas priorizadas
 
@@ -32,7 +34,7 @@ Las preocupaciones de negocio que guían la arquitectura son: PN-1, los clientes
 | Prioridad | Característica | Origen (necesidad de negocio) | Explícita / implícita | Métrica | Objetivo |
 |---|---|---|---|---|---|
 | 1 | Disponibilidad | PN-1: registro de pedidos 24/7 por portal, API y app | Implícita | Solicitudes exitosas / solicitudes válidas (SLO-01) | ≥ 99,9 % mensual en la API de pedidos |
-| 2 | Recuperabilidad | PN-2: el incidente perdió 6 h de datos y tardó 2 h 30 min en recuperarse | Explícita | RTO y RPO medidos en simulacros de restauración | Base transaccional: RTO ≤ 30 min y RPO ≤ 1 min |
+| 2 | Recuperabilidad | PN-2: pérdida máxima aceptada de 5 min; el incidente perdió 6 h y tardó 2 h 30 min en recuperarse | Explícita | RTO y RPO medidos en simulacros de restauración | Base transaccional: RTO ≤ 30 min; RPO ≤ 1 min (zona) y ≤ 5 min (región) |
 | 3 | Elasticidad | PN-3: hoy escalar el rastreo toma 2 h y depende de un ticket | Explícita | Tiempo desde que la carga supera el umbral hasta que la nueva capacidad atiende, sin intervención humana | ≤ 5 min para pasar de 2 a 6 nodos; retorno automático a 2 |
 | 4 | Desplegabilidad (agilidad) | PN-4: llegar al mercado antes que la competencia | Explícita | Frecuencia de despliegue, tiempo de entrega y tasa de fallo de cambios | ≥ 1 despliegue semanal por servicio; ≤ 1 día; ≤ 15 % |
 | 5 | Rendimiento | PN-1 y PN-4: experiencia de clientes y operadores | Implícita | Latencia p95 en el balanceador (k6 y producción) | p95 < 400 ms en pedidos con 3× la carga nominal |
@@ -58,7 +60,7 @@ La Tabla 2 define, para cada servicio, el indicador (SLI), el objetivo (SLO) en 
 |---|---|---|---|---|---|
 | SLO-01 · API de pedidos | Respuestas no-5xx con latencia < 400 ms / solicitudes válidas (excluye 4xx), medidas en el balanceador | 99,9 % · 30 días | ≈ 43 min/mes | ≤ 30 min | ≤ 1 min |
 | SLO-02 · Rastreo (ingesta) | Posiciones aceptadas (HTTP 202) / posiciones válidas enviadas por la app | 99,5 % · 30 días | ≈ 3 h 36 min/mes | ≤ 15 min | 0 (la app guarda 24 h) |
-| SLO-03 · Rastreo (consulta) | Consultas exitosas cuyo dato tiene ≤ 60 s de antigüedad / consultas válidas | 99,0 % · 30 días | ≈ 7 h 12 min/mes | ≤ 2 h | ≤ 15 min |
+| SLO-03 · Rastreo (consulta) | Consultas exitosas cuyo dato tiene ≤ 60 s de antigüedad / consultas válidas | 99,0 % · 30 días | ≈ 7 h 12 min/mes | ≤ 2 h | ≤ 5 min |
 | SLO-04 · Facturación | Comprobantes autorizados por el SRI en ≤ 30 min desde la entrega / comprobantes emitidos (complementario: 99,9 % en ≤ 24 h) | 98 % · 30 días | 2 % (≈ 1.500 de 75.000 comprobantes/mes) | ≤ 30 min | ≤ 1 min |
 | SLO-05 · Portal | Cargas de página y llamadas del portal no-5xx con p95 < 2 s / solicitudes válidas | 99,5 % · 30 días | ≈ 3 h 36 min/mes | ≤ 15 min | No aplica (sin estado) |
 
@@ -88,13 +90,13 @@ La Tabla 4 fija los objetivos de recuperación de cada almacén según el impact
 <!-- widths: 2.4,4.8,2.3,2.3,4.0 -->
 | Almacén | Impacto en el negocio | Zona: RTO / RPO | Región: RTO / RPO | Mecanismo |
 |---|---|---|---|---|
-| Base transaccional (PostgreSQL 16: pedidos, clientes, facturación) | Perder pedidos implica entregas no realizadas, refacturación y penalidades; el incidente de las 02:00 costó 6 h de datos | ≤ 30 min / ≤ 1 min | ≤ 4 h / ≤ 15 min | Réplica en otra zona por replicación en flujo; archivado continuo del WAL con WAL-G (archive_timeout = 60 s) en S3, replicado a us-east-1 |
-| Datos de rastreo (PostgreSQL 16 + TimescaleDB) | El histórico sirve para reclamos y análisis; la posición en vivo se recupera en < 1 min cuando los vehículos vuelven a reportar | ≤ 2 h / ≤ 15 min | ≤ 8 h / ≤ 1 h | Instantánea diaria + WAL cada 15 min; la cola retiene 4 días y la app guarda 24 h de posiciones |
-| Documentos y objetos (S3: XML/PDF de comprobantes, prueba de entrega) | Obligación tributaria de conservar los comprobantes (7 años, supuesto) y evidencia ante reclamos | ≈ 0 / 0 (S3 replica en ≥ 3 zonas) | ≤ 4 h / ≤ 15 min | Versionado, Object Lock en modo gobernanza para comprobantes y replicación entre regiones con RTC |
+| Base transaccional (PostgreSQL 16: pedidos, clientes, facturación) | Perder pedidos implica entregas no realizadas, refacturación y penalidades; el incidente de las 02:00 costó 6 h de datos | ≤ 30 min / ≤ 1 min | ≤ 4 h / ≤ 5 min | Réplica en otra zona por replicación en flujo; WAL-G archiva el WAL (archive_timeout = 60 s) y los respaldos base directamente en el bucket de us-east-1 |
+| Datos de rastreo (PostgreSQL 16 + TimescaleDB) | El histórico sirve para reclamos y análisis; la posición en vivo se recupera en < 1 min cuando los vehículos vuelven a reportar | ≤ 2 h / ≤ 5 min | ≤ 8 h / ≤ 5 min | Respaldo base diario + WAL cada 5 min (archive_timeout = 300 s) en el bucket de us-east-1; la cola retiene 4 días y la app guarda 24 h de posiciones |
+| Documentos y objetos (S3: XML/PDF de comprobantes, prueba de entrega) | Obligación tributaria de conservar los comprobantes (7 años, supuesto) y evidencia ante reclamos | ≈ 0 / 0 (S3 replica en ≥ 3 zonas) | ≤ 4 h / ≤ 15 min (ver nota) | Versionado, Object Lock en modo gobernanza para comprobantes y replicación entre regiones con RTC |
 
-*Fuente:* elaboración propia. Los RTO y RPO de la Tabla 2 se derivan de esta tabla.
+*Fuente:* elaboración propia. Los RTO y RPO de la Tabla 2 se derivan de esta tabla. Nota: la replicación con RTC garantiza 15 min; los comprobantes se pueden regenerar desde la base de datos y volver a descargar autorizados del SRI, por lo que la pérdida de datos de negocio sigue siendo ≤ 5 min.
 
-Los RTO son coherentes con los presupuestos de error: el RTO zonal de la base transaccional (30 min) cabe en el presupuesto de SLO-01 (43 min), y el de rastreo (2 h) cabe en el de SLO-03 (7 h 12 min). El escenario regional supera cualquier presupuesto mensual; se acepta como evento excepcional y se cubre con la estrategia de respaldo y restauración entre regiones (ADR-0002).
+Los RTO son coherentes con los presupuestos de error: el RTO zonal de la base transaccional (30 min) cabe en el presupuesto de SLO-01 (43 min), y el de rastreo (2 h) cabe en el de SLO-03 (7 h 12 min). El requisito de perder como máximo 5 minutos de datos se cumple en ambos escenarios porque el WAL se archiva directamente en otra región cada 60 s (base transaccional) y cada 300 s (rastreo). El RTO regional supera cualquier presupuesto mensual; se acepta como evento excepcional y se cubre con la estrategia de respaldo y restauración entre regiones (ADR-0002).
 
 ## 4. Vistas de arquitectura (C4)
 
@@ -118,7 +120,7 @@ El diagrama de contexto completa el de referencia con cuatro tipos de usuarios y
 
 <!-- portrait -->
 
-El diagrama de contenedores refleja una arquitectura basada en servicios (ADR-0001) desplegada en una región de AWS con dos zonas de disponibilidad (ADR-0003). El portal es una aplicación de una sola página servida por CloudFront. Un balanceador de aplicaciones enruta por ruta (`/api/pedidos`, `/api/rastreo`) hacia los servicios de pedidos y de rastreo, que corren en contenedores Docker sobre grupos de autoescalado en dos zonas. La ingesta de posiciones responde de inmediato y publica en una cola SQS; un consumidor del mismo servicio las escribe por lotes en la base de rastreo (ADR-0004). El servicio de pedidos publica el evento «pedido entregado» en una cola FIFO con deduplicación, de la que el servicio de facturación toma los comprobantes, los firma y los envía al SRI con reintentos idempotentes. La Tabla 5 resume la redundancia de cada contenedor.
+El diagrama de contenedores refleja una arquitectura basada en servicios (ADR-0001) desplegada en una región de AWS con dos zonas de disponibilidad (ADR-0003). El portal es una aplicación de una sola página servida por CloudFront. Un balanceador de aplicaciones enruta por ruta (`/api/pedidos`, `/api/rastreo`) hacia los servicios de pedidos y de rastreo, que corren en contenedores Docker sobre grupos de autoescalado en dos zonas. La ingesta de posiciones responde de inmediato y publica en una cola SQS; un consumidor del mismo servicio las escribe por lotes en la base de rastreo (ADR-0004). Separar los servicios en procesos y grupos de autoescalado distintos actúa como mamparo (*bulkhead*): un rastreo lento no puede agotar los hilos ni las conexiones del servicio de pedidos, que es el modo de falla identificado en la Sesión 2. El servicio de pedidos publica el evento «pedido entregado» en una cola FIFO con deduplicación, de la que el servicio de facturación toma los comprobantes, los firma y los envía al SRI con reintentos idempotentes. La Tabla 5 resume la redundancia de cada contenedor.
 
 **Tabla 5.** Redundancia y puntos únicos de falla por contenedor
 
@@ -164,9 +166,9 @@ El diagrama de contenedores refleja una arquitectura basada en servicios (ADR-00
 <!-- widths: 1.0,1.9,5.0,1.3,5.0,1.8 -->
 | ID | Pilar | Hallazgo | Riesgo | Acción de mejora | Tarea |
 |---|---|---|---|---|---|
-| R-01 | Fiabilidad | La base transaccional solo tiene un respaldo nocturno, sin réplica ni copia fuera del sitio; el RPO real fue de 6 h | Alto | Réplica en otra zona + WAL-G continuo a S3 con replicación a us-east-1 | Tareas 3 y 4 |
+| R-01 | Fiabilidad | La base transaccional solo tiene un respaldo nocturno, sin réplica ni copia fuera del sitio; el RPO real fue de 6 h | Alto | Réplica en otra zona + WAL-G continuo a un bucket en us-east-1 (RPO ≤ 5 min ante desastre) | Tareas 3 y 4 |
 | R-02 | Fiabilidad | El rastreo escala a mano mediante un ticket de 2 h; la ingesta escribe directamente en la base | Alto | Grupo de autoescalado (2 a 6) según la profundidad de la cola SQS; ingesta asíncrona | Tarea 2 |
-| R-03 | Fiabilidad | La base de rastreo es una instancia única (punto único de falla) | Medio | Réplica en otra zona; mientras tanto, respaldos cada 15 min y RTO de 2 h | Tarea 3 |
+| R-03 | Fiabilidad | La base de rastreo es una instancia única (punto único de falla) | Medio | Réplica en otra zona; mientras tanto, WAL cada 5 min y RTO de 2 h | Tarea 3 |
 | R-04 | Fiabilidad | Nunca se ha probado una restauración ni un simulacro de desastre | Alto | Simulacro mensual de restauración a un punto en el tiempo; prueba de caos que apague la primaria | Tarea 4 y PF |
 | R-05 | Fiabilidad | La conmutación de la base transaccional es manual y consume el 70 % del presupuesto de SLO-01 | Medio | Runbook probado y luego Patroni con etcd en 3 nodos | Tarea 3 |
 | R-06 | Seguridad | Servidores con SSH abierto a Internet y acceso con contraseña | Alto | SSM Session Manager, sin puerto 22 público; llaves por persona y registro de sesiones | Tarea 2 |
@@ -212,7 +214,7 @@ Cada decisión estructural del diagrama de contenedores está respaldada por un 
 
 ## 7. Conclusiones y próximos pasos
 
-La arquitectura propuesta responde a los tres fallos que motivaron el proyecto. La réplica y el WAL continuo bajan el RPO de 6 h a ≤ 1 min. El rastreo desacoplado por cola pasa de un escalado manual de 2 h a uno automático en ≤ 5 min. Los despliegues independientes por servicio sostienen el objetivo de llegar al mercado antes que la competencia. Los objetivos se mantuvieron realistas: cada SLO quedó por debajo de la disponibilidad compuesta de sus dependencias, y el de rastreo se fijó en 99,0 % hasta eliminar el punto único de falla de su base. La Tabla 9 muestra la trazabilidad entre las prioridades, los objetivos, los riesgos y las decisiones.
+La arquitectura propuesta responde a los tres fallos que motivaron el proyecto. La réplica y el WAL continuo bajan el RPO de 6 h a ≤ 1 min ante la falla de una zona y a ≤ 5 min ante un desastre regional, lo que cumple la pérdida máxima aceptada por el negocio. El rastreo desacoplado por cola pasa de un escalado manual de 2 h a uno automático en ≤ 5 min. Los despliegues independientes por servicio sostienen el objetivo de llegar al mercado antes que la competencia. Los objetivos se mantuvieron realistas: cada SLO quedó por debajo de la disponibilidad compuesta de sus dependencias, y el de rastreo se fijó en 99,0 % hasta eliminar el punto único de falla de su base. La Tabla 9 muestra la trazabilidad entre las prioridades, los objetivos, los riesgos y las decisiones.
 
 **Tabla 9.** Trazabilidad entre características, objetivos, riesgos y decisiones
 

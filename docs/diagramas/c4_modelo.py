@@ -62,6 +62,7 @@ class Relacion:
     dy: float = 0.0
     doble: bool = False
     ancho: int = 0  # columnas de la etiqueta (0 = valor por defecto)
+    curva: float = 0.0  # curvatura de la flecha (0 = recta)
 
 
 # ----------------------------------------------------------------------------
@@ -112,16 +113,16 @@ E = {
                  "Esquemas pedidos y facturacion. Primaria + réplica.",
                  "PostgreSQL 16, EC2", "redundante", "Réplica 2 zonas"),
         Elemento("bd_rastreo", "bd", "Base de rastreo",
-                 "Serie temporal de posiciones. Respaldo cada 15 min.",
+                 "Serie temporal de posiciones. WAL cada 5 min a us-east-1.",
                  "PostgreSQL 16 + TimescaleDB", "spof", "SPOF"),
         Elemento("objetos", "bd", "Almacén de objetos",
-                 "XML/PDF de comprobantes, fotos de entrega y WAL. Versionado + Object Lock.",
+                 "XML/PDF de comprobantes y fotos de entrega. Versionado + Object Lock.",
                  "Amazon S3", "redundante", "≥ 3 zonas"),
         Elemento("observabilidad", "contenedor", "Observabilidad",
                  "Métricas de SLI, registros y alertas por tasa de consumo.",
                  "Prometheus, Grafana, Loki", "spof", "SPOF (fuera de ruta crítica)"),
         Elemento("respaldo", "bd", "Bucket de respaldos (DR)",
-                 "Copia de WAL, respaldos y objetos para desastre regional.",
+                 "WAL y respaldos de ambas bases y réplica de objetos para desastre regional.",
                  "Amazon S3, us-east-1", "redundante", "Otra región"),
     ]
 }
@@ -159,8 +160,8 @@ R_CONTENEDORES = [
     Relacion("facturacion", "objetos", "Guarda XML/PDF", "HTTPS", t=0.5, dx=4.5),
     Relacion("facturacion", "sri", "Autoriza comprobantes", "SOAP/HTTPS vía NAT", t=0.5, dy=-3.2, ancho=12),
     Relacion("facturacion", "correo", "Envía comprobantes", "API SES/HTTPS", t=0.45, dx=-1.5, dy=1.2, ancho=12),
-    Relacion("bd_trans", "objetos", "Archiva WAL (WAL-G)", "HTTPS", t=0.5, dy=2.0),
-    Relacion("objetos", "respaldo", "Replica (CRR + RTC)", "HTTPS", t=0.5, dy=2.0),
+    Relacion("bd_trans", "respaldo", "Archiva WAL cada 60 s y respaldos (WAL-G)", "HTTPS", t=0.5, dy=-1.0, curva=0.32, ancho=22),
+    Relacion("objetos", "respaldo", "Replica objetos (CRR + RTC)", "HTTPS", t=0.5, dy=2.2, ancho=14),
 ]
 
 # Posiciones (centro x, centro y, ancho, alto) en unidades del lienzo
@@ -289,10 +290,18 @@ def dibujar_relacion(ax, r: Relacion, pos: dict, esc: dict):
     p1 = _borde_punto(a, (b[0], b[1]))
     p2 = _borde_punto(b, (a[0], a[1]))
     estilo = "<|-|>" if r.doble else "-|>"
+    if r.curva:  # sale por abajo y entra por la izquierda, rodeando los elementos intermedios
+        p1 = (a[0] + a[2] * 0.25, a[1] - a[3] / 2)
+        p2 = (b[0] - b[2] / 2, b[1] - b[3] * 0.3)
     ax.add_patch(FancyArrowPatch(p1, p2, arrowstyle=estilo, mutation_scale=esc["flecha"], color="#555555",
-                                 lw=0.9, ls=(0, (5, 2)), zorder=2, shrinkA=1, shrinkB=1))
+                                 lw=0.9, ls=(0, (5, 2)), zorder=2, shrinkA=1, shrinkB=1,
+                                 connectionstyle=f"arc3,rad={r.curva}"))
     mx = p1[0] + (p2[0] - p1[0]) * r.t + r.dx
     my = p1[1] + (p2[1] - p1[1]) * r.t + r.dy
+    if r.curva:  # punto medio de la curva cuadrática
+        dxl, dyl = p2[0] - p1[0], p2[1] - p1[1]
+        mx = (p1[0] + p2[0]) / 2 + r.curva * dyl / 2 + r.dx
+        my = (p1[1] + p2[1]) / 2 - r.curva * dxl / 2 + r.dy
     etiqueta = "\n".join(textwrap.wrap(r.proposito, r.ancho or esc["etq"]))
     if r.protocolo:
         etiqueta += f"\n[{r.protocolo}]"
@@ -367,7 +376,7 @@ def diagrama_contenedores(salida: Path):
     ax.add_patch(Rectangle((123.8, 8.5), 19.4, 16.5, facecolor="none", edgecolor="#7a7a7a", lw=0.9, ls=(0, (6, 3)), zorder=0))
     ax.text(124.3, 24.6, "Región us-east-1 (solo DR)", fontsize=5.6, va="top", color="#333")
     # Nota de la NAT
-    ax.text(88, 6.5, "Puerta NAT única para la salida a Internet (llamada al SRI):\npunto único de falla aceptado por costo (R-13, ADR-0003);\nla cola FIFO y los reintentos absorben el corte.",
+    ax.text(66, 6.5, "Puerta NAT única para la salida a Internet (llamada al SRI):\npunto único de falla aceptado por costo (R-13, ADR-0003);\nla cola FIFO y los reintentos absorben el corte.",
             ha="center", va="center", fontsize=5.6, color="#222", zorder=5,
             bbox=dict(boxstyle="round,pad=0.4", facecolor="#FFF4F4", edgecolor=ROJO, lw=1.6, ls=(0, (4, 2))))
     for r in R_CONTENEDORES:

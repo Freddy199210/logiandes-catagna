@@ -54,16 +54,16 @@ workspace "LogiAndes" "Arquitectura inicial de la plataforma en la nube de LogiA
             bd_trans = container "Base transaccional" "Esquemas pedidos y facturacion. Primaria + réplica." "PostgreSQL 16, EC2" {
                 tags "Base de datos" "Redundante"
             }
-            bd_rastreo = container "Base de rastreo" "Serie temporal de posiciones. Respaldo cada 15 min." "PostgreSQL 16 + TimescaleDB" {
+            bd_rastreo = container "Base de rastreo" "Serie temporal de posiciones. WAL cada 5 min a us-east-1." "PostgreSQL 16 + TimescaleDB" {
                 tags "Base de datos" "SPOF"
             }
-            objetos = container "Almacén de objetos" "XML/PDF de comprobantes, fotos de entrega y WAL. Versionado + Object Lock." "Amazon S3" {
+            objetos = container "Almacén de objetos" "XML/PDF de comprobantes y fotos de entrega. Versionado + Object Lock." "Amazon S3" {
                 tags "Base de datos" "Redundante"
             }
             observabilidad = container "Observabilidad" "Métricas de SLI, registros y alertas por tasa de consumo." "Prometheus, Grafana, Loki" {
                 tags "SPOF"
             }
-            respaldo = container "Bucket de respaldos (DR)" "Copia de WAL, respaldos y objetos para desastre regional." "Amazon S3, us-east-1" {
+            respaldo = container "Bucket de respaldos (DR)" "WAL y respaldos de ambas bases y réplica de objetos para desastre regional." "Amazon S3, us-east-1" {
                 tags "Base de datos" "Redundante"
             }
         }
@@ -91,8 +91,8 @@ workspace "LogiAndes" "Arquitectura inicial de la plataforma en la nube de LogiA
         logiandes.facturacion -> logiandes.objetos "Guarda XML/PDF" "HTTPS"
         logiandes.facturacion -> sri "Autoriza comprobantes" "SOAP/HTTPS vía NAT"
         logiandes.facturacion -> correo "Envía comprobantes" "API SES/HTTPS"
-        logiandes.bd_trans -> logiandes.objetos "Archiva WAL (WAL-G)" "HTTPS"
-        logiandes.objetos -> logiandes.respaldo "Replica (CRR + RTC)" "HTTPS"
+        logiandes.bd_trans -> logiandes.respaldo "Archiva WAL cada 60 s y respaldos (WAL-G)" "HTTPS"
+        logiandes.objetos -> logiandes.respaldo "Replica objetos (CRR + RTC)" "HTTPS"
     }
 
     views {

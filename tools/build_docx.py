@@ -178,6 +178,14 @@ class Constructor:
             tipo = OxmlElement("w:type")
             sp.insert(0, tipo)
         tipo.set(qn("w:val"), "nextPage")
+        self.saltos = getattr(self, "saltos", 0) + 1
+        tp = sp.find(qn("w:titlePg"))  # solo la primera sección (la portada) va sin número
+        if tp is not None and self.saltos > 1:
+            sp.remove(tp)
+        if self.saltos > 1:
+            tpf = self.sectpr_final.find(qn("w:titlePg"))
+            if tpf is not None:
+                self.sectpr_final.remove(tpf)
         p = self.doc.add_paragraph()
         formato_parrafo(p, despues=0, interlineado=1.0)
         p.paragraph_format.space_after = Pt(0)

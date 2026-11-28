@@ -96,7 +96,7 @@ Se usó la lista de verificación de la Guía de laboratorio 1, alineada con los
 
 | ID | Pilar | Hallazgo | Riesgo | Acción de mejora | Tarea en que se aborda |
 |---|---|---|---|---|---|
-| R-01 | Fiabilidad | Respaldo nocturno sin réplica ni copia fuera del sitio (RPO real de 6 h) | Alto | Réplica en otra zona + WAL-G continuo a S3 con copia en us-east-1 | Tareas 3 y 4 |
+| R-01 | Fiabilidad | Respaldo nocturno sin réplica ni copia fuera del sitio (RPO real de 6 h) | Alto | Réplica en otra zona + WAL-G continuo a un bucket en us-east-1 | Tareas 3 y 4 |
 | R-02 | Fiabilidad | Escalado manual del rastreo mediante un ticket de 2 h | Alto | Autoescalado de 2 a 6 nodos por la profundidad de la cola | Tarea 2 |
 | R-03 | Fiabilidad | Base de rastreo de instancia única | Medio | Réplica en otra zona | Tarea 3 |
 | R-04 | Fiabilidad | Sin pruebas de restauración ni simulacros | Alto | Simulacro mensual y prueba de caos | Tarea 4 y PF |
