@@ -1,0 +1,46 @@
+# ADR-0002: Elegir la estrategia de recuperación ante desastres por servicio
+
+Estado: Aceptado      Fecha: 2026-11-28
+
+## Contexto
+
+En el último incidente el respaldo consistente más reciente era de las 02:00, el desastre ocurrió a las 08:00 y el servicio volvió a las 10:30: RPO efectivo de 6 h y RTO de 2 h 30 min. Los objetivos fijados en la Sección 3 son:
+
+- Base transaccional: RTO ≤ 30 min y RPO ≤ 1 min ante la falla de una zona; RTO ≤ 4 h y RPO ≤ 15 min ante un desastre regional.
+- Datos de rastreo: RTO ≤ 2 h y RPO ≤ 15 min (zona); RTO ≤ 8 h y RPO ≤ 1 h (región).
+- Objetos: RPO 0 ante la falla de una zona; RTO ≤ 4 h y RPO ≤ 15 min ante un desastre regional o un borrado accidental.
+
+El RTO zonal de la base transaccional debe caber en el presupuesto de error de SLO-01 (≈ 43 min/mes). El presupuesto es limitado (≤ USD 600/mes) y la solución debe implementarse en las Tareas 3 y 4.
+
+## Alternativas consideradas
+
+1. **Solo respaldo y restauración** (respaldo diario y restauración en otra zona). Ventajas: el más barato y simple. Desventajas: es la situación actual mejorada; el RPO seguiría en horas y el RTO superaría 30 min. No cumple los objetivos de la base transaccional.
+2. **Pilot light en us-east-1**: base replicada en la segunda región y cómputo apagado, listo para encenderse. Ventajas: RTO regional < 1 h. Desventajas: réplica entre regiones permanente, con costo y complejidad de red, para un evento poco probable; además mantiene datos personales vivos fuera de la región principal.
+3. **Warm standby multirregión**: una copia reducida de todo el sistema activa en la segunda región. Ventajas: RTO regional de minutos. Desventajas: casi duplica el costo y la operación.
+4. **Activo-activo multirregión**. Ventajas: RTO y RPO cercanos a cero. Desventajas: exige replicación multimaestro y resolver conflictos; muy por encima de la necesidad y del presupuesto.
+5. **Estrategia combinada por servicio** (la elegida): réplica en caliente dentro de la región y respaldo y restauración entre regiones.
+
+## Decisión
+
+Adoptaremos una estrategia diferenciada por servicio:
+
+- **Base transaccional (pedidos y facturación):** réplica en caliente dentro de la región. Una réplica en la otra zona recibe la replicación en flujo de PostgreSQL. WAL-G archiva el WAL de forma continua (`archive_timeout = 60 s`) y toma un respaldo base diario en S3. Al principio la conmutación será manual, mediante un runbook probado, y luego automática con Patroni (R-05).
+- **Datos de rastreo:** respaldo y restauración frecuentes. Instantánea diaria más WAL cada 15 min en S3. Las posiciones aún no procesadas quedan a salvo en la cola SQS (retención de 4 días) y en la aplicación móvil (24 h).
+- **Objetos:** S3 con versionado, Object Lock en modo gobernanza para los comprobantes y replicación entre regiones a us-east-1 con RTC (15 min).
+- **Desastre regional:** respaldo y restauración en us-east-1 a partir de los respaldos y el WAL replicados, con la infraestructura recreada por OpenTofu (ADR-0003).
+- **Servicios sin estado y portal:** redespliegue desde las imágenes versionadas y el código de infraestructura.
+
+## Consecuencias
+
+(+) El RPO de la base transaccional baja de 6 h a ≤ 1 min, y el RTO zonal a ≤ 30 min.
+(+) El costo adicional se limita a una réplica y al almacenamiento de respaldos; no hay cómputo activo en una segunda región.
+(+) Los respaldos inmutables protegen también contra borrados accidentales y ransomware.
+(−) Un desastre regional costará hasta 4 h de servicio, más que el presupuesto mensual de SLO-01; se acepta como evento excepcional.
+(−) La replicación asíncrona puede perder hasta unos segundos de transacciones al conmutar; es coherente con el RPO ≤ 1 min.
+(−) La conmutación manual consume cerca del 70 % del presupuesto de error de SLO-01; su automatización es prioritaria.
+
+## Cumplimiento
+
+- Simulacro mensual: restauración a un punto en el tiempo en un entorno aislado, midiendo el RTO y el RPO reales y registrándolos frente al objetivo.
+- Prueba de caos trimestral: detener la instancia primaria (o simular la caída de una zona) y verificar la conmutación en ≤ 30 min sin romper SLO-01.
+- Funciones de aptitud continuas (alertas en Prometheus): retraso de replicación < 60 s, último WAL archivado hace < 2 min y último respaldo base hace < 26 h.

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+~$*
+.DS_Store
+Thumbs.db
+# estado y secretos de IaC (nunca en Git)
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
