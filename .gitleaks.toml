@@ -1,0 +1,8 @@
+# Reglas por defecto de gitleaks; solo se excluyen los directorios de trabajo
+# locales de OpenTofu (binarios de proveedores), que nunca se versionan.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Directorios .terraform locales (excluidos por .gitignore)"
+paths = ['''(^|/|\\)\.terraform(/|\\)''']

@@ -1,0 +1,4 @@
+# Copie como bootstrap.tfvars (excluido por .gitignore).
+region          = "us-east-2"
+email_alertas   = "su-correo@ejemplo.com"
+presupuesto_usd = 10

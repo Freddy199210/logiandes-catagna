@@ -3,8 +3,28 @@ __pycache__/
 ~$*
 .DS_Store
 Thumbs.db
-# estado y secretos de IaC (nunca en Git)
+
+# OpenTofu / Terraform: estado, planes, variables reales y directorios de trabajo (nunca en Git)
 *.tfstate
 *.tfstate.*
+*.tflock
 .terraform/
+*.tfplan
+tfplan*
 *.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+
+# Claves y credenciales
+*.pem
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+*_ed25519
+.env
+.env.*
+credentials

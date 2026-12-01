@@ -1,0 +1,53 @@
+Pruebas de acceso - 2026-11-28 16:18:56 -05:00
+Bastion: 3.15.168.113   Nodo probado: nodo-a-1 (10.0.10.152)
+
+### 1. Acceso con llave al bastión (usuario deploy) - debe funcionar
+PS> ssh -o UserKnownHostsFile=%USERPROFILE%\AppData\Local\Temp\logiandes_known_hosts -o StrictHostKeyChecking=accept-new -o ConnectTimeout=8 -o BatchMode=yes -i %USERPROFILE%\.ssh\logiandes_ed25519 deploy@3.15.168.113 hostname; whoami
+Warning: Permanently added '3.15.168.113' (ED25519) to the list of known hosts.
+ip-10-0-0-25
+deploy
+(código de salida: 0)
+
+### 2. Acceso por contraseña al bastión - debe ser rechazado
+PS> ssh -o UserKnownHostsFile=%USERPROFILE%\AppData\Local\Temp\logiandes_known_hosts -o ConnectTimeout=8 -o PreferredAuthentications=password,keyboard-interactive -o PubkeyAuthentication=no -o BatchMode=yes deploy@3.15.168.113
+deploy@3.15.168.113: Permission denied (publickey).
+(código de salida: 255)
+
+### 3. Acceso como root con llave al bastión - debe ser rechazado
+PS> ssh -o UserKnownHostsFile=%USERPROFILE%\AppData\Local\Temp\logiandes_known_hosts -o StrictHostKeyChecking=accept-new -o ConnectTimeout=8 -o BatchMode=yes -i %USERPROFILE%\.ssh\logiandes_ed25519 root@3.15.168.113 whoami
+root@3.15.168.113: Permission denied (publickey).
+(código de salida: 255)
+
+### 4. Acceso a un nodo de aplicación vía bastión (ProxyJump) - debe funcionar
+PS> ssh -o UserKnownHostsFile=%USERPROFILE%\AppData\Local\Temp\logiandes_known_hosts -o StrictHostKeyChecking=accept-new -o ConnectTimeout=8 -o BatchMode=yes -i %USERPROFILE%\.ssh\logiandes_ed25519 -o ProxyCommand=ssh -i %USERPROFILE%\.ssh\logiandes_ed25519 -o UserKnownHostsFile=%USERPROFILE%\AppData\Local\Temp\logiandes_known_hosts -o StrictHostKeyChecking=accept-new -o BatchMode=yes -W %h:%p deploy@3.15.168.113 deploy@10.0.10.152 hostname; whoami; sudo sshd -T | grep -Ei '^(passwordauthentication|kbdinteractiveauthentication|permitrootlogin|pubkeyauthentication|allowusers) '
+Warning: Permanently added '10.0.10.152' (ED25519) to the list of known hosts.
+ip-10-0-10-152
+deploy
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+allowusers deploy
+(código de salida: 0)
+
+### 5. Acceso por contraseña a un nodo vía bastión - debe ser rechazado
+PS> ssh -o UserKnownHostsFile=%USERPROFILE%\AppData\Local\Temp\logiandes_known_hosts -o ConnectTimeout=8 -o ProxyCommand=ssh -i %USERPROFILE%\.ssh\logiandes_ed25519 -o UserKnownHostsFile=%USERPROFILE%\AppData\Local\Temp\logiandes_known_hosts -o StrictHostKeyChecking=accept-new -o BatchMode=yes -W %h:%p deploy@3.15.168.113 -o PreferredAuthentications=password,keyboard-interactive -o PubkeyAuthentication=no -o BatchMode=yes deploy@10.0.10.152
+deploy@10.0.10.152: Permission denied (publickey).
+(código de salida: 255)
+
+### 6. Acceso como root a un nodo vía bastión - debe ser rechazado
+PS> ssh -o UserKnownHostsFile=%USERPROFILE%\AppData\Local\Temp\logiandes_known_hosts -o StrictHostKeyChecking=accept-new -o ConnectTimeout=8 -o BatchMode=yes -i %USERPROFILE%\.ssh\logiandes_ed25519 -o ProxyCommand=ssh -i %USERPROFILE%\.ssh\logiandes_ed25519 -o UserKnownHostsFile=%USERPROFILE%\AppData\Local\Temp\logiandes_known_hosts -o StrictHostKeyChecking=accept-new -o BatchMode=yes -W %h:%p deploy@3.15.168.113 root@10.0.10.152 whoami
+root@10.0.10.152: Permission denied (publickey).
+(código de salida: 255)
+
+### 7. Puertos que deben estar cerrados desde Internet
+3.15.168.113:80 -> cerrado / filtrado
+3.15.168.113:8080 -> cerrado / filtrado
+3.15.168.113:3389 -> cerrado / filtrado
+logiandes-dev-alb-1691258200.us-east-2.elb.amazonaws.com:22 -> cerrado / filtrado
+logiandes-dev-alb-1691258200.us-east-2.elb.amazonaws.com:8080 -> cerrado / filtrado
+logiandes-dev-alb-1691258200.us-east-2.elb.amazonaws.com:5432 -> cerrado / filtrado
+
+### 8. Puertos que deben estar abiertos
+logiandes-dev-alb-1691258200.us-east-2.elb.amazonaws.com:80 -> abierto
+3.15.168.113:22 -> abierto

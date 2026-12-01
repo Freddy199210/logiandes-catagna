@@ -1,0 +1,17 @@
+Validación de calidad del código - 2026-11-28 16:20:13 -05:00
+
+== tofu version
+OpenTofu v1.13.10
+on windows_amd64
+
+== tofu fmt -check -recursive (infra/)
+código de salida: 0 (0 = sin diferencias de formato)
+
+== tofu validate (envs/dev)
+Success! The configuration is valid.
+código de salida: 0
+
+== tflint --recursive (preset recommended + reglas de documentación, tipos y estructura)
+TFLint version 0.66.0
++ ruleset.terraform (0.17.0-bundled)
+código de salida: 0 (0 = sin hallazgos)

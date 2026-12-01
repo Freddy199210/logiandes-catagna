@@ -1,0 +1,39 @@
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Modifying... [id=sgr-0ef4dfab23c1e961f]
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Modifications complete after 1s [id=sgr-0ef4dfab23c1e961f]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+bastion_ip_publica = "3.15.168.113"
+lb_dns = "logiandes-dev-alb-1691258200.us-east-2.elb.amazonaws.com"
+lb_url = "http://logiandes-dev-alb-1691258200.us-east-2.elb.amazonaws.com/"
+nodos = {
+  "nodo-a-1" = {
+    "id" = "i-04340039188d9218e"
+    "ip_privada" = "10.0.10.152"
+    "zona" = "us-east-2a"
+  }
+  "nodo-b-1" = {
+    "id" = "i-0995b238bf59cdb93"
+    "ip_privada" = "10.0.11.80"
+    "zona" = "us-east-2b"
+  }
+}
+ssh_ejemplo = "ssh -i ~/.ssh/logiandes_ed25519 -J deploy@3.15.168.113 deploy@<ip_privada_del_nodo>"
+subredes = {
+  "app" = {
+    "us-east-2a" = "10.0.10.0/24"
+    "us-east-2b" = "10.0.11.0/24"
+  }
+  "datos" = {
+    "us-east-2a" = "10.0.20.0/24"
+    "us-east-2b" = "10.0.21.0/24"
+  }
+  "publica" = {
+    "us-east-2a" = "10.0.0.0/24"
+    "us-east-2b" = "10.0.1.0/24"
+  }
+}
+target_group_arn = "arn:aws:elasticloadbalancing:us-east-2:<cuenta>:targetgroup/logiandes-dev-tg-app/70591b99ab8678c7"
+tiempo_retiro_esperado_s = 20

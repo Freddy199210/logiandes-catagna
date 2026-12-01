@@ -1,0 +1,134 @@
+module.network.aws_vpc.this: Creating...
+module.network.aws_vpc.this: Creation complete after 4s [id=vpc-0d3e0f463c2b4f9a5]
+module.network.aws_route_table.app: Creating...
+module.network.aws_internet_gateway.this: Creating...
+module.network.aws_route_table.publica: Creating...
+module.network.aws_security_group.alb: Creating...
+module.network.aws_subnet.app["us-east-2b"]: Creating...
+module.network.aws_route_table.datos: Creating...
+module.network.aws_subnet.publica["us-east-2a"]: Creating...
+module.network.aws_security_group.bastion: Creating...
+module.network.aws_security_group.app: Creating...
+module.network.aws_security_group.datos: Creating...
+module.network.aws_route_table.app: Creation complete after 1s [id=rtb-032928669e99f379e]
+module.network.aws_subnet.datos["us-east-2b"]: Creating...
+module.network.aws_route_table.publica: Creation complete after 1s [id=rtb-07b0251e28640b4c9]
+module.network.aws_subnet.app["us-east-2a"]: Creating...
+module.network.aws_internet_gateway.this: Creation complete after 1s [id=igw-033c3513d672289ee]
+module.network.aws_subnet.datos["us-east-2a"]: Creating...
+module.network.aws_subnet.publica["us-east-2a"]: Creation complete after 1s [id=subnet-0d7566427a4f063e3]
+module.network.aws_subnet.publica["us-east-2b"]: Creating...
+module.network.aws_route_table.datos: Creation complete after 1s [id=rtb-08f4181d375043135]
+module.network.aws_route.publica_internet: Creating...
+module.network.aws_subnet.app["us-east-2a"]: Creation complete after 1s [id=subnet-0ec7d86a7fddcb7a6]
+module.compute.aws_lb_target_group.app: Creating...
+module.network.aws_subnet.datos["us-east-2b"]: Creation complete after 1s [id=subnet-082ca32347c000fb7]
+module.network.aws_subnet.datos["us-east-2a"]: Creation complete after 1s [id=subnet-0588f759688fddbc2]
+module.network.aws_route_table_association.datos["us-east-2b"]: Creating...
+module.network.aws_route_table_association.datos["us-east-2a"]: Creating...
+module.network.aws_subnet.publica["us-east-2b"]: Creation complete after 1s [id=subnet-0ae5a34aeff2e05ce]
+module.network.aws_route_table_association.publica["us-east-2b"]: Creating...
+module.network.aws_route.publica_internet: Creation complete after 1s [id=r-rtb-07b0251e28640b4c91080289494]
+module.network.aws_route_table_association.publica["us-east-2a"]: Creating...
+module.network.aws_security_group.bastion: Creation complete after 3s [id=sg-0a458de5d47a0b422]
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Creating...
+module.network.aws_route_table_association.datos["us-east-2a"]: Creation complete after 1s [id=rtbassoc-03eb01348a2b9c4a9]
+module.network.aws_route_table_association.publica["us-east-2b"]: Creation complete after 1s [id=rtbassoc-083fce523213b4a5b]
+module.network.aws_security_group.app: Creation complete after 3s [id=sg-07c781505c9ee663e]
+module.network.aws_route_table_association.datos["us-east-2b"]: Creation complete after 1s [id=rtbassoc-0a673d447b88ef3a7]
+module.network.aws_vpc_security_group_egress_rule.bastion_a_app: Creating...
+module.network.aws_vpc_security_group_ingress_rule.app_ssh_desde_bastion: Creating...
+module.network.aws_security_group.datos: Creation complete after 3s [id=sg-0d90f5265d2ebb692]
+module.network.aws_vpc_security_group_egress_rule.app_a_datos: Creating...
+module.network.aws_security_group.alb: Creation complete after 3s [id=sg-0d850cf1eb967c73a]
+module.network.aws_vpc_security_group_ingress_rule.app_desde_alb: Creating...
+module.network.aws_vpc_security_group_egress_rule.alb_a_app: Creating...
+module.network.aws_vpc_security_group_ingress_rule.alb_web["443"]: Creating...
+module.network.aws_subnet.app["us-east-2b"]: Creation complete after 3s [id=subnet-07f2d4c14ac5e35f2]
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Creation complete after 0s [id=sgr-0ef4dfab23c1e961f]
+module.network.aws_route_table_association.app["us-east-2b"]: Creating...
+module.network.aws_vpc_security_group_ingress_rule.alb_web["80"]: Creating...
+module.network.aws_route_table_association.publica["us-east-2a"]: Creation complete after 1s [id=rtbassoc-0e39b4227a96995e4]
+module.network.aws_vpc_security_group_ingress_rule.datos_desde_app["us-east-2b"]: Creating...
+module.network.aws_vpc_security_group_ingress_rule.app_ssh_desde_bastion: Creation complete after 0s [id=sgr-05fa94cb9abcd1a3e]
+module.network.aws_route_table_association.app["us-east-2a"]: Creating...
+module.network.aws_vpc_security_group_egress_rule.bastion_a_app: Creation complete after 0s [id=sgr-013bbf87edc17762b]
+module.network.aws_vpc_security_group_ingress_rule.datos_desde_app["us-east-2a"]: Creating...
+module.network.aws_vpc_security_group_ingress_rule.app_desde_alb: Creation complete after 0s [id=sgr-09c30850b00483290]
+module.network.aws_vpc_security_group_ingress_rule.alb_web["443"]: Creation complete after 0s [id=sgr-082611808ca957726]
+module.compute.aws_lb.this: Creating...
+module.compute.aws_instance.bastion: Creating...
+module.network.aws_vpc_security_group_egress_rule.app_a_datos: Creation complete after 1s [id=sgr-044014cc0b48ba316]
+module.network.aws_vpc_security_group_egress_rule.alb_a_app: Creation complete after 1s [id=sgr-0fffb53efa14b662a]
+module.compute.aws_instance.app["nodo-a-1"]: Creating...
+module.compute.aws_instance.app["nodo-b-1"]: Creating...
+module.network.aws_vpc_security_group_ingress_rule.alb_web["80"]: Creation complete after 1s [id=sgr-022118300daed3cdd]
+module.network.aws_vpc_security_group_ingress_rule.datos_desde_app["us-east-2b"]: Creation complete after 1s [id=sgr-02a2150ffbdd9b370]
+module.network.aws_vpc_security_group_ingress_rule.datos_desde_app["us-east-2a"]: Creation complete after 1s [id=sgr-0d7e3c14d16587371]
+module.network.aws_route_table_association.app["us-east-2b"]: Creation complete after 1s [id=rtbassoc-0ed2c2ea26f512ae5]
+module.network.aws_route_table_association.app["us-east-2a"]: Creation complete after 1s [id=rtbassoc-0bc1864e5155a6cf0]
+module.compute.aws_lb_target_group.app: Creation complete after 3s [id=arn:aws:elasticloadbalancing:us-east-2:<cuenta>:targetgroup/logiandes-dev-tg-app/70591b99ab8678c7]
+module.compute.aws_lb.this: Still creating... [10s elapsed]
+module.compute.aws_instance.bastion: Still creating... [10s elapsed]
+module.compute.aws_instance.app["nodo-a-1"]: Still creating... [10s elapsed]
+module.compute.aws_instance.app["nodo-b-1"]: Still creating... [10s elapsed]
+module.compute.aws_instance.app["nodo-b-1"]: Creation complete after 13s [id=i-0c978c5ee43ac2bd3]
+module.compute.aws_instance.bastion: Creation complete after 15s [id=i-0811bf810308bac5b]
+module.compute.aws_instance.app["nodo-a-1"]: Creation complete after 14s [id=i-04340039188d9218e]
+module.compute.aws_lb_target_group_attachment.app["nodo-a-1"]: Creating...
+module.compute.aws_lb_target_group_attachment.app["nodo-b-1"]: Creating...
+module.compute.aws_lb_target_group_attachment.app["nodo-b-1"]: Creation complete after 0s [id=arn:aws:elasticloadbalancing:us-east-2:<cuenta>:targetgroup/logiandes-dev-tg-app/70591b99ab8678c7,i-0c978c5ee43ac2bd3,8080]
+module.compute.aws_lb_target_group_attachment.app["nodo-a-1"]: Creation complete after 0s [id=arn:aws:elasticloadbalancing:us-east-2:<cuenta>:targetgroup/logiandes-dev-tg-app/70591b99ab8678c7,i-04340039188d9218e,8080]
+module.compute.aws_lb.this: Still creating... [20s elapsed]
+module.compute.aws_lb.this: Still creating... [30s elapsed]
+module.compute.aws_lb.this: Still creating... [40s elapsed]
+module.compute.aws_lb.this: Still creating... [50s elapsed]
+module.compute.aws_lb.this: Still creating... [1m0s elapsed]
+module.compute.aws_lb.this: Still creating... [1m10s elapsed]
+module.compute.aws_lb.this: Still creating... [1m20s elapsed]
+module.compute.aws_lb.this: Still creating... [1m30s elapsed]
+module.compute.aws_lb.this: Still creating... [1m40s elapsed]
+module.compute.aws_lb.this: Still creating... [1m50s elapsed]
+module.compute.aws_lb.this: Still creating... [2m0s elapsed]
+module.compute.aws_lb.this: Still creating... [2m10s elapsed]
+module.compute.aws_lb.this: Still creating... [2m20s elapsed]
+module.compute.aws_lb.this: Creation complete after 2m25s [id=arn:aws:elasticloadbalancing:us-east-2:<cuenta>:loadbalancer/app/logiandes-dev-alb/c98fce5238dc7cda]
+module.compute.aws_lb_listener.http: Creating...
+module.compute.aws_lb_listener.http: Creation complete after 0s [id=arn:aws:elasticloadbalancing:us-east-2:<cuenta>:listener/app/logiandes-dev-alb/c98fce5238dc7cda/947ff1ffabf878f1]
+
+Apply complete! Resources: 40 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+bastion_ip_publica = "3.15.168.113"
+lb_dns = "logiandes-dev-alb-1691258200.us-east-2.elb.amazonaws.com"
+lb_url = "http://logiandes-dev-alb-1691258200.us-east-2.elb.amazonaws.com/"
+nodos = {
+  "nodo-a-1" = {
+    "id" = "i-04340039188d9218e"
+    "ip_privada" = "10.0.10.152"
+    "zona" = "us-east-2a"
+  }
+  "nodo-b-1" = {
+    "id" = "i-0c978c5ee43ac2bd3"
+    "ip_privada" = "10.0.11.223"
+    "zona" = "us-east-2b"
+  }
+}
+ssh_ejemplo = "ssh -i ~/.ssh/logiandes_ed25519 -J deploy@3.15.168.113 deploy@<ip_privada_del_nodo>"
+subredes = {
+  "app" = {
+    "us-east-2a" = "10.0.10.0/24"
+    "us-east-2b" = "10.0.11.0/24"
+  }
+  "datos" = {
+    "us-east-2a" = "10.0.20.0/24"
+    "us-east-2b" = "10.0.21.0/24"
+  }
+  "publica" = {
+    "us-east-2a" = "10.0.0.0/24"
+    "us-east-2b" = "10.0.1.0/24"
+  }
+}
+target_group_arn = "arn:aws:elasticloadbalancing:us-east-2:<cuenta>:targetgroup/logiandes-dev-tg-app/70591b99ab8678c7"
+tiempo_retiro_esperado_s = 20

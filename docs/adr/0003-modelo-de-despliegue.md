@@ -1,6 +1,6 @@
 # ADR-0003: Desplegar en nube pública AWS (sa-east-1) en dos zonas de disponibilidad
 
-Estado: Aceptado      Fecha: 2026-11-28
+Estado: Aceptado, con la actualización de la Tarea 2 al final      Fecha: 2026-11-28
 
 ## Contexto
 
@@ -32,3 +32,22 @@ Desplegaremos en la región **sa-east-1** de AWS, en dos zonas de disponibilidad
 - Política como código sobre el `plan` de OpenTofu (checkov o conftest) en cada *pull request*: solo se permiten las regiones sa-east-1 y us-east-1, el cifrado debe estar activo en EBS, S3 y respaldos, y ningún grupo de seguridad puede abrir el puerto 22 a 0.0.0.0/0.
 - Prueba de caos de zona: detener todas las instancias de una zona y comprobar que SLO-01 se mantiene.
 - Revisión anual con el delegado de protección de datos del registro de transferencias internacionales.
+
+## Actualización (Tarea 2, 2026-11-28): lo que cambió al implementar
+
+La implementación de la red y el cómputo con OpenTofu obligó a ajustar cuatro puntos. La decisión de fondo (nube pública AWS, dos zonas, infraestructura como código con estado remoto) se mantiene.
+
+| Punto | Decisión original | Implementación (entorno dev) | Motivo |
+|---|---|---|---|
+| Región | sa-east-1 (São Paulo) | **us-east-2 (Ohio)**, zonas us-east-2a y us-east-2b | La cuenta del curso pertenece a una organización de AWS cuya política de control de servicios (SCP) deniega toda acción fuera de us-east-2 (`AccessDenied ... explicit deny in a service control policy` en sa-east-1 y us-east-1). |
+| Red | VPC 10.20.0.0/16 | VPC **10.0.0.0/16**: públicas 10.0.0-1.0/24, aplicación 10.0.10-11.0/24, datos 10.0.20-21.0/24 | Direccionamiento indicado en el enunciado de la Tarea 2. Se crea una subred de cada tipo por zona, porque el balanceador exige dos subredes públicas y la base replicada de la Tarea 3 necesita dos subredes de datos. |
+| Acceso administrativo | SSM Session Manager, sin SSH público | **Bastión** con SSH solo por llave y solo desde la IP del administrador (/32); los nodos aceptan SSH únicamente desde el bastión | Requisito de la Tarea 2. SSM Session Manager se mantiene como objetivo para producción (R-06). |
+| Salida a Internet | Una puerta NAT | **Sin NAT en dev** (`habilitar_nat = false`); los nodos no tienen salida a Internet | Ahorro de costo y menor superficie de ataque: el servicio de prueba solo usa Python 3 de la imagen base. La NAT queda disponible con una variable. |
+
+**Consecuencias de la actualización.**
+
+(−) Ohio aleja los datos de la región sudamericana elegida y los ubica en EE. UU., lo que exige las garantías de transferencia internacional de la LOPDP. Como la región es una variable de OpenTofu (`region`), el entorno se puede recrear en sa-east-1 sin cambiar los módulos cuando la cuenta lo permita.
+(−) La región de recuperación us-east-1 del ADR-0002 tampoco está permitida en esta cuenta. La copia de respaldos entre regiones se revisará en la Tarea 3.
+(+) Sin NAT, el costo del entorno dev se reduce al balanceador, tres instancias t3.micro y las IP públicas, y se destruye con `tofu destroy` al terminar cada sesión.
+
+**Cumplimiento.** `tofu validate`, `tflint` y gitleaks en cada cambio; la prueba de falla de un nodo (`infra/scripts/prueba-falla.ps1`) como función de aptitud de alta disponibilidad.

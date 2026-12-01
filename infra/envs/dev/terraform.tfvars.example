@@ -1,0 +1,10 @@
+# Copie este archivo como terraform.tfvars (excluido por .gitignore) y complete los valores.
+# La frase de cifrado del estado NO va aquí: se entrega con la variable de entorno TF_VAR_state_passphrase.
+
+region              = "us-east-2"
+bucket_estado       = "logiandes-catagna-tfstate-<id-de-cuenta>" # salida de infra/bootstrap
+admin_cidr          = "203.0.113.10/32"                         # su IP pública (curl https://checkip.amazonaws.com)
+ssh_public_key_path = "~/.ssh/logiandes_ed25519.pub"
+nodos_por_zona      = 1
+tipo_instancia      = "t3.micro"
+habilitar_nat       = false

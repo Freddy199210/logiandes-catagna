@@ -1,0 +1,105 @@
+data.aws_availability_zones.disponibles: Reading...
+module.compute.data.aws_ssm_parameter.ubuntu: Reading...
+module.network.aws_vpc.this: Refreshing state... [id=vpc-0d3e0f463c2b4f9a5]
+module.compute.data.aws_ssm_parameter.ubuntu: Read complete after 0s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+data.aws_availability_zones.disponibles: Read complete after 0s [id=us-east-2]
+module.network.aws_subnet.publica["us-east-2b"]: Refreshing state... [id=subnet-0ae5a34aeff2e05ce]
+module.network.aws_route_table.app: Refreshing state... [id=rtb-032928669e99f379e]
+module.network.aws_subnet.app["us-east-2a"]: Refreshing state... [id=subnet-0ec7d86a7fddcb7a6]
+module.network.aws_subnet.publica["us-east-2a"]: Refreshing state... [id=subnet-0d7566427a4f063e3]
+module.network.aws_subnet.app["us-east-2b"]: Refreshing state... [id=subnet-07f2d4c14ac5e35f2]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-033c3513d672289ee]
+module.network.aws_route_table.datos: Refreshing state... [id=rtb-08f4181d375043135]
+module.network.aws_security_group.app: Refreshing state... [id=sg-07c781505c9ee663e]
+module.network.aws_route_table.publica: Refreshing state... [id=rtb-07b0251e28640b4c9]
+module.network.aws_security_group.alb: Refreshing state... [id=sg-0d850cf1eb967c73a]
+module.network.aws_security_group.datos: Refreshing state... [id=sg-0d90f5265d2ebb692]
+module.network.aws_security_group.bastion: Refreshing state... [id=sg-0a458de5d47a0b422]
+module.network.aws_subnet.datos["us-east-2a"]: Refreshing state... [id=subnet-0588f759688fddbc2]
+module.network.aws_subnet.datos["us-east-2b"]: Refreshing state... [id=subnet-082ca32347c000fb7]
+module.compute.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:<cuenta>:targetgroup/logiandes-dev-tg-app/70591b99ab8678c7]
+module.network.aws_route_table_association.app["us-east-2a"]: Refreshing state... [id=rtbassoc-0bc1864e5155a6cf0]
+module.network.aws_route_table_association.app["us-east-2b"]: Refreshing state... [id=rtbassoc-0ed2c2ea26f512ae5]
+module.network.aws_route.publica_internet: Refreshing state... [id=r-rtb-07b0251e28640b4c91080289494]
+module.network.aws_route_table_association.publica["us-east-2b"]: Refreshing state... [id=rtbassoc-083fce523213b4a5b]
+module.network.aws_route_table_association.publica["us-east-2a"]: Refreshing state... [id=rtbassoc-0e39b4227a96995e4]
+module.network.aws_vpc_security_group_egress_rule.bastion_a_app: Refreshing state... [id=sgr-013bbf87edc17762b]
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Refreshing state... [id=sgr-0ef4dfab23c1e961f]
+module.network.aws_vpc_security_group_ingress_rule.app_ssh_desde_bastion: Refreshing state... [id=sgr-05fa94cb9abcd1a3e]
+module.network.aws_vpc_security_group_ingress_rule.app_desde_alb: Refreshing state... [id=sgr-09c30850b00483290]
+module.network.aws_vpc_security_group_egress_rule.alb_a_app: Refreshing state... [id=sgr-0fffb53efa14b662a]
+module.network.aws_vpc_security_group_ingress_rule.alb_web["443"]: Refreshing state... [id=sgr-082611808ca957726]
+module.network.aws_vpc_security_group_ingress_rule.alb_web["80"]: Refreshing state... [id=sgr-022118300daed3cdd]
+module.network.aws_vpc_security_group_egress_rule.app_a_datos: Refreshing state... [id=sgr-044014cc0b48ba316]
+module.network.aws_vpc_security_group_ingress_rule.datos_desde_app["us-east-2a"]: Refreshing state... [id=sgr-0d7e3c14d16587371]
+module.network.aws_vpc_security_group_ingress_rule.datos_desde_app["us-east-2b"]: Refreshing state... [id=sgr-02a2150ffbdd9b370]
+module.network.aws_route_table_association.datos["us-east-2a"]: Refreshing state... [id=rtbassoc-03eb01348a2b9c4a9]
+module.network.aws_route_table_association.datos["us-east-2b"]: Refreshing state... [id=rtbassoc-0a673d447b88ef3a7]
+module.compute.aws_instance.bastion: Refreshing state... [id=i-0811bf810308bac5b]
+module.compute.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:<cuenta>:loadbalancer/app/logiandes-dev-alb/c98fce5238dc7cda]
+module.compute.module.nodo["nodo-b-1"].aws_instance.this: Refreshing state... [id=i-0995b238bf59cdb93]
+module.compute.module.nodo["nodo-a-1"].aws_instance.this: Refreshing state... [id=i-04340039188d9218e]
+module.compute.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:<cuenta>:listener/app/logiandes-dev-alb/c98fce5238dc7cda/947ff1ffabf878f1]
+module.compute.module.nodo["nodo-b-1"].aws_lb_target_group_attachment.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:<cuenta>:targetgroup/logiandes-dev-tg-app/70591b99ab8678c7,i-0995b238bf59cdb93,8080]
+module.compute.module.nodo["nodo-a-1"].aws_lb_target_group_attachment.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:<cuenta>:targetgroup/logiandes-dev-tg-app/70591b99ab8678c7,i-04340039188d9218e,8080]
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place (current -> planned)
+
+OpenTofu will perform the following actions:
+
+  # module.network.aws_vpc_security_group_ingress_rule.bastion_ssh will be updated in-place
+  ~ resource "aws_vpc_security_group_ingress_rule" "bastion_ssh" {
+      ~ cidr_ipv4              = "<IP-admin>/32" -> "<IP-admin>/32"
+        id                     = "sgr-0ef4dfab23c1e961f"
+        # (9 unchanged attributes hidden)
+    }
+
+  # module.compute.aws_instance.app["nodo-a-1"] has moved to module.compute.module.nodo["nodo-a-1"].aws_instance.this
+    resource "aws_instance" "this" {
+        id                                   = "i-04340039188d9218e"
+        tags                                 = {
+            "Name" = "logiandes-dev-nodo-a-1"
+            "Rol"  = "app"
+            "Zona" = "us-east-2a"
+        }
+        # (30 unchanged attributes hidden)
+
+        # (9 unchanged blocks hidden)
+    }
+
+  # module.compute.aws_lb_target_group_attachment.app["nodo-a-1"] has moved to module.compute.module.nodo["nodo-a-1"].aws_lb_target_group_attachment.this
+    resource "aws_lb_target_group_attachment" "this" {
+        id               = "arn:aws:elasticloadbalancing:us-east-2:<cuenta>:targetgroup/logiandes-dev-tg-app/70591b99ab8678c7,i-04340039188d9218e,8080"
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.compute.aws_instance.app["nodo-b-1"] has moved to module.compute.module.nodo["nodo-b-1"].aws_instance.this
+    resource "aws_instance" "this" {
+        id                                   = "i-0995b238bf59cdb93"
+        tags                                 = {
+            "Name" = "logiandes-dev-nodo-b-1"
+            "Rol"  = "app"
+            "Zona" = "us-east-2b"
+        }
+        # (30 unchanged attributes hidden)
+
+        # (9 unchanged blocks hidden)
+    }
+
+  # module.compute.aws_lb_target_group_attachment.app["nodo-b-1"] has moved to module.compute.module.nodo["nodo-b-1"].aws_lb_target_group_attachment.this
+    resource "aws_lb_target_group_attachment" "this" {
+        id               = "arn:aws:elasticloadbalancing:us-east-2:<cuenta>:targetgroup/logiandes-dev-tg-app/70591b99ab8678c7,i-0995b238bf59cdb93,8080"
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    tofu apply "tfplan"
+Releasing state lock. This may take a few moments...

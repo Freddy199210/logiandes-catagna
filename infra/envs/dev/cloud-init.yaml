@@ -1,0 +1,103 @@
+#cloud-config
+# LogiAndes - ${nodo} (rol: ${rol}, zona: ${zona})
+# Plantilla procesada por templatefile() en el módulo compute.
+
+# Endurecimiento: sin contraseñas, sin root, solo el usuario deploy con llave
+ssh_pwauth: false
+disable_root: true
+package_update: false
+package_upgrade: false
+
+users:
+  - name: deploy
+    gecos: Administrador LogiAndes
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-logiandes.conf
+    owner: root:root
+    permissions: "0644"
+    content: |
+      # Aplicado por cloud-init (Tarea 2 - LogiAndes)
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers deploy
+      MaxAuthTries 3
+      X11Forwarding no
+%{ if rol == "app" }
+  - path: /opt/logiandes/servicio.py
+    owner: root:root
+    permissions: "0755"
+    content: |
+      #!/usr/bin/env python3
+      """Servicio HTTP de prueba: /healthz para el balanceador y / identifica el nodo."""
+      import json
+      import socket
+      from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+      NODO = "${nodo}"
+      ZONA = "${zona}"
+
+
+      class Manejador(BaseHTTPRequestHandler):
+          def _enviar(self, codigo, cuerpo, tipo="text/plain; charset=utf-8"):
+              datos = cuerpo.encode("utf-8")
+              self.send_response(codigo)
+              self.send_header("Content-Type", tipo)
+              self.send_header("Content-Length", str(len(datos)))
+              self.send_header("X-Nodo", NODO)
+              self.send_header("Cache-Control", "no-store")
+              self.end_headers()
+              self.wfile.write(datos)
+
+          def do_GET(self):
+              if self.path == "/healthz":
+                  self._enviar(200, "ok " + NODO + "\n")
+              elif self.path == "/":
+                  cuerpo = {"servicio": "logiandes-prueba", "nodo": NODO, "zona": ZONA, "host": socket.gethostname()}
+                  self._enviar(200, json.dumps(cuerpo) + "\n", "application/json")
+              else:
+                  self._enviar(404, "no encontrado\n")
+
+          def log_message(self, *args):
+              pass
+
+
+      ThreadingHTTPServer(("0.0.0.0", ${puerto}), Manejador).serve_forever()
+
+  - path: /etc/systemd/system/logiandes-app.service
+    owner: root:root
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Servicio de prueba LogiAndes (${nodo})
+      After=network-online.target
+      Wants=network-online.target
+
+      [Service]
+      ExecStart=/usr/bin/python3 /opt/logiandes/servicio.py
+      DynamicUser=yes
+      NoNewPrivileges=yes
+      ProtectSystem=strict
+      ProtectHome=yes
+      PrivateTmp=yes
+      Restart=always
+      RestartSec=2
+
+      [Install]
+      WantedBy=multi-user.target
+%{ endif }
+
+runcmd:
+  - [systemctl, restart, ssh]
+%{ if rol == "app" }
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, logiandes-app.service]
+%{ endif }

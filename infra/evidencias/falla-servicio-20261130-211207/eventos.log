@@ -1,0 +1,9 @@
+21:12:22 Inicio prueba modo=servicio nodo=nodo-a-1 id=i-04340039188d9218e lb=logiandes-dev-alb-1691258200.us-east-2.elb.amazonaws.com
+21:12:24 Línea base de 30 s
+21:12:54 FALLA: se detiene el servicio HTTP de nodo-a-1 (10.0.10.152) vía bastión
+21:12:58 Servicio detenido
+21:12:58 Se mantiene la falla 60 s con el monitor activo
+21:13:58 RECUPERACIÓN: se reinicia el servicio
+21:14:19 Nodo nodo-a-1 (i-04340039188d9218e) en estado: healthy
+21:14:19 Observación posterior de 30 s
+21:14:49 Fin. Evidencias en logiandes-catagna\infra\evidencias\falla-servicio-20261130-211207

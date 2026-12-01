@@ -395,6 +395,29 @@ def preparar_caratula(doc: Document, repo: str):
     poner(pr, "Repositorio Git:", " " + repo)
 
 
+CARATULA_T2 = {
+    "tarea": "TAREA 2",
+    "titulo": "Infraestructura base de LogiAndes como código: red segmentada, cómputo redundante y acceso endurecido",
+    "curso": " Arquitectura de Soluciones en la Nube",
+    "semana": "Semana 2 | Entregable 2 del proyecto integrador",
+    "organizacion": " LogiAndes (caso del curso)",
+    "fecha": " 30 de noviembre de 2026",
+}
+
+
+def construir_informe(plantilla: Path, salida: Path, repo: str, md_ruta: Path, caratula: dict):
+    """Informe autocontenido: carátula + Markdown (los anexos van dentro del propio Markdown)."""
+    CARATULA.update(caratula)
+    doc = Document(str(plantilla))
+    preparar_caratula(doc, repo)
+    c = Constructor(doc, md_ruta.parent)
+    md = md_ruta.read_text(encoding="utf-8").split("<!-- docx:start -->", 1)[1]
+    c.markdown(md)
+    doc.core_properties.title = CARATULA["titulo"]
+    doc.core_properties.author = "Freddy Catagña"
+    doc.save(str(salida))
+    print(f"Word generado: {salida}")
+
 def construir(plantilla: Path, salida: Path, repo: str):
     doc = Document(str(plantilla))
     preparar_caratula(doc, repo)
@@ -439,7 +462,7 @@ try {{
   $paginas = $d.ComputeStatistics(2)
   $r = $d.Content
   $f = $r.Find
-  $null = $f.Execute('Anexo A. Registros')
+  $null = $f.Execute('Anexo A.')
   $anexo = $r.Information(3)
   $d.Close()
   Write-Output "Paginas totales: $paginas; el Anexo A empieza en la pagina $anexo"
@@ -456,7 +479,11 @@ if __name__ == "__main__":
     ap.add_argument("--salida", required=True, type=Path)
     ap.add_argument("--repo", required=True)
     ap.add_argument("--pdf", action="store_true")
+    ap.add_argument("--entregable", type=int, default=1, help="1: documento de arquitectura; 2: informe de la Tarea 2")
     a = ap.parse_args()
-    construir(a.plantilla, a.salida.resolve(), a.repo)
+    if a.entregable == 2:
+        construir_informe(a.plantilla, a.salida.resolve(), a.repo + " (etiqueta entregable-2)", DOCS / "informe-tarea2.md", CARATULA_T2)
+    else:
+        construir(a.plantilla, a.salida.resolve(), a.repo)
     if a.pdf:
         exportar_pdf(a.salida.resolve())

@@ -1,0 +1,23 @@
+== 10 solicitudes a http://logiandes-dev-alb-1691258200.us-east-2.elb.amazonaws.com/
+15:58:21 {"servicio": "logiandes-prueba", "nodo": "nodo-a-1", "zona": "us-east-2a", "host": "ip-10-0-10-152"}
+15:58:21 {"servicio": "logiandes-prueba", "nodo": "nodo-b-1", "zona": "us-east-2b", "host": "ip-10-0-11-223"}
+15:58:22 {"servicio": "logiandes-prueba", "nodo": "nodo-a-1", "zona": "us-east-2a", "host": "ip-10-0-10-152"}
+15:58:22 {"servicio": "logiandes-prueba", "nodo": "nodo-b-1", "zona": "us-east-2b", "host": "ip-10-0-11-223"}
+15:58:22 {"servicio": "logiandes-prueba", "nodo": "nodo-a-1", "zona": "us-east-2a", "host": "ip-10-0-10-152"}
+15:58:23 {"servicio": "logiandes-prueba", "nodo": "nodo-b-1", "zona": "us-east-2b", "host": "ip-10-0-11-223"}
+15:58:23 {"servicio": "logiandes-prueba", "nodo": "nodo-b-1", "zona": "us-east-2b", "host": "ip-10-0-11-223"}
+15:58:23 {"servicio": "logiandes-prueba", "nodo": "nodo-a-1", "zona": "us-east-2a", "host": "ip-10-0-10-152"}
+15:58:24 {"servicio": "logiandes-prueba", "nodo": "nodo-b-1", "zona": "us-east-2b", "host": "ip-10-0-11-223"}
+15:58:24 {"servicio": "logiandes-prueba", "nodo": "nodo-a-1", "zona": "us-east-2a", "host": "ip-10-0-10-152"}
+
+== /healthz
+HTTP/1.1 200 OK
+Date: Sat, 28 Nov 2026 20:58:24 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 12
+Connection: keep-alive
+Server: BaseHTTP/0.6 Python/3.12.3
+X-Nodo: nodo-a-1
+Cache-Control: no-store
+
+ok nodo-a-1

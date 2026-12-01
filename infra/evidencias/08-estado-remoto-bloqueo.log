@@ -1,0 +1,45 @@
+== Objetos del bucket de estado (antes)
+dev/infra.tfstate	93795	2026-11-28T20:58:05+00:00
+
+== Objetos del bucket mientras la operación A mantiene el bloqueo
+dev/infra.tfstate	93795	2026-11-28T20:58:05+00:00
+dev/infra.tfstate.tflock	249	2026-11-28T21:03:45+00:00
+
+== Operación B concurrente: tofu plan -lock-timeout=0s (debe fallar por bloqueo)
+
+Error: Error acquiring the state lock
+
+Error message: operation error S3: PutObject, https response error
+StatusCode: 412, RequestID: 099YVEKMVCY7ZVWR, HostID:
+9QxE4iW8llSPgTa6AE8/X+6XTOi/sdZIgZKjSHjVMVgSn2lJNxm9Ww6hxqxNfx9q7nHfD0JnYn13gC7TXC0rbdGSjbZR0OSl,
+api error PreconditionFailed: At least one of the pre-conditions you
+specified did not hold
+Lock Info:
+  ID:        9b669a40-ed02-a8b2-7c6d-ed046136f26d
+  Path:      logiandes-catagna-tfstate-<cuenta>/dev/infra.tfstate
+  Operation: OperationTypePlan
+  Who:       <operador>@<equipo>
+  Version:   1.13.10
+  Created:   2026-11-28 21:03:44.2776914 +0000 UTC
+  Info:      
+
+
+OpenTofu acquires a state lock to protect the state from being written
+by multiple users at the same time. Please resolve the issue above and try
+again. For most commands, you can disable locking with the "-lock=false"
+flag, but this is not recommended.
+(código de salida: 1)
+
+== Resultado de la operación A (terminó normalmente y liberó el bloqueo)
+No changes. Your infrastructure matches the configuration.
+
+== Objetos del bucket después (el .tflock desaparece al liberar)
+dev/infra.tfstate	93795	2026-11-28T20:58:05+00:00
+
+== Versionado y cifrado del bucket
+Enabled
+AES256
+
+== Primeros 400 caracteres del estado en S3 (cifrado por OpenTofu con AES-GCM)
+{"serial":2,"lineage":"822ad80a-9670-25da-d4a9-4174aeabde5d","meta":{"key_provider.pbkdf2.clave":"eyJzYWx0IjoiSStEdDNLalJqL2ZTUGVaUXFKZS9Lb2k0SkZEejhmS1hQbVZLMW9ybS9OZz0iLCJpdGVyYXRpb25zIjo2MDAwMDAsImhhc2hfZnVuY3Rpb24iOiJzaGE1MTIiLCJrZXlfbGVuZ3RoIjozMn0="},"encrypted_data":"DMuMOzK7AFrybzdIOwjDFcl5ErnehXED6RSm/4TdeV0cG2NW8V1FRAqtGqmknXiXUFxsgJjYu8HDouQYrsSzegS7xL01K+O/x5n1tVG1Z3Q4am4TGne5wDOMHzYtp
+¿Contiene texto plano de recursos ('aws_instance')? False
