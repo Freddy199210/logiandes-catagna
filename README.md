@@ -6,6 +6,7 @@ Documento vivo de la arquitectura en la nube de **LogiAndes**, operador logísti
 |---|---|---|---|
 | 1.0 | 2026-11-28 | Tarea 1: arquitectura inicial y revisión Well-Architected | — |
 | 2.0 | 2026-11-30 | Tarea 2: infraestructura base como código (red, cómputo redundante, acceso endurecido) | `entregable-2` |
+| 3.0 | 2026-12-03 | Tarea 3: capa de datos replicada (Patroni + etcd), respaldo continuo con pgBackRest, conmutación y PITR medidos | `entregable-3` |
 
 ## Cómo navegar el repositorio
 
@@ -16,13 +17,16 @@ logiandes-catagna/
 │   ├── arquitectura.md                # documento de arquitectura (Tarea 1)
 │   ├── revision-well-architected.md   # revisión Well-Architected y registro de riesgos
 │   ├── informe-tarea2.md              # fuente del informe técnico de la Tarea 2
+│   ├── informe-tarea3.md              # fuente del informe técnico de la Tarea 3
 │   ├── diagramas/                     # C4 como código (c4_modelo.py -> workspace.dsl) y red de la Tarea 2 (red_dev.py)
-│   └── adr/                           # ADR 0001 a 0004 (el 0003 incluye la actualización de la Tarea 2)
+│   └── adr/                           # ADR 0001 a 0005 (0005: modo de replicación, Tarea 3)
+├── data/                              # Tarea 3: Patroni, etcd, pgBackRest, HAProxy, pruebas y evidencias
 ├── infra/
 │   ├── bootstrap/                     # bucket del estado remoto y alerta de presupuesto (se ejecuta una vez)
 │   ├── modules/
 │   │   ├── network/                   # VPC, subredes pública/aplicación/datos por zona, rutas y grupos de seguridad
-│   │   └── compute/                   # nodos de aplicación (for_each por zona), bastión y balanceador con health checks
+│   │   ├── compute/                   # nodos de aplicación (for_each por zona), bastión (y NAT temporal) y balanceador
+│   │   └── datos/                     # Tarea 3: miembros Patroni/etcd, nodo de restauración, bucket, IAM, PKI y secretos
 │   ├── envs/dev/                      # backend.tf, main.tf, variables, salidas, cloud-init.yaml, terraform.tfvars.example
 │   ├── scripts/                       # sesion.ps1, monitor.ps1/.sh, prueba-falla.ps1, pruebas-acceso.ps1
 │   └── evidencias/                    # salidas de validate, tflint, gitleaks, plan, apply y pruebas
@@ -55,12 +59,18 @@ tofu destroy
 
 El estado se guarda en S3 con bloqueo nativo (`use_lockfile`) y cifrado por OpenTofu (AES-GCM, frase en `TF_VAR_state_passphrase`). Ningún secreto, estado ni `*.tfvars` real se versiona (ver `.gitignore`; verificado con `gitleaks`).
 
+## Capa de datos (Tarea 3)
+
+Ver [data/README.md](data/README.md): ruta elegida (Patroni + etcd en VM), despliegue, pruebas de acceso, experimentos de conmutación, PITR y análisis.
+
 ## Regenerar diagramas y documentos
 
 ```bash
 cd docs/diagramas && python c4_modelo.py && python red_dev.py
 python tools/build_docx.py --plantilla <caratula.docx> --salida Catagna_Freddy_Tarea1.docx --repo <url> --pdf
 python tools/build_docx.py --entregable 2 --plantilla <caratula.docx> --salida Catagna_Freddy_Tarea2.docx --repo <url> --pdf
+python docs/diagramas/capa_datos.py && python data/scripts/analizar.py
+python tools/build_docx.py --entregable 3 --plantilla <caratula.docx> --salida Catagna_Freddy_Tarea3.docx --repo <url> --pdf
 ```
 
 ## Convenciones

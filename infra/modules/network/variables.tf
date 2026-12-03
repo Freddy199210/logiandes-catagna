@@ -52,6 +52,23 @@ variable "habilitar_nat" {
   default     = false
 }
 
+variable "zonas_datos" {
+  description = "Zonas para las subredes de datos (Tarea 3: tres zonas para el quórum de etcd). Si es null, se usan las mismas zonas que la aplicación."
+  type        = list(string)
+  default     = null
+
+  validation {
+    condition     = var.zonas_datos == null || length(coalesce(var.zonas_datos, ["x", "y"])) >= 2
+    error_message = "zonas_datos debe tener al menos dos zonas."
+  }
+}
+
+variable "endpoint_s3" {
+  description = "Crear el endpoint de puerta de enlace de S3 (sin costo) asociado a la subred de datos, para los respaldos."
+  type        = bool
+  default     = true
+}
+
 variable "etiquetas" {
   description = "Etiquetas adicionales para todos los recursos del módulo."
   type        = map(string)

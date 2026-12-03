@@ -386,7 +386,12 @@ def preparar_caratula(doc: Document, repo: str):
     runs = [r for r in fecha.runs if r.text]
     runs[0].text = "Fecha:"
     runs[1].text = CARATULA["fecha"]
-    # Repositorio (nuevo párrafo antes de la fecha, copiando el formato)
+    # Repositorio: si la plantilla ya trae la línea (carátula de una entrega anterior), se actualiza
+    existente = next((p for p in pars[:idx_fin] if p.text.strip().startswith("Repositorio Git:")), None)
+    if existente is not None:
+        poner(existente, "Repositorio Git:", " " + repo)
+        return
+    # si no, nuevo párrafo antes de la fecha, copiando el formato
     nuevo = copy.deepcopy(pars[5]._p)
     fecha._p.addprevious(nuevo)
     from docx.text.paragraph import Paragraph
@@ -405,6 +410,16 @@ CARATULA_T2 = {
 }
 
 
+CARATULA_T3 = {
+    "tarea": "TAREA 3",
+    "titulo": "Capa de datos transaccional de LogiAndes: replicación, conmutación por error y respaldo continuo",
+    "curso": " Arquitectura de Soluciones en la Nube",
+    "semana": "Semana 2 | Entregable 3 del proyecto integrador",
+    "organizacion": " LogiAndes (caso del curso)",
+    "fecha": " 3 de diciembre de 2026",
+}
+
+
 def construir_informe(plantilla: Path, salida: Path, repo: str, md_ruta: Path, caratula: dict):
     """Informe autocontenido: carátula + Markdown (los anexos van dentro del propio Markdown)."""
     CARATULA.update(caratula)
@@ -412,7 +427,16 @@ def construir_informe(plantilla: Path, salida: Path, repo: str, md_ruta: Path, c
     preparar_caratula(doc, repo)
     c = Constructor(doc, md_ruta.parent)
     md = md_ruta.read_text(encoding="utf-8").split("<!-- docx:start -->", 1)[1]
-    c.markdown(md)
+    # <!-- adr:NNNN --> inserta el texto completo del ADR indicado (p. ej. como anexo)
+    partes = re.split(r"<!--\s*adr:(\d{4})\s*-->", md)
+    for i, parte in enumerate(partes):
+        if i % 2 == 0:
+            c.markdown(parte)
+        else:
+            adr = next((DOCS / "adr").glob(f"{parte}-*.md")).read_text(encoding="utf-8")
+            adr = adr.split("\n", 1)[1]  # el título ya está en el encabezado del anexo
+            adr = re.sub(r"^> ", "", adr, flags=re.M)
+            c.markdown(adr, desplazar_titulos=1)
     doc.core_properties.title = CARATULA["titulo"]
     doc.core_properties.author = "Freddy Catagña"
     doc.save(str(salida))
@@ -481,7 +505,9 @@ if __name__ == "__main__":
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--entregable", type=int, default=1, help="1: documento de arquitectura; 2: informe de la Tarea 2")
     a = ap.parse_args()
-    if a.entregable == 2:
+    if a.entregable == 3:
+        construir_informe(a.plantilla, a.salida.resolve(), a.repo + " (etiqueta entregable-3)", DOCS / "informe-tarea3.md", CARATULA_T3)
+    elif a.entregable == 2:
         construir_informe(a.plantilla, a.salida.resolve(), a.repo + " (etiqueta entregable-2)", DOCS / "informe-tarea2.md", CARATULA_T2)
     else:
         construir(a.plantilla, a.salida.resolve(), a.repo)

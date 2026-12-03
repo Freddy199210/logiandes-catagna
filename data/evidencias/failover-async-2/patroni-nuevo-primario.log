@@ -1,0 +1,2 @@
+﻿2026-12-03 13:37:58,349 INFO: Selected new etcd server http://10.0.22.10:2379
+2026-12-03 13:38:16,948 INFO: promoted self to leader by acquiring session lock

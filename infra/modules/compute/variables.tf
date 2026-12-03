@@ -108,6 +108,12 @@ variable "retiro_conexiones" {
   default     = 5
 }
 
+variable "bastion_nat" {
+  description = "Permite que el bastión reenvíe tráfico (instancia NAT temporal para instalar paquetes en subredes privadas)."
+  type        = bool
+  default     = false
+}
+
 variable "etiquetas" {
   description = "Etiquetas adicionales para todos los recursos del módulo."
   type        = map(string)

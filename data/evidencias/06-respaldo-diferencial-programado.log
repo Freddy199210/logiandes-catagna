@@ -1,0 +1,60 @@
+﻿# Respaldo diferencial lanzado por la unidad programada (logiandes-respaldo@diff) en los tres miembros - 2026-12-03T08:47:34
+
+## pg-a
+            repo1: backup size: 3.6MB
+            database size: 109.2MB, database backup size: 85.3MB
+            repo1: backup size: 15.3MB
+            database size: 139.3MB, database backup size: 115.5MB
+            repo1: backup size: 21.2MB
+Finished logiandes-respaldo@diff.service - Respaldo pgBackRest (diff) del cluster pg-pedidos, solo si este nodo es el primario.
+
+## pg-b
+            database size: 109.2MB, database backup size: 85.3MB
+            repo1: backup size: 15.3MB
+Finished logiandes-respaldo@diff.service - Respaldo pgBackRest (diff) del cluster pg-pedidos, solo si este nodo es el primario.
+Starting logiandes-respaldo@diff.service - Respaldo pgBackRest (diff) del cluster pg-pedidos, solo si este nodo es el primario...
+ip-10-0-21-10: no es el primario (t); no se respalda
+Finished logiandes-respaldo@diff.service - Respaldo pgBackRest (diff) del cluster pg-pedidos, solo si este nodo es el primario.
+
+## pg-c
+Starting logiandes-respaldo@diff.service - Respaldo pgBackRest (diff) del cluster pg-pedidos, solo si este nodo es el primario...
+ip-10-0-22-10: no es el primario (t); no se respalda
+Finished logiandes-respaldo@diff.service - Respaldo pgBackRest (diff) del cluster pg-pedidos, solo si este nodo es el primario.
+Starting logiandes-respaldo@diff.service - Respaldo pgBackRest (diff) del cluster pg-pedidos, solo si este nodo es el primario...
+ip-10-0-22-10: no es el primario (t); no se respalda
+Finished logiandes-respaldo@diff.service - Respaldo pgBackRest (diff) del cluster pg-pedidos, solo si este nodo es el primario.
+
+## pgbackrest info (desde pg-a)
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (17): 000000010000000000000001/00000005000000000000003F
+
+        full backup: 20261203-022106F
+            timestamp start/stop: 2026-12-03 02:21:06+00 / 2026-12-03 02:21:07+00
+            wal start/stop: 00000001000000000000000A / 00000001000000000000000B
+            database size: 29.9MB, database backup size: 29.9MB
+            repo1: backup size: 3.6MB
+
+        diff backup: 20261203-022106F_20261203-080348D
+            timestamp start/stop: 2026-12-03 08:03:48+00 / 2026-12-03 08:03:51+00
+            wal start/stop: 00000004000000000000002F / 000000040000000000000030
+            database size: 109.2MB, database backup size: 85.3MB
+            repo1: backup size: 15.3MB
+            backup reference total: 1 full
+
+        diff backup: 20261203-022106F_20261203-134738D
+            timestamp start/stop: 2026-12-03 13:47:38+00 / 2026-12-03 13:47:42+00
+            wal start/stop: 00000005000000000000003F / 00000005000000000000003F
+            database size: 139.3MB, database backup size: 115.5MB
+            repo1: backup size: 21.2MB
+            backup reference total: 1 full
+
+NEXT                          LEFT LAST                              PASSED UNIT                                 ACTIVATES
+Fri 2026-12-04 08:02:29 UTC    18h Thu 2026-12-03 08:02:49 UTC 5h 45min ago logiandes-respaldo-diferencial.timer logiandes-respaldo@diff.service
+Sun 2026-12-06 08:02:50 UTC 2 days Thu 2026-12-03 02:12:08 UTC            - logiandes-respaldo-completo.timer    logiandes-respaldo@full.service
+
+2 timers listed.
+Pass --all to see loaded but inactive timers, too.

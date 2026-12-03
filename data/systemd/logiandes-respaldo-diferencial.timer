@@ -1,0 +1,11 @@
+[Unit]
+Description=Respaldo diferencial diario (lunes a sabado 03:00 hora de Ecuador = 08:00 UTC)
+
+[Timer]
+OnCalendar=Mon..Sat *-*-* 08:00:00 UTC
+RandomizedDelaySec=300
+Persistent=true
+Unit=logiandes-respaldo@diff.service
+
+[Install]
+WantedBy=timers.target

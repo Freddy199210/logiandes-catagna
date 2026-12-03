@@ -8,3 +8,5 @@ ssh_public_key_path = "~/.ssh/logiandes_ed25519.pub"
 nodos_por_zona      = 1
 tipo_instancia      = "t3.micro"
 habilitar_nat       = false
+salida_temporal     = false # true solo mientras se instalan paquetes (bastión como NAT gratuito)
+crear_restauracion  = true

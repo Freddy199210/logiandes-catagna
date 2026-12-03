@@ -1,0 +1,88 @@
+#cloud-config
+# LogiAndes - ${nodo} (rol: ${rol}, zona: ${zona}) - capa de datos, Tarea 3
+# Plantilla procesada por templatefile() en el módulo datos. No contiene secretos: el nodo los
+# lee de Parameter Store (${prefijo_ssm}) con su rol de IAM al ejecutar instalar-nodo.sh.
+
+ssh_pwauth: false
+disable_root: true
+package_update: false
+package_upgrade: false
+
+users:
+  - name: deploy
+    gecos: Administrador LogiAndes
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-logiandes.conf
+    owner: root:root
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers deploy
+      MaxAuthTries 3
+      X11Forwarding no
+  - path: /opt/logiandes/instalar-nodo.sh
+    owner: root:root
+    permissions: "0755"
+    content: |
+      ${indent(6, scripts.instalar)}
+  - path: /opt/logiandes/obtener-secretos.py
+    owner: root:root
+    permissions: "0755"
+    content: |
+      ${indent(6, scripts.secretos)}
+  - path: /opt/logiandes/respaldo.sh
+    owner: root:root
+    permissions: "0755"
+    content: |
+      ${indent(6, scripts.respaldo)}
+  - path: /etc/pgbackrest/pgbackrest.conf
+    owner: root:root
+    permissions: "0644"
+    content: |
+      ${indent(6, pgbackrest)}
+%{ if rol == "miembro" }
+  - path: /etc/patroni/patroni.yml
+    owner: root:root
+    permissions: "0644"
+    content: |
+      ${indent(6, patroni)}
+  - path: /etc/default/etcd
+    owner: root:root
+    permissions: "0644"
+    content: |
+      ${indent(6, etcd)}
+  - path: /etc/systemd/system/logiandes-patroni.service
+    owner: root:root
+    permissions: "0644"
+    content: |
+      ${indent(6, systemd.patroni)}
+  - path: /etc/systemd/system/logiandes-respaldo@.service
+    owner: root:root
+    permissions: "0644"
+    content: |
+      ${indent(6, systemd.respaldo)}
+  - path: /etc/systemd/system/logiandes-respaldo-completo.timer
+    owner: root:root
+    permissions: "0644"
+    content: |
+      ${indent(6, systemd.timer_completo)}
+  - path: /etc/systemd/system/logiandes-respaldo-diferencial.timer
+    owner: root:root
+    permissions: "0644"
+    content: |
+      ${indent(6, systemd.timer_diferente)}
+%{ endif }
+
+runcmd:
+  - [systemctl, restart, ssh]
+  - [/opt/logiandes/instalar-nodo.sh, "${rol}", "${nodo}", "${prefijo_ssm}", "${region}"]

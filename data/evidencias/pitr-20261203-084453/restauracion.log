@@ -1,0 +1,20 @@
+﻿2026-12-03 13:46:51.112 P00   INFO: restore command begin 2.60.1: --delta --exec-id=5638-0bcdd64d --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/17/pedidos --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest/pg-pedidos --repo1-s3-bucket=logiandes-catagna-pgbackrest-857145818011 --repo1-s3-endpoint=s3.us-east-2.amazonaws.com --repo1-s3-key-type=auto --repo1-s3-region=us-east-2 --repo1-s3-uri-style=host --repo1-type=s3 --spool-path=/var/spool/pgbackrest --stanza=logiandes --target="2026-12-03 13:45:40.506813+00" --target-action=promote --target-exclusive --type=time
+2026-12-03 13:46:51.114 P00   WARN: --delta or --force specified but unable to find 'PG_VERSION' or 'backup.manifest' in '/var/lib/postgresql/17/pedidos' to confirm that this is a valid $PGDATA directory. --delta and --force have been disabled and if any files exist in the destination directories the restore will be aborted.
+2026-12-03 13:46:51.372 P00   INFO: repo1: restore backup set 20261203-022106F_20261203-080348D, recovery will start at 2026-12-03 08:03:48
+2026-12-03 13:47:03.249 P00   INFO: write updated /var/lib/postgresql/17/pedidos/postgresql.auto.conf
+2026-12-03 13:47:03.310 P00   INFO: restore global/pg_control (performed last to ensure aborted restores cannot be started)
+2026-12-03 13:47:03.313 P00   INFO: restore size = 109.2MB, file total = 1320
+2026-12-03 13:47:03.313 P00   INFO: restore command end: completed successfully (12213ms)
+waiting for server to start..... done
+server started
+T_INICIO=1796305611.072980490
+T_COPIA=1796305623.319727355
+T_FIN=1796305627.586795485
+TAMANO_DATOS=402830359
+timeline|6
+2026-12-03 13:47:04.276 UTC [5653] LOG:  starting point-in-time recovery to 2026-12-03 13:45:40.506813+00
+2026-12-03 13:47:06.748 UTC [5653] LOG:  recovery stopping before commit of transaction 1331636, time 2026-12-03 13:45:40.532363+00
+2026-12-03 13:47:06.748 UTC [5653] LOG:  redo done at 0/3C013648 system usage: CPU: user: 0.82 s, system: 0.14 s, elapsed: 2.27 s
+2026-12-03 13:47:06.748 UTC [5653] LOG:  last completed transaction was at log time 2026-12-03 13:45:40.48017+00
+2026-12-03 13:47:06.885 UTC [5653] LOG:  selected new timeline ID: 6
+2026-12-03 13:47:07.074 UTC [5653] LOG:  archive recovery complete

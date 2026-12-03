@@ -114,3 +114,18 @@ Se usó la lista de verificación de la Guía de laboratorio 1, alineada con los
 | R-16 | Excelencia operativa | Sin runbooks ni post mortem | Medio | Runbooks y post mortem sin culpables | PF |
 
 PF: Proyecto Final. La revisión se repetirá en el Proyecto Final con el objetivo de no tener ningún HRI abierto.
+
+## Actualización de la Tarea 3 (2026-12-03)
+
+Mediciones de la capa de datos desplegada (Patroni + etcd en tres zonas, pgBackRest en S3): conmutación automática con RTO de 27,5 a 38,5 s y 0 escrituras confirmadas perdidas; restauración PITR verificada en 16,5 s (ver `informe-tarea3.md` y ADR-0005).
+
+| ID | Riesgo | Estado anterior → nuevo | Evidencia o acción pendiente | Tarea |
+|---|---|---|---|---|
+| R-01 | Sin réplica ni copia fuera del sitio | Alto → Medio | Réplicas en 3 zonas, WAL continuo y respaldos cifrados en S3; falta la copia en otro dominio de fallo (la SCP impide us-east-1) | Tarea 4 |
+| R-04 | Restauración nunca probada | Alto → Medio | PITR medido y verificado con consultas de control; falta automatizar el simulacro mensual | PF |
+| R-05 | Conmutación manual | Medio → Cerrado | Patroni conmuta en 27-38 s y reincorpora con pg_rewind | — |
+| R-08 | Cifrado no verificado | Medio → Bajo | TLS verify-full + SCRAM, EBS cifrado, repositorio cifrado en cliente y en S3; falta política como código | PF |
+| R-17 | etcd y API REST de Patroni sin TLS dentro de sg-datos (nuevo) | Medio | Habilitar TLS en etcd y en la API de Patroni con certificados emitidos por Vault | Tarea 4 |
+| R-18 | Repositorio de respaldos en la misma región que la base (nuevo) | Medio | Migrar el repositorio a MinIO en otro dominio de fallo y verificar su integridad | Tarea 4 |
+
+Resumen tras la Tarea 3: R-01 y R-04 dejan de ser riesgos altos, R-05 se cierra y se registran dos riesgos medios nuevos (R-17 y R-18).

@@ -28,6 +28,36 @@ output "subredes" {
   value       = module.network.cidrs
 }
 
+output "datos_miembros" {
+  description = "Miembros del clúster PostgreSQL (Patroni + etcd): zona, IP fija e ID."
+  value       = module.datos.miembros
+}
+
+output "datos_restauracion" {
+  description = "Nodo aislado para la restauración PITR."
+  value       = module.datos.restauracion
+}
+
+output "bucket_respaldos" {
+  description = "Bucket S3 del repositorio de pgBackRest."
+  value       = module.datos.bucket_respaldos
+}
+
+output "prefijo_ssm" {
+  description = "Prefijo de Parameter Store con los secretos de la capa de datos."
+  value       = module.datos.prefijo_ssm
+}
+
+output "ca_datos_pem" {
+  description = "Certificado de la CA del clúster (público)."
+  value       = module.datos.ca_pem
+}
+
+output "salida_temporal" {
+  description = "Indica si la salida temporal de aprovisionamiento está activa (debe ser false al terminar)."
+  value       = var.salida_temporal
+}
+
 output "tiempo_retiro_esperado_s" {
   description = "Tiempo esperado para retirar un nodo caído (interval × unhealthy_threshold)."
   value       = module.compute.tiempo_retiro_esperado_s

@@ -1,0 +1,76 @@
+﻿$ patronictl list
++ Cluster: pg-pedidos (7714894882029613793) +----+-------------+-----+------------+-----+
+| Member | Host       | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------------+---------+-----------+----+-------------+-----+------------+-----+
+| pg-a   | 10.0.20.10 | Replica | streaming |  1 |   0/F000060 |   0 |  0/F000060 |   0 |
+| pg-b   | 10.0.21.10 | Replica | streaming |  1 |   0/F000060 |   0 |  0/F000060 |   0 |
+| pg-c   | 10.0.22.10 | Leader  | running   |  1 |             |     |            |     |
++--------+------------+---------+-----------+----+-------------+-----+------------+-----+
+
+$ patronictl show-config
+failsafe_mode: false
+loop_wait: 10
+maximum_lag_on_failover: 1048576
+postgresql:
+  parameters:
+    archive_command: pgbackrest --stanza=logiandes archive-push %p
+    archive_mode: 'on'
+    archive_timeout: 60
+    effective_cache_size: 512MB
+    hot_standby: 'on'
+    log_line_prefix: '%m [%p] %q%u@%d '
+    log_min_duration_statement: 1000
+    max_connections: 100
+    max_replication_slots: 10
+    max_wal_senders: 10
+    password_encryption: scram-sha-256
+    shared_buffers: 128MB
+    ssl: 'on'
+    ssl_ca_file: /etc/patroni/tls/ca.crt
+    ssl_cert_file: /etc/patroni/tls/servidor.crt
+    ssl_key_file: /etc/patroni/tls/servidor.key
+    ssl_min_protocol_version: TLSv1.2
+    synchronous_commit: 'on'
+    track_commit_timestamp: 'on'
+    wal_keep_size: 256MB
+    wal_level: replica
+    wal_log_hints: 'on'
+    work_mem: 4MB
+  use_pg_rewind: true
+  use_slots: true
+retry_timeout: 10
+synchronous_mode: false
+synchronous_node_count: 1
+ttl: 30
+
+
+$ etcdctl member list / endpoint health
++------------------+---------+------+------------------------+------------------------+------------+
+|        ID        | STATUS  | NAME |       PEER ADDRS       |      CLIENT ADDRS      | IS LEARNER |
++------------------+---------+------+------------------------+------------------------+------------+
+| 1afd5dc492ddf7a8 | started | pg-b | http://10.0.21.10:2380 | http://10.0.21.10:2379 |      false |
+| 3956163c3dbb1914 | started | pg-c | http://10.0.22.10:2380 | http://10.0.22.10:2379 |      false |
+| b5fec6030d3ed72a | started | pg-a | http://10.0.20.10:2380 | http://10.0.20.10:2379 |      false |
++------------------+---------+------+------------------------+------------------------+------------+
++-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|    ENDPOINT     |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| 10.0.20.10:2379 | b5fec6030d3ed72a |  3.4.30 |   57 kB |      true |      false |         2 |         94 |                 94 |        |
+| 10.0.21.10:2379 | 1afd5dc492ddf7a8 |  3.4.30 |   57 kB |     false |      false |         2 |         94 |                 94 |        |
+| 10.0.22.10:2379 | 3956163c3dbb1914 |  3.4.30 |   57 kB |     false |      false |         2 |         94 |                 94 |        |
++-----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+
+$ versiones
+patroni 4.1.5
+postgres (PostgreSQL) 17.12 (Ubuntu 17.12-1.pgdg24.04+1)
+pgBackRest 2.60.1
+etcd Version: 3.4.30
+
+$ systemctl list-timers logiandes*
+NEXT                            LEFT LAST PASSED UNIT                                 ACTIVATES
+Thu 2026-12-03 08:01:37 UTC 5h 34min -         - logiandes-respaldo-diferencial.timer logiandes-respaldo@diff.service
+Sun 2026-12-06 08:04:29 UTC   3 days -         - logiandes-respaldo-completo.timer    logiandes-respaldo@full.service
+
+2 timers listed.
+Pass --all to see loaded but inactive timers, too.
+

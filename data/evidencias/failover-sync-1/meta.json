@@ -1,0 +1,14 @@
+{
+    "modo":  "sync",
+    "segundos_despues":  120,
+    "segundos_antes":  60,
+    "t_caida":  1796266681.5660582,
+    "metodo":  "apagado",
+    "estado_reincorporado":  "streaming",
+    "lider_inicial":  "pg-a",
+    "corrida":  "sync-1",
+    "nuevo_lider":  "pg-b",
+    "t_reincorporado":  1796267028.264,
+    "hilos":  4,
+    "t_reinicio_antiguo":  1796266882.003
+}

@@ -1,0 +1,15 @@
+﻿+ Cluster: pg-pedidos (7714894882029613793) +----+-------------+-----+------------+-----+
+| Member | Host       | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------------+---------+-----------+----+-------------+-----+------------+-----+
+| pg-a   | 10.0.20.10 | Leader  | running   |  5 |             |     |            |     |
+| pg-c   | 10.0.22.10 | Replica | streaming |  5 |  0/397F1F48 |   0 | 0/397F1F48 |   0 |
++--------+------------+---------+-----------+----+-------------+-----+------------+-----+
+2026-12-03 13:41:06,582 - ERROR - Failed to get list of machines from http://10.0.21.10:2379/v3beta: MaxRetryError("HTTPConnectionPool(host='10.0.21.10', port=2379): Max retries exceeded with url: /version (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x79c6548611f0>, 'Connection to 10.0.21.10 timed out. (connect timeout=1.6666666666666667)'))")
++----+-----------+------------------------------+----------------------------------+------------+
+| TL |       LSN | Reason                       | Timestamp                        | New Leader |
++----+-----------+------------------------------+----------------------------------+------------+
+|  1 | 385875968 | no recovery target specified | 2026-12-03T02:36:36.273920+00:00 | pg-b       |
+|  2 | 518939832 | no recovery target specified | 2026-12-03T02:47:50.761294+00:00 | pg-a       |
+|  3 | 654692400 | no recovery target specified | 2026-12-03T02:58:37.138896+00:00 | pg-b       |
+|  4 | 869587800 | no recovery target specified | 2026-12-03T13:38:18.113754+00:00 | pg-a       |
++----+-----------+------------------------------+----------------------------------+------------+

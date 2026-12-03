@@ -1,0 +1,22 @@
+[Unit]
+Description=Patroni - miembro del cluster pg-pedidos (LogiAndes)
+Documentation=https://patroni.readthedocs.io/
+After=network-online.target etcd.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=postgres
+Group=postgres
+# Contraseñas (0600 postgres), generadas desde Parameter Store por instalar-nodo.sh
+EnvironmentFile=/etc/patroni/patroni.env
+ExecStart=/usr/bin/patroni /etc/patroni/patroni.yml
+ExecReload=/bin/kill -s HUP $MAINPID
+# Patroni detiene PostgreSQL de forma ordenada; no matar a sus hijos al parar el servicio
+KillMode=process
+TimeoutSec=60
+# Sin reinicio automático: una caída del proceso se trata como caída del nodo (conmutación)
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

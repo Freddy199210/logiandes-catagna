@@ -43,6 +43,18 @@ variable "tipo_instancia" {
   default     = "t3.micro"
 }
 
+variable "salida_temporal" {
+  description = "Tarea 3: salida a Internet temporal por el bastión (instancia NAT gratuita) para instalar paquetes. Debe volver a false al terminar."
+  type        = bool
+  default     = false
+}
+
+variable "crear_restauracion" {
+  description = "Crear el nodo aislado de restauración PITR."
+  type        = bool
+  default     = true
+}
+
 variable "habilitar_nat" {
   description = "Crear la puerta NAT para las subredes de aplicación (tiene costo por hora; desactivada en dev)."
   type        = bool

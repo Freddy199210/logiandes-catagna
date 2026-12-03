@@ -95,8 +95,38 @@ write_files:
       WantedBy=multi-user.target
 %{ endif }
 
+%{ if rol == "bastion" }
+  # Tarea 3: NAT temporal para aprovisionar las subredes privadas sin NAT Gateway (capa gratuita).
+  # Sin la ruta 0.0.0.0/0 hacia el bastión y sin las reglas de salida_temporal, no reenvía nada.
+  - path: /etc/sysctl.d/90-logiandes-nat.conf
+    owner: root:root
+    permissions: "0644"
+    content: |
+      net.ipv4.ip_forward = 1
+  - path: /usr/local/sbin/logiandes-nat.sh
+    owner: root:root
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      # Enmascara solo el tráfico de la VPC que sale por la interfaz pública.
+      IF=$(ip -4 route show default | awk '{print $5; exit}')
+      if command -v nft >/dev/null 2>&1; then
+        nft list table ip logiandes_nat >/dev/null 2>&1 && nft delete table ip logiandes_nat
+        nft add table ip logiandes_nat
+        nft add chain ip logiandes_nat post '{ type nat hook postrouting priority 100 ; }'
+        nft add rule ip logiandes_nat post ip saddr 10.0.0.0/16 oifname "$IF" masquerade
+      else
+        iptables -t nat -C POSTROUTING -s 10.0.0.0/16 -o "$IF" -j MASQUERADE 2>/dev/null ||
+          iptables -t nat -A POSTROUTING -s 10.0.0.0/16 -o "$IF" -j MASQUERADE
+      fi
+%{ endif }
+
 runcmd:
   - [systemctl, restart, ssh]
+%{ if rol == "bastion" }
+  - [sysctl, --system]
+  - [/usr/local/sbin/logiandes-nat.sh]
+%{ endif }
 %{ if rol == "app" }
   - [systemctl, daemon-reload]
   - [systemctl, enable, --now, logiandes-app.service]

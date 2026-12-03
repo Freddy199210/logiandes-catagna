@@ -1,0 +1,11 @@
+﻿08:45:14.447 Cargados 50000 pedidos en el primario pg-a; carga de fondo activa
+08:45:40.656 Control antes del error: total | 50000 | 12476852.32 | af6e9102a4a6d6a12f086c37972f5655 / estado | cancelado | 12549 / estado | en_ruta | 12468 / estado | entregado | 12636 / estado | registrado | 12347
+08:45:40.703 Instante objetivo T = 2026-12-03 13:45:40.506813+00
+08:45:46.940 Borrado accidental ejecutado: inicio|13:45:46.687914 / DELETE 50000 / fin|13:45:46.724265
+08:46:19.102 WAL 00000005000000000000003C archivado (último archivado: 00000005000000000000003C)
+08:46:38.572 En producción tras el error: pedidos=0; escrituras legítimas posteriores a T=1097
+08:46:47.563 Inicio de la restauración en pg-restauracion
+08:47:07.835 Restauración terminada: copia 12.2 s + recuperación 4.3 s = 16.5 s
+08:47:14.590 Control en la base restaurada: total | 50000 | 12476852.32 | af6e9102a4a6d6a12f086c37972f5655 / estado | cancelado | 12549 / estado | en_ruta | 12468 / estado | entregado | 12636 / estado | registrado | 12347
+08:47:14.598 ¿Coincide con el estado previo al error? True
+08:47:14.609 Carga de fondo en la restaurada (filas, última hora UTC): 499|2026-12-03 13:45:40.480125 / 0

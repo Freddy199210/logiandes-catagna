@@ -1,12 +1,13 @@
-# Entorno dev de LogiAndes: compone los módulos de red y cómputo.
+# Entorno dev de LogiAndes: compone los módulos de red, cómputo y datos (Tarea 3).
 
 data "aws_availability_zones" "disponibles" {
   state = "available"
 }
 
 locals {
-  nombre = "logiandes-dev"
-  zonas  = slice(sort(data.aws_availability_zones.disponibles.names), 0, 2) # p. ej. sa-east-1a y sa-east-1b
+  nombre      = "logiandes-dev"
+  zonas       = slice(sort(data.aws_availability_zones.disponibles.names), 0, 2) # us-east-2a y us-east-2b
+  zonas_datos = slice(sort(data.aws_availability_zones.disponibles.names), 0, 3) # + us-east-2c (quórum de etcd)
 }
 
 module "network" {
@@ -14,8 +15,10 @@ module "network" {
   nombre        = local.nombre
   cidr          = "10.0.0.0/16"
   zonas         = local.zonas
+  zonas_datos   = local.zonas_datos
   admin_cidr    = var.admin_cidr # IP pública del administrador (/32)
   habilitar_nat = var.habilitar_nat
+  endpoint_s3   = true # gratuito: S3 accesible desde la subred de datos sin Internet
 }
 
 module "compute" {
@@ -35,4 +38,25 @@ module "compute" {
   ssh_public_key  = file(pathexpand(var.ssh_public_key_path)) # nunca la clave privada
   cloud_init_ruta = "${path.module}/cloud-init.yaml"
   health_check    = { path = "/healthz", interval = 10, unhealthy_threshold = 2, healthy_threshold = 2, timeout = 3 }
+  bastion_nat     = var.salida_temporal
+}
+
+module "datos" {
+  source                  = "../../modules/datos"
+  nombre                  = local.nombre
+  vpc_id                  = module.network.vpc_id
+  zonas_datos             = module.network.zonas_datos
+  subredes_datos          = module.network.subredes_datos
+  cidrs_datos             = [for z in module.network.zonas_datos : module.network.cidrs.datos[z]]
+  cidrs_app               = [for z in module.network.zonas : module.network.cidrs.app[z]]
+  grupo_seguridad_datos   = module.network.grupos_seguridad.datos
+  grupo_seguridad_bastion = module.network.grupos_seguridad.bastion
+  prefijo_s3              = module.network.prefijo_s3
+  tipo_instancia          = var.tipo_instancia
+  ssh_public_key          = file(pathexpand(var.ssh_public_key_path))
+  cloud_init_ruta         = "${path.module}/cloud-init-datos.yaml"
+  dir_config              = "${path.module}/../../../data"
+  version_pg              = 17
+  retencion               = { completos = 2, diferenciales = 7 }
+  crear_restauracion      = var.crear_restauracion
 }

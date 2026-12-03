@@ -1,0 +1,112 @@
+aws_vpc_security_group_ingress_rule.bastion_nat["app-443"]: Destroying... [id=sgr-02697665d1924eb4f]
+aws_vpc_security_group_egress_rule.bastion_nat["443"]: Destroying... [id=sgr-0a2cd8b33bfcb9b05]
+aws_vpc_security_group_egress_rule.salida_temporal["datos-80"]: Destroying... [id=sgr-01a02d26bc4b9c283]
+aws_vpc_security_group_ingress_rule.bastion_nat["app-80"]: Destroying... [id=sgr-02797953537800d4c]
+aws_route.salida_temporal["datos"]: Destroying... [id=r-rtb-08a0e5c50577206c21080289494]
+aws_route.salida_temporal["app"]: Destroying... [id=r-rtb-0f7246113f7d1f8d41080289494]
+aws_vpc_security_group_egress_rule.salida_temporal["restauracion-443"]: Destroying... [id=sgr-0ffe6354ce924a14e]
+aws_vpc_security_group_ingress_rule.bastion_nat["restauracion-443"]: Destroying... [id=sgr-0f73897265fdd52da]
+aws_vpc_security_group_ingress_rule.bastion_nat["restauracion-80"]: Destroying... [id=sgr-033c4b96f2766b4f8]
+aws_vpc_security_group_egress_rule.salida_temporal["datos-443"]: Destroying... [id=sgr-0ac0599687163fbf3]
+aws_vpc_security_group_egress_rule.salida_temporal["datos-80"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.bastion_nat["datos-443"]: Destroying... [id=sgr-0f3d2af5759ab6e64]
+aws_vpc_security_group_egress_rule.salida_temporal["restauracion-443"]: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.bastion_nat["443"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.bastion_nat["datos-80"]: Destroying... [id=sgr-0641872f5366d6f44]
+aws_vpc_security_group_egress_rule.salida_temporal["app-80"]: Destroying... [id=sgr-0dce90315309bd945]
+aws_vpc_security_group_egress_rule.salida_temporal["datos-443"]: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.salida_temporal["restauracion-80"]: Destroying... [id=sgr-086e76f22becf8c75]
+aws_vpc_security_group_ingress_rule.bastion_nat["app-80"]: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.salida_temporal["app-443"]: Destroying... [id=sgr-093869b2dbf4e583c]
+aws_vpc_security_group_ingress_rule.bastion_nat["app-443"]: Destruction complete after 1s
+aws_vpc_security_group_egress_rule.bastion_nat["80"]: Destroying... [id=sgr-0fcc75bbfc583574c]
+aws_vpc_security_group_ingress_rule.bastion_nat["restauracion-80"]: Destruction complete after 1s
+aws_route.salida_temporal["datos"]: Destruction complete after 1s
+aws_route.salida_temporal["app"]: Destruction complete after 1s
+aws_vpc_security_group_ingress_rule.bastion_nat["restauracion-443"]: Destruction complete after 1s
+module.compute.aws_instance.bastion: Modifying... [id=i-052aac652e3970ee5]
+aws_vpc_security_group_ingress_rule.bastion_nat["datos-443"]: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.salida_temporal["app-80"]: Destruction complete after 0s
+aws_vpc_security_group_ingress_rule.bastion_nat["datos-80"]: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.salida_temporal["restauracion-80"]: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.salida_temporal["app-443"]: Destruction complete after 0s
+aws_vpc_security_group_egress_rule.bastion_nat["80"]: Destruction complete after 0s
+module.compute.aws_instance.bastion: Modifications complete after 3s [id=i-052aac652e3970ee5]
+
+Apply complete! Resources: 0 added, 1 changed, 16 destroyed.
+
+Outputs:
+
+bastion_ip_publica = "18.220.226.12"
+bucket_respaldos = "logiandes-catagna-pgbackrest-857145818011"
+ca_datos_pem = <<EOT
+-----BEGIN CERTIFICATE-----
+MIIBtDCCAVqgAwIBAgIQZTRD/8wdX75ep+/k/F6dCzAKBggqhkjOPQQDAjA6MRIw
+EAYDVQQKEwlMb2dpQW5kZXMxJDAiBgNVBAMTG0xvZ2lBbmRlcyBDQSBkZSBkYXRv
+cyAoZGV2KTAeFw0yNjEyMDMwMjEwMjBaFw0yNzEyMDMwMjEwMjBaMDoxEjAQBgNV
+BAoTCUxvZ2lBbmRlczEkMCIGA1UEAxMbTG9naUFuZGVzIENBIGRlIGRhdG9zIChk
+ZXYpMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEBSAh7mjITEl7mkqAErZgV3Vx
+mnU5EVzdYMtiYS59qZO1i97pZj44/vDi94gkzRFcsnaOPu06dYiWAUXOKmewtqNC
+MEAwDgYDVR0PAQH/BAQDAgGGMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0OBBYEFCkW
+msjsowowJjrP4QOgW1UTQIm5MAoGCCqGSM49BAMCA0gAMEUCIQCYJCj/qorDDhFQ
+/oZ6RCKr9fcduXnwe8HCXlzR388dqAIgcb5oWO6IYymvUmcL1w+EjCGjAsxDshqf
+9hxKfoQLzC0=
+-----END CERTIFICATE-----
+
+EOT
+datos_miembros = {
+  "pg-a" = {
+    "id" = "i-075fb5b6c3d3970f5"
+    "ip_privada" = "10.0.20.10"
+    "zona" = "us-east-2a"
+  }
+  "pg-b" = {
+    "id" = "i-039146bf22b58f3f7"
+    "ip_privada" = "10.0.21.10"
+    "zona" = "us-east-2b"
+  }
+  "pg-c" = {
+    "id" = "i-01f6d8f0608f1c3d2"
+    "ip_privada" = "10.0.22.10"
+    "zona" = "us-east-2c"
+  }
+}
+datos_restauracion = {
+  "id" = "i-084a3b7b16e63e105"
+  "ip_privada" = "10.0.21.20"
+  "zona" = "us-east-2b"
+}
+lb_dns = "logiandes-dev-alb-1321488543.us-east-2.elb.amazonaws.com"
+lb_url = "http://logiandes-dev-alb-1321488543.us-east-2.elb.amazonaws.com/"
+nodos = {
+  "nodo-a-1" = {
+    "id" = "i-0bb1f4bfe08ec1556"
+    "ip_privada" = "10.0.10.101"
+    "zona" = "us-east-2a"
+  }
+  "nodo-b-1" = {
+    "id" = "i-05606e65459f0caed"
+    "ip_privada" = "10.0.11.47"
+    "zona" = "us-east-2b"
+  }
+}
+prefijo_ssm = "/logiandes/dev/datos"
+salida_temporal = false
+ssh_ejemplo = "ssh -i ~/.ssh/logiandes_ed25519 -J deploy@18.220.226.12 deploy@<ip_privada_del_nodo>"
+subredes = {
+  "app" = {
+    "us-east-2a" = "10.0.10.0/24"
+    "us-east-2b" = "10.0.11.0/24"
+  }
+  "datos" = {
+    "us-east-2a" = "10.0.20.0/24"
+    "us-east-2b" = "10.0.21.0/24"
+    "us-east-2c" = "10.0.22.0/24"
+  }
+  "publica" = {
+    "us-east-2a" = "10.0.0.0/24"
+    "us-east-2b" = "10.0.1.0/24"
+  }
+}
+target_group_arn = "arn:aws:elasticloadbalancing:us-east-2:857145818011:targetgroup/logiandes-dev-tg-app/8f2e58e437e0e8e1"
+tiempo_retiro_esperado_s = 20

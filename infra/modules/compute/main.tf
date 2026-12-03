@@ -54,6 +54,8 @@ resource "aws_instance" "bastion" {
   vpc_security_group_ids      = [var.grupos_seguridad.bastion]
   associate_public_ip_address = true
   user_data_replace_on_change = true
+  # Tarea 3: el bastión puede actuar como instancia NAT temporal (capa gratuita, sin NAT Gateway)
+  source_dest_check = !var.bastion_nat
 
   user_data = templatefile(var.cloud_init_ruta, {
     nodo           = "bastion"

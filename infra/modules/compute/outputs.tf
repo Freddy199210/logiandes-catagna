@@ -29,6 +29,16 @@ output "bastion_ip_publica" {
   value       = aws_instance.bastion.public_ip
 }
 
+output "bastion_eni" {
+  description = "Interfaz de red principal del bastión (destino de la ruta de salida temporal)."
+  value       = aws_instance.bastion.primary_network_interface_id
+}
+
+output "bastion_ip_privada" {
+  description = "IP privada del bastión."
+  value       = aws_instance.bastion.private_ip
+}
+
 output "tiempo_retiro_esperado_s" {
   description = "Tiempo esperado para retirar un nodo caído: interval × unhealthy_threshold."
   value       = var.health_check.interval * var.health_check.unhealthy_threshold

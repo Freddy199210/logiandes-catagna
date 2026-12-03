@@ -1,0 +1,15 @@
+﻿2026-12-03 03:01:16,055 - ERROR - Request to server http://10.0.20.10:2379 failed: MaxRetryError("HTTPConnectionPool(host='10.0.20.10', port=2379): Max retries exceeded with url: /v3/kv/range (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x75e0d12dd3a0>, 'Connection to 10.0.20.10 timed out. (connect timeout=1.6666666666666667)'))")
++ Cluster: pg-pedidos (7714894882029613793) -------+----+-------------+-----+------------+-----+
+| Member | Host       | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg-b   | 10.0.21.10 | Leader         | running   |  4 |             |     |            |     |
+| pg-c   | 10.0.22.10 | Quorum Standby | streaming |  4 |  0/2B385818 |   0 | 0/2B385818 |   0 |
++--------+------------+----------------+-----------+----+-------------+-----+------------+-----+
+2026-12-03 03:01:18,256 - ERROR - Failed to get list of machines from http://10.0.20.10:2379/v3beta: MaxRetryError("HTTPConnectionPool(host='10.0.20.10', port=2379): Max retries exceeded with url: /version (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x79a0399ed250>, 'Connection to 10.0.20.10 timed out. (connect timeout=1.6666666666666667)'))")
++----+-----------+------------------------------+----------------------------------+------------+
+| TL |       LSN | Reason                       | Timestamp                        | New Leader |
++----+-----------+------------------------------+----------------------------------+------------+
+|  1 | 385875968 | no recovery target specified | 2026-12-03T02:36:36.273920+00:00 | pg-b       |
+|  2 | 518939832 | no recovery target specified | 2026-12-03T02:47:50.761294+00:00 | pg-a       |
+|  3 | 654692400 | no recovery target specified | 2026-12-03T02:58:37.138896+00:00 | pg-b       |
++----+-----------+------------------------------+----------------------------------+------------+

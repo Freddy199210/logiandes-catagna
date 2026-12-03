@@ -1,0 +1,11 @@
+{
+  "acks": 350242,
+  "errores": 4,
+  "en_duda": 4,
+  "ultimo_ack": 3350246,
+  "corrida": "async-1",
+  "hilos": 4,
+  "primer_id": 3000001,
+  "t_inicio": 1796265974.9767792,
+  "t_fin": 1796266215.1645155
+}

@@ -1,0 +1,42 @@
+﻿CREATE ROLE
+CREATE DATABASE
+You are now connected to database "pedidos" as user "postgres".
+REVOKE
+GRANT
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+RESET
+2026-12-03 02:21:04.178 P00   INFO: stanza-create command begin 2.60.1: --exec-id=5452-472b1ab3 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/17/pedidos --pg1-socket-path=/var/run/postgresql --pg1-user=postgres --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest/pg-pedidos --repo1-s3-bucket=logiandes-catagna-pgbackrest-857145818011 --repo1-s3-endpoint=s3.us-east-2.amazonaws.com --repo1-s3-key-type=auto --repo1-s3-region=us-east-2 --repo1-s3-uri-style=host --repo1-type=s3 --stanza=logiandes
+2026-12-03 02:21:04.190 P00   INFO: stanza-create for stanza 'logiandes' on repo1
+2026-12-03 02:21:04.492 P00   INFO: stanza-create command end: completed successfully (317ms)
+2026-12-03 02:21:04.518 P00   INFO: check command begin 2.60.1: --exec-id=5455-543ea014 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/17/pedidos --pg1-socket-path=/var/run/postgresql --pg1-user=postgres --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest/pg-pedidos --repo1-s3-bucket=logiandes-catagna-pgbackrest-857145818011 --repo1-s3-endpoint=s3.us-east-2.amazonaws.com --repo1-s3-key-type=auto --repo1-s3-region=us-east-2 --repo1-s3-uri-style=host --repo1-type=s3 --stanza=logiandes
+2026-12-03 02:21:04.528 P00   INFO: check repo1 configuration (primary)
+2026-12-03 02:21:04.666 P00   INFO: check repo1 archive for WAL (primary)
+2026-12-03 02:21:05.854 P00   INFO: WAL segment 000000010000000000000009 successfully archived to '/pgbackrest/pg-pedidos/archive/logiandes/17-1/0000000100000000/000000010000000000000009-793edef4b2812a61ab712ce139b217f88fd271ab.zst' on repo1
+2026-12-03 02:21:05.854 P00   INFO: check command end: completed successfully (1339ms)
+2026-12-03 02:21:05.879 P00   INFO: backup command begin 2.60.1: --compress-level=3 --compress-type=zst --delta --exec-id=5484-b5881a73 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/17/pedidos --pg1-socket-path=/var/run/postgresql --pg1-user=postgres --process-max=2 --repo1-block --repo1-bundle --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest/pg-pedidos --repo1-retention-diff=7 --repo1-retention-full=2 --repo1-s3-bucket=logiandes-catagna-pgbackrest-857145818011 --repo1-s3-endpoint=s3.us-east-2.amazonaws.com --repo1-s3-key-type=auto --repo1-s3-region=us-east-2 --repo1-s3-uri-style=host --repo1-type=s3 --stanza=logiandes --start-fast --type=full
+2026-12-03 02:21:06.023 P00   INFO: execute backup start: backup begins after the requested immediate checkpoint completes
+2026-12-03 02:21:06.144 P00   INFO: backup start archive = 00000001000000000000000A, lsn = 0/A000028
+2026-12-03 02:21:06.144 P00   INFO: check archive for segment 00000001000000000000000A
+2026-12-03 02:21:07.696 P00   INFO: execute backup stop and wait for all WAL segments to archive
+2026-12-03 02:21:07.744 P00   INFO: backup stop archive = 00000001000000000000000B, lsn = 0/B000050
+2026-12-03 02:21:07.773 P00   INFO: check archive for segment(s) 00000001000000000000000A:00000001000000000000000B
+2026-12-03 02:21:08.201 P00   INFO: new backup label = 20261203-022106F
+2026-12-03 02:21:08.514 P00   INFO: full backup size = 29.9MB, file total = 1281
+2026-12-03 02:21:08.514 P00   INFO: backup command end: completed successfully (2638ms)
+2026-12-03 02:21:08.514 P00   INFO: expire command begin 2.60.1: --exec-id=5484-b5881a73 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest/pg-pedidos --repo1-retention-diff=7 --repo1-retention-full=2 --repo1-s3-bucket=logiandes-catagna-pgbackrest-857145818011 --repo1-s3-endpoint=s3.us-east-2.amazonaws.com --repo1-s3-key-type=auto --repo1-s3-region=us-east-2 --repo1-s3-uri-style=host --repo1-type=s3 --stanza=logiandes
+2026-12-03 02:21:08.629 P00   INFO: expire command end: completed successfully (115ms)
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (17): 000000010000000000000001/00000001000000000000000B
+
+        full backup: 20261203-022106F
+            timestamp start/stop: 2026-12-03 02:21:06+00 / 2026-12-03 02:21:07+00
+            wal start/stop: 00000001000000000000000A / 00000001000000000000000B
+            database size: 29.9MB, database backup size: 29.9MB
+            repo1: backup size: 3.6MB

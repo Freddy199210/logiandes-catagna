@@ -1,0 +1,6 @@
+﻿21:46:05.726 Modo async (synchronous_mode=false); líder inicial: pg-b
+21:46:14.999 Generador iniciado en nodo-a-1 (4 hilos, 240 s)
+21:47:43.040 Caída del primario pg-b por apagado: t_caida=1796266044.628
+21:50:32.034 Nuevo líder: pg-a
+21:50:44.706 VM de pg-b detenida por el apagado abrupto; se vuelve a encender
+21:53:06.299 pg-b reincorporado como réplica (streaming) 145 s después de arrancarlo

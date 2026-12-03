@@ -1,0 +1,123 @@
+# Patroni - miembro ${nodo} del clúster pg-pedidos (LogiAndes, Tarea 3)
+# Plantilla renderizada por infra/modules/datos. NO contiene secretos: las contraseñas llegan por
+# variables de entorno (PATRONI_SUPERUSER_PASSWORD, PATRONI_REPLICATION_PASSWORD,
+# PATRONI_REWIND_PASSWORD, PATRONI_RESTAPI_PASSWORD) desde /etc/patroni/patroni.env (0600),
+# que instalar-nodo.sh genera desde Parameter Store.
+scope: pg-pedidos
+namespace: /logiandes/
+name: ${nodo}
+
+log:
+  level: INFO
+  dir: /var/log/patroni
+  file_num: 4
+  file_size: 10485760
+
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: ${ip}:8008
+  # Las operaciones que modifican el clúster (switchover, reinicio, configuración) exigen
+  # usuario y contraseña (PATRONI_RESTAPI_USERNAME / PATRONI_RESTAPI_PASSWORD). Las consultas
+  # GET /primary y /replica que usa HAProxy son de solo lectura.
+
+etcd3:
+  hosts:
+%{ for h in miembros ~}
+    - ${h}:2379
+%{ endfor ~}
+
+bootstrap:
+  # Configuración dinámica (se guarda en etcd; se cambia con patronictl edit-config)
+  dcs:
+    ttl: 30                            # vida de la clave de líder
+    loop_wait: 10                      # ciclo de Patroni
+    retry_timeout: 10                  # reintentos ante etcd/PostgreSQL antes de degradar
+    maximum_lag_on_failover: 1048576   # 1 MiB: una réplica más atrasada no es candidata
+    synchronous_mode: false            # modo inicial asíncrono; el experimento lo cambia a quorum
+    synchronous_node_count: 1          # quórum ANY 1 de las réplicas cuando synchronous_mode=quorum
+    failsafe_mode: false
+    postgresql:
+      use_pg_rewind: true              # el antiguo primario se reincorpora como réplica
+      use_slots: true                  # ranuras de replicación: el primario retiene el WAL de cada réplica
+      parameters:
+        wal_level: replica
+        hot_standby: "on"
+        max_connections: 100
+        max_wal_senders: 10
+        max_replication_slots: 10
+        wal_keep_size: 256MB
+        wal_log_hints: "on"            # requisito de pg_rewind (además de data-checksums)
+        archive_mode: "on"
+        archive_command: pgbackrest --stanza=logiandes archive-push %p
+        archive_timeout: 60            # RPO acotado a 60 s aunque no haya escrituras
+        password_encryption: scram-sha-256
+        ssl: "on"
+        ssl_cert_file: /etc/patroni/tls/servidor.crt
+        ssl_key_file: /etc/patroni/tls/servidor.key
+        ssl_ca_file: /etc/patroni/tls/ca.crt
+        ssl_min_protocol_version: TLSv1.2
+        shared_buffers: 128MB          # t3.micro (1 GiB)
+        effective_cache_size: 512MB
+        work_mem: 4MB
+        synchronous_commit: "on"
+        track_commit_timestamp: "on"   # permite fechar cada transacción en el análisis de PITR
+        log_line_prefix: "%m [%p] %q%u@%d "
+        log_min_duration_statement: 1000
+  initdb:
+    - encoding: UTF8
+    - locale: C.UTF-8
+    - data-checksums
+    - auth-local: peer
+    - auth-host: scram-sha-256
+
+postgresql:
+  listen: 0.0.0.0:5432
+  connect_address: ${ip}:5432
+  use_unix_socket: true
+  data_dir: /var/lib/postgresql/${version_pg}/pedidos
+  bin_dir: /usr/lib/postgresql/${version_pg}/bin
+  pgpass: /var/lib/postgresql/.pgpass.patroni
+  authentication:
+    superuser:
+      username: postgres
+    replication:
+      username: replicador
+      sslmode: verify-full
+      sslrootcert: /etc/patroni/tls/ca.crt
+    rewind:
+      username: rewind
+      sslmode: verify-full
+      sslrootcert: /etc/patroni/tls/ca.crt
+  parameters:
+    unix_socket_directories: /var/run/postgresql
+  recovery_conf:
+    restore_command: pgbackrest --stanza=logiandes archive-get %f "%p"
+  create_replica_methods:
+    - basebackup
+  basebackup:
+    checkpoint: fast
+  # Acceso: solo TLS + SCRAM. Aplicación solo desde las subredes de aplicación; replicación y
+  # pg_rewind solo entre miembros (subredes de datos). Todo lo demás se rechaza explícitamente.
+  pg_hba:
+    - local   all          postgres                     peer
+    - local   all          all                          scram-sha-256
+    # Patroni 4 (modo quórum) abre en cada réplica una conexión de replicación a su propio PostgreSQL
+    - hostssl replication  replicador   127.0.0.1/32  scram-sha-256
+%{ for c in cidrs_datos ~}
+    - hostssl replication  replicador   ${c}  scram-sha-256
+    - hostssl postgres     rewind       ${c}  scram-sha-256
+%{ endfor ~}
+%{ for c in cidrs_app ~}
+    - hostssl pedidos      app          ${c}  scram-sha-256
+%{ endfor ~}
+    - hostnossl all        all          0.0.0.0/0     reject
+    - host    all          all          0.0.0.0/0     reject
+
+watchdog:
+  mode: "off"
+
+tags:
+  nofailover: false
+  noloadbalance: false
+  clonefrom: false
+  nosync: false

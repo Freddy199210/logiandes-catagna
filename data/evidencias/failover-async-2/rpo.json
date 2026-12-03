@@ -1,0 +1,14 @@
+{
+  "servidor_nuevo_primario": "10.0.20.10/32",
+  "en_recuperacion": false,
+  "timeline": 5,
+  "acks": 352121,
+  "ultimo_ack": 5352125,
+  "escrituras_confirmadas_perdidas": 0,
+  "ids_perdidos": [],
+  "t_ack_perdidos": [],
+  "en_duda": 4,
+  "en_duda_que_si_se_confirmaron": 0,
+  "formula_guia_ultimo_ack_menos_count": 4,
+  "nota_formula": "con varios hilos incluye los ids en duda que no se confirmaron; la medida exacta es escrituras_confirmadas_perdidas"
+}

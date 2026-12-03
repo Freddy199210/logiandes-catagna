@@ -1,0 +1,15 @@
+{
+    "hilos":  4,
+    "segundos_despues":  120,
+    "nuevo_lider":  "pg-a",
+    "segundos_antes":  60,
+    "estado_reincorporado":  "streaming",
+    "modo":  "async",
+    "t_reinicio_antiguo":  1796266244.706,
+    "lider_inicial":  "pg-b",
+    "t_caida":  1796266044.628,
+    "corrida":  "async-1",
+    "nota":  "meta.json reconstruido desde eventos.log (el paso 7 fall? por un error de comillas ya corregido)",
+    "metodo":  "apagado",
+    "t_reincorporado":  1796266386.299
+}

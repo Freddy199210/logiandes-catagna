@@ -1,0 +1,48 @@
+# pgBackRest - LogiAndes, clúster pg-pedidos (Tarea 3). Archivo /etc/pgbackrest/pgbackrest.conf.
+# SIN SECRETOS: la clave de cifrado del repositorio (repo1-cipher-pass) está en
+# /etc/pgbackrest/conf.d/cifrado.conf (0640 root:postgres), generado desde Parameter Store, y las
+# credenciales de S3 son temporales, del rol de IAM de la instancia (repo1-s3-key-type=auto).
+[global]
+# Repositorio en S3 (provisional; la Tarea 4 lo migra a MinIO con cifrado gestionado por Vault)
+repo1-type=s3
+repo1-s3-bucket=${bucket}
+repo1-s3-endpoint=s3.${region}.amazonaws.com
+repo1-s3-region=${region}
+repo1-s3-uri-style=host
+repo1-s3-key-type=auto
+repo1-path=/pgbackrest/pg-pedidos
+# Cifrado del lado del cliente: S3 solo recibe datos cifrados
+repo1-cipher-type=aes-256-cbc
+# Retención: ${completos} completos (semanales) y ${diferenc} diferenciales (diarios). El WAL se
+# conserva desde el completo más antiguo, lo que da una ventana de PITR de unas dos semanas.
+repo1-retention-full=${completos}
+repo1-retention-diff=${diferenc}
+repo1-bundle=y
+repo1-block=y
+
+# Archivado continuo y asíncrono del WAL: archive-push solo encola en el spool local y procesos
+# en segundo plano lo suben, de modo que una latencia alta de S3 no frena los COMMIT.
+archive-async=y
+spool-path=/var/spool/pgbackrest
+archive-push-queue-max=1GiB
+
+compress-type=zst
+compress-level=3
+process-max=2
+start-fast=y
+delta=y
+
+log-level-console=info
+log-level-file=detail
+log-path=/var/log/pgbackrest
+
+[global:archive-push]
+process-max=2
+
+[global:archive-get]
+process-max=2
+
+[logiandes]
+pg1-path=/var/lib/postgresql/${version_pg}/pedidos
+pg1-socket-path=/var/run/postgresql
+pg1-user=postgres

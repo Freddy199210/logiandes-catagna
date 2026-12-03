@@ -1,0 +1,37 @@
+﻿  Minimum recovery ending location: 0/0
+  Min recovery ending loc's timeline: 0
+2026-12-03 02:50:58,836 INFO: doing crash recovery in a single user mode
+  Minimum recovery ending location: 0/0
+  Min recovery ending loc's timeline: 0
+2026-12-03 02:50:59,543 INFO: primary: history=1	0/17000000	no recovery target specified
+2	0/1EEE64B8	no recovery target specified
+2026-12-03 02:50:59,595 INFO: running pg_rewind from pg-a
+2026-12-03 02:51:00,419 INFO: running pg_rewind from dbname=postgres user=rewind host=10.0.20.10 port=5432 sslmode=verify-full sslrootcert=/etc/patroni/tls/ca.crt target_session_attrs=read-write
+2026-12-03 02:51:00,717 INFO: running pg_rewind from pg-a in progress
+2026-12-03 02:51:06,172 INFO: pg_rewind exit code=0
+2026-12-03 02:51:06,172 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/1EEE64B8 on timeline 2
+pg_rewind: rewinding from last common checkpoint at 0/1E4E07C0 on timeline 2
+pg_rewind: Done!
+  Database cluster state: in archive recovery
+  Minimum recovery ending location: 0/24000028
+  Min recovery ending loc's timeline: 3
+2026-12-03 02:51:06,219 INFO: starting as a secondary
+  Minimum recovery ending location: 0/0
+  Min recovery ending loc's timeline: 0
+2026-12-03 13:41:29,311 INFO: doing crash recovery in a single user mode
+  Minimum recovery ending location: 0/0
+  Min recovery ending loc's timeline: 0
+2026-12-03 13:41:29,904 INFO: primary: history=1	0/17000000	no recovery target specified
+2	0/1EEE64B8	no recovery target specified
+3	0/2705D030	no recovery target specified
+4	0/33D4DB58	no recovery target specified
+2026-12-03 13:41:29,957 INFO: running pg_rewind from pg-a
+2026-12-03 13:41:30,985 INFO: running pg_rewind from dbname=postgres user=rewind host=10.0.20.10 port=5432 sslmode=verify-full sslrootcert=/etc/patroni/tls/ca.crt target_session_attrs=read-write
+2026-12-03 13:41:37,327 INFO: pg_rewind exit code=0
+2026-12-03 13:41:37,327 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/33D4DB58 on timeline 4
+pg_rewind: rewinding from last common checkpoint at 0/310000B8 on timeline 4
+pg_rewind: Done!
+  Database cluster state: in archive recovery
+  Minimum recovery ending location: 0/3A000028
+  Min recovery ending loc's timeline: 5
+2026-12-03 13:41:37,372 INFO: starting as a secondary

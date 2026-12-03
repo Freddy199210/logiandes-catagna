@@ -5,6 +5,10 @@ locals {
   # índice de cada zona -> desplazamiento del /24 dentro de la VPC
   zonas = { for i, z in var.zonas : z => i }
   letra = { for i, z in var.zonas : z => substr("abcdefgh", i, 1) }
+  # Tarea 3: la capa de datos puede usar más zonas que la de aplicación (quórum de etcd en 3 zonas)
+  lista_zonas_datos = coalesce(var.zonas_datos, var.zonas)
+  zonas_datos       = { for i, z in local.lista_zonas_datos : z => i }
+  letra_datos       = { for i, z in local.lista_zonas_datos : z => substr("abcdefgh", i, 1) }
 }
 
 resource "aws_vpc" "this" {
@@ -40,11 +44,11 @@ resource "aws_subnet" "app" {
 }
 
 resource "aws_subnet" "datos" {
-  for_each          = local.zonas
+  for_each          = local.zonas_datos
   vpc_id            = aws_vpc.this.id
   availability_zone = each.key
-  cidr_block        = cidrsubnet(var.cidr, 8, 20 + each.value) # 10.0.20.0/24, 10.0.21.0/24
-  tags              = merge(var.etiquetas, { Name = "${var.nombre}-datos-${local.letra[each.key]}", Capa = "datos" })
+  cidr_block        = cidrsubnet(var.cidr, 8, 20 + each.value) # 10.0.20.0/24, 10.0.21.0/24, 10.0.22.0/24
+  tags              = merge(var.etiquetas, { Name = "${var.nombre}-datos-${local.letra_datos[each.key]}", Capa = "datos" })
 }
 
 # ---------------------------------------------------------------------------
@@ -100,7 +104,8 @@ resource "aws_route_table_association" "app" {
   route_table_id = aws_route_table.app.id
 }
 
-# Datos: solo ruta local (sin salida a Internet en ningún caso)
+# Datos: solo ruta local y endpoint de S3. La salida a Internet únicamente puede añadirse de forma
+# temporal desde el entorno (variable salida_temporal) para instalar paquetes, y se retira después.
 resource "aws_route_table" "datos" {
   vpc_id = aws_vpc.this.id
   tags   = merge(var.etiquetas, { Name = "${var.nombre}-rt-datos" })
@@ -110,6 +115,19 @@ resource "aws_route_table_association" "datos" {
   for_each       = aws_subnet.datos
   subnet_id      = each.value.id
   route_table_id = aws_route_table.datos.id
+}
+
+# Endpoint de puerta de enlace para S3 (sin costo): el repositorio de pgBackRest se alcanza
+# desde la subred de datos sin ruta a Internet (Tarea 3).
+data "aws_region" "actual" {}
+
+resource "aws_vpc_endpoint" "s3" {
+  count             = var.endpoint_s3 ? 1 : 0
+  vpc_id            = aws_vpc.this.id
+  service_name      = "com.amazonaws.${data.aws_region.actual.region}.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = [aws_route_table.datos.id]
+  tags              = merge(var.etiquetas, { Name = "${var.nombre}-vpce-s3" })
 }
 
 # ---------------------------------------------------------------------------
@@ -221,6 +239,87 @@ resource "aws_vpc_security_group_ingress_rule" "datos_desde_app" {
   ip_protocol       = "tcp"
   from_port         = var.puerto_datos
   to_port           = var.puerto_datos
+}
+
+# ---------------------------------------------------------------------------
+# Tarea 3: flujos internos del clúster PostgreSQL (Patroni + etcd) y administración
+# ---------------------------------------------------------------------------
+locals {
+  # puerto(s) -> propósito, solo entre miembros de sg-datos
+  puertos_cluster = {
+    "5432" = { desde = 5432, hasta = 5432, uso = "Replicacion en flujo y pg_rewind" }
+    "2379" = { desde = 2379, hasta = 2380, uso = "etcd (clientes y pares)" }
+    "8008" = { desde = 8008, hasta = 8008, uso = "API REST de Patroni entre miembros" }
+  }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "datos_cluster" {
+  for_each                     = local.puertos_cluster
+  security_group_id            = aws_security_group.datos.id
+  description                  = each.value.uso
+  referenced_security_group_id = aws_security_group.datos.id
+  ip_protocol                  = "tcp"
+  from_port                    = each.value.desde
+  to_port                      = each.value.hasta
+}
+
+resource "aws_vpc_security_group_egress_rule" "datos_cluster" {
+  for_each                     = local.puertos_cluster
+  security_group_id            = aws_security_group.datos.id
+  description                  = each.value.uso
+  referenced_security_group_id = aws_security_group.datos.id
+  ip_protocol                  = "tcp"
+  from_port                    = each.value.desde
+  to_port                      = each.value.hasta
+}
+
+# Nodos de aplicación (HAProxy) -> API REST de Patroni: health checks /primary y /replica
+resource "aws_vpc_security_group_egress_rule" "app_a_patroni" {
+  security_group_id            = aws_security_group.app.id
+  description                  = "Health checks de HAProxy a Patroni"
+  referenced_security_group_id = aws_security_group.datos.id
+  ip_protocol                  = "tcp"
+  from_port                    = 8008
+  to_port                      = 8008
+}
+
+resource "aws_vpc_security_group_ingress_rule" "patroni_desde_app" {
+  security_group_id            = aws_security_group.datos.id
+  description                  = "Health checks de HAProxy desde los nodos de aplicacion"
+  referenced_security_group_id = aws_security_group.app.id
+  ip_protocol                  = "tcp"
+  from_port                    = 8008
+  to_port                      = 8008
+}
+
+# Bastión -> nodos de datos (22): administración por ProxyJump
+resource "aws_vpc_security_group_egress_rule" "bastion_a_datos" {
+  security_group_id            = aws_security_group.bastion.id
+  description                  = "Administracion de los nodos de datos (ProxyJump)"
+  referenced_security_group_id = aws_security_group.datos.id
+  ip_protocol                  = "tcp"
+  from_port                    = 22
+  to_port                      = 22
+}
+
+resource "aws_vpc_security_group_ingress_rule" "datos_ssh_desde_bastion" {
+  security_group_id            = aws_security_group.datos.id
+  description                  = "SSH solo desde el bastion"
+  referenced_security_group_id = aws_security_group.bastion.id
+  ip_protocol                  = "tcp"
+  from_port                    = 22
+  to_port                      = 22
+}
+
+# Datos -> S3 (443) solo a través del endpoint de puerta de enlace (lista de prefijos de S3)
+resource "aws_vpc_security_group_egress_rule" "datos_a_s3" {
+  count             = var.endpoint_s3 ? 1 : 0
+  security_group_id = aws_security_group.datos.id
+  description       = "pgBackRest hacia S3 por el endpoint de la VPC"
+  prefix_list_id    = aws_vpc_endpoint.s3[0].prefix_list_id
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
 }
 
 # Nodos -> Internet (80/443) solo si existe la NAT (repositorios de paquetes)

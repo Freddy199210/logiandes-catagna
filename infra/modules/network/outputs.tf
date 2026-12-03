@@ -24,8 +24,26 @@ output "subredes_app" {
 }
 
 output "subredes_datos" {
-  description = "IDs de las subredes de datos sin salida a Internet (reservadas para la Tarea 3)."
-  value       = [for z in var.zonas : aws_subnet.datos[z].id]
+  description = "IDs de las subredes de datos sin salida a Internet, en el orden de zonas_datos."
+  value       = [for z in local.lista_zonas_datos : aws_subnet.datos[z].id]
+}
+
+output "zonas_datos" {
+  description = "Zonas de las subredes de datos, en el mismo orden que subredes_datos."
+  value       = local.lista_zonas_datos
+}
+
+output "tablas_rutas" {
+  description = "IDs de las tablas de rutas privadas (para la salida temporal de aprovisionamiento)."
+  value = {
+    app   = aws_route_table.app.id
+    datos = aws_route_table.datos.id
+  }
+}
+
+output "prefijo_s3" {
+  description = "Lista de prefijos administrada de S3 (endpoint de puerta de enlace), o null si no se creó."
+  value       = var.endpoint_s3 ? aws_vpc_endpoint.s3[0].prefix_list_id : null
 }
 
 output "cidrs" {

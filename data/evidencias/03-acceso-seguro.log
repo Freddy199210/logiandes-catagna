@@ -1,0 +1,140 @@
+# Pruebas de acceso a la capa de datos - 2026-12-02T21:25:50
+
+## Lectura-escritura por HAProxy (127.0.0.1:5000) con TLS verify-full y SCRAM
+[nodo-a-1] $ psql 'host=127.0.0.1 port=5000 dbname=pedidos user=app sslmode=verify-full sslrootcert=/etc/logiandes/ca.crt' -Atc "select inet_server_addr(), pg_is_in_recovery(), system_user, (select version||' '||cipher from pg_stat_ssl where pid = pg_backend_pid())"
+10.0.22.10|f|scram-sha-256:app|TLSv1.3 TLS_AES_256_GCM_SHA384
+[codigo 0]
+
+## Solo lectura por HAProxy (127.0.0.1:5001): debe llegar a una réplica
+[nodo-a-1] $ for i in 1 2; do psql 'host=127.0.0.1 port=5001 dbname=pedidos user=app sslmode=verify-full sslrootcert=/etc/logiandes/ca.crt' -Atc 'select inet_server_addr(), pg_is_in_recovery()'; done
+10.0.20.10|t
+10.0.21.10|t
+[codigo 0]
+
+## Escritura en el punto de solo lectura: debe fallar
+[nodo-a-1] $ psql 'host=127.0.0.1 port=5001 dbname=pedidos user=app sslmode=verify-full sslrootcert=/etc/logiandes/ca.crt' -c "insert into prueba_failover(id, corrida) values (-1, 'x')"
+ERROR:  cannot execute INSERT in a read-only transaction
+[codigo 1]
+
+## Conexión SIN TLS (sslmode=disable): debe rechazarse por pg_hba
+[nodo-a-1] $ psql 'host=127.0.0.1 port=5000 dbname=pedidos user=app sslmode=disable' -c 'select 1'
+psql: error: connection to server at "127.0.0.1", port 5000 failed: FATAL:  pg_hba.conf rejects connection for host "10.0.10.101", user "app", database "pedidos", no encryption
+[codigo 2]
+
+## Superusuario postgres desde la red de aplicación: sin entrada en pg_hba
+[nodo-a-1] $ PGPASSWORD=cualquiera psql 'host=10.0.22.10 port=5432 dbname=postgres user=postgres sslmode=require' -c 'select 1'
+psql: error: connection to server at "10.0.22.10", port 5432 failed: FATAL:  pg_hba.conf rejects connection for host "10.0.10.101", user "postgres", database "postgres", SSL encryption
+[codigo 2]
+
+## Rol app hacia otra base (postgres): sin entrada en pg_hba
+[nodo-a-1] $ psql 'host=127.0.0.1 port=5000 dbname=postgres user=app sslmode=verify-full sslrootcert=/etc/logiandes/ca.crt' -c 'select 1'
+psql: error: connection to server at "127.0.0.1", port 5000 failed: FATAL:  pg_hba.conf rejects connection for host "10.0.10.101", user "app", database "postgres", SSL encryption
+[codigo 2]
+
+## Contraseña incorrecta: SCRAM la rechaza
+[nodo-a-1] $ PGPASSFILE=/dev/null PGPASSWORD=incorrecta psql 'host=127.0.0.1 port=5000 dbname=pedidos user=app sslmode=verify-full sslrootcert=/etc/logiandes/ca.crt' -c 'select 1'
+psql: error: connection to server at "127.0.0.1", port 5000 failed: FATAL:  password authentication failed for user "app"
+[codigo 2]
+
+## Desde el bastión (fuera de la red de aplicación) al 5432: bloqueado por grupos de seguridad
+[bastion] $ timeout 5 bash -c 'echo > /dev/tcp/10.0.22.10/5432' && echo ABIERTO || echo 'sin conexión (filtrado)'
+sin conexión (filtrado)
+[codigo 0]
+
+## Reglas pg_hba efectivas en el primario pg-c
+[pg-c] $ sudo -u postgres psql -Atc "select line_number, type, database, user_name, address, netmask, auth_method from pg_hba_file_rules order by line_number"
+3|local|{all}|{postgres}|||peer
+4|local|{all}|{all}|||scram-sha-256
+5|hostssl|{replication}|{replicador}|10.0.20.0|255.255.255.0|scram-sha-256
+6|hostssl|{postgres}|{rewind}|10.0.20.0|255.255.255.0|scram-sha-256
+7|hostssl|{replication}|{replicador}|10.0.21.0|255.255.255.0|scram-sha-256
+8|hostssl|{postgres}|{rewind}|10.0.21.0|255.255.255.0|scram-sha-256
+9|hostssl|{replication}|{replicador}|10.0.22.0|255.255.255.0|scram-sha-256
+10|hostssl|{postgres}|{rewind}|10.0.22.0|255.255.255.0|scram-sha-256
+11|hostssl|{pedidos}|{app}|10.0.10.0|255.255.255.0|scram-sha-256
+12|hostssl|{pedidos}|{app}|10.0.11.0|255.255.255.0|scram-sha-256
+13|hostnossl|{all}|{all}|0.0.0.0|0.0.0.0|reject
+14|host|{all}|{all}|0.0.0.0|0.0.0.0|reject
+[codigo 0]
+
+## Parámetros de TLS y autenticación en el primario
+[pg-c] $ sudo -u postgres psql -Atc "select name, setting from pg_settings where name in ('ssl','ssl_min_protocol_version','password_encryption','listen_addresses')"
+listen_addresses|0.0.0.0
+password_encryption|scram-sha-256
+ssl|on
+ssl_min_protocol_version|TLSv1.2
+[codigo 0]
+
+## Sin salida a Internet desde la subred de datos (tras retirar la salida temporal)
+[pg-c] $ curl -sS -m 5 -o /dev/null https://apt.postgresql.org && echo CON-INTERNET || echo 'sin salida a Internet'
+sin salida a Internet
+[codigo 0]
+curl: (28) Connection timed out after 5002 milliseconds
+
+## S3 sí es accesible por el endpoint de la VPC (pgbackrest check)
+[pg-c] $ sudo -u postgres pgbackrest --stanza=logiandes check
+2026-12-03 02:26:45.556 P00   INFO: check command begin 2.60.1: --exec-id=5802-8833ab63 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/17/pedidos --pg1-socket-path=/var/run/postgresql --pg1-user=postgres --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest/pg-pedidos --repo1-s3-bucket=logiandes-catagna-pgbackrest-857145818011 --repo1-s3-endpoint=s3.us-east-2.amazonaws.com --repo1-s3-key-type=auto --repo1-s3-region=us-east-2 --repo1-s3-uri-style=host --repo1-type=s3 --stanza=logiandes
+2026-12-03 02:26:45.566 P00   INFO: check repo1 configuration (primary)
+2026-12-03 02:26:45.716 P00   INFO: check repo1 archive for WAL (primary)
+2026-12-03 02:26:46.078 P00   INFO: WAL segment 00000001000000000000000E successfully archived to '/pgbackrest/pg-pedidos/archive/logiandes/17-1/0000000100000000/00000001000000000000000E-f2bc11f4e3835912950e459704211eefd6756572.zst' on repo1
+2026-12-03 02:26:46.078 P00   INFO: check command end: completed successfully (525ms)
+[codigo 0]
+
+## Reglas de entrada de sg-datos (AWS)
+----------------------------
+|  DescribeSecurityGroups  |
++-----------+--------------+
+|   hasta   |   puerto     |
++-----------+--------------+
+|  5432     |  5432        |
++-----------+--------------+
+||          cidr          ||
+|+------------------------+|
+||  10.0.10.0/24          ||
+||  10.0.11.0/24          ||
+|+------------------------+|
+||           sg           ||
+|+------------------------+|
+||  sg-0c8177b423aff0acb  ||
+|+------------------------+|
+|  DescribeSecurityGroups  |
++-----------+--------------+
+|   hasta   |   puerto     |
++-----------+--------------+
+|  2380     |  2379        |
++-----------+--------------+
+||           sg           ||
+|+------------------------+|
+||  sg-0c8177b423aff0acb  ||
+|+------------------------+|
+|  DescribeSecurityGroups  |
++-----------+--------------+
+|   hasta   |   puerto     |
++-----------+--------------+
+|  22       |  22          |
++-----------+--------------+
+||           sg           ||
+|+------------------------+|
+||  sg-08c68a65bf00457fe  ||
+|+------------------------+|
+|  DescribeSecurityGroups  |
++-----------+--------------+
+|   hasta   |   puerto     |
++-----------+--------------+
+|  8008     |  8008        |
++-----------+--------------+
+||           sg           ||
+|+------------------------+|
+||  sg-0c16093cd1bf90ff7  ||
+||  sg-0c8177b423aff0acb  ||
+|+------------------------+|
+
+## Rutas de la subred de datos (AWS)
+----------------------------------------------------------
+|                   DescribeRouteTables                  |
++-------------+---------------+--------------------------+
+|   destino   |   prefijos    |           via            |
++-------------+---------------+--------------------------+
+|  10.0.0.0/16|  None         |  local                   |
+|  None       |  pl-7ba54012  |  vpce-08e77d08d8f5555e0  |
++-------------+---------------+--------------------------+

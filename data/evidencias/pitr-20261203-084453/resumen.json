@@ -1,0 +1,16 @@
+﻿{
+    "objetivo":  "2026-12-03 13:45:40.506813+00",
+    "lider":  "pg-a",
+    "pedidos":  50000,
+    "borrado":  "inicio|13:45:46.687914\nDELETE 50000\nfin|13:45:46.724265",
+    "carga_fondo_restaurada":  "499|2026-12-03 13:45:40.480125\n0",
+    "control_coincide":  true,
+    "segundos_copia":  12.25,
+    "posterior_produccion":  "0\n1097",
+    "t_copia":  1796305623.3197274,
+    "tamano_bytes":  402830359,
+    "segundos_total":  16.51,
+    "t_fin":  1796305627.5867956,
+    "t_inicio":  1796305611.0729804,
+    "segundos_recuperacion":  4.27
+}
