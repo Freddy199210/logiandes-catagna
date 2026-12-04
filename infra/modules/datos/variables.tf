@@ -100,6 +100,28 @@ variable "crear_restauracion" {
   default     = true
 }
 
+variable "num_miembros" {
+  description = "Miembros del clúster Patroni + etcd (3 para alta disponibilidad, Tarea 3; 1 basta para pruebas de integración)."
+  type        = number
+  default     = 3
+
+  validation {
+    condition     = contains([1, 3], var.num_miembros)
+    error_message = "num_miembros debe ser 1 o 3 (etcd necesita un número impar de miembros)."
+  }
+}
+
+variable "ca_cert_pem" {
+  description = "Certificado de la CA del laboratorio (módulo pki)."
+  type        = string
+}
+
+variable "ca_key_pem" {
+  description = "Clave privada de la CA del laboratorio (módulo pki), para firmar los certificados de los miembros."
+  type        = string
+  sensitive   = true
+}
+
 variable "etiquetas" {
   description = "Etiquetas adicionales para todos los recursos del módulo."
   type        = map(string)

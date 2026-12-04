@@ -1,0 +1,27 @@
+# HashiCorp Vault del laboratorio LogiAndes (Tarea 4). Archivo /etc/vault.d/vault.hcl. Sin secretos.
+# Almacenamiento integrado (raft) en disco: los datos sobreviven a reinicios y Vault arranca SELLADO.
+# Desellado Shamir: 3 fragmentos, umbral 2 (procedimiento en storage/README.md).
+
+ui            = false
+disable_mlock = true   # requerido por raft; el nodo no tiene swap con secretos (swap cifrado no aplica)
+
+storage "raft" {
+  path    = "/opt/vault/data"
+  node_id = "kms-1"
+}
+
+# Solo escucha en el propio nodo: KES (local) y el operador por SSH. sg-kms no abre el 8200.
+listener "tcp" {
+  address         = "127.0.0.1:8200"
+  tls_cert_file   = "/opt/vault/tls/vault.crt"
+  tls_key_file    = "/opt/vault/tls/vault.key"
+  tls_min_version = "tls12"
+}
+
+# Vault 2.x exige autenticación en sys/generate-root por defecto. Como el token root se revoca tras
+# el arranque, la única forma de recuperarlo es con los fragmentos de desellado (quórum 2 de 3), así
+# que ese endpoint debe aceptar llamadas sin token (el listener solo escucha en 127.0.0.1).
+enable_unauthenticated_access = ["generate-root"]
+
+api_addr     = "https://127.0.0.1:8200"
+cluster_addr = "https://${ip}:8201"

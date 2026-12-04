@@ -1,0 +1,18 @@
+﻿# Tolerancia a fallas EC:2 - 2026-12-03T18:39:37
+18:39:56.625 etapa=base lecturas_ok=40 lecturas_error=0 escrituras_ok=20 escrituras_error=0  | unidades_en_linea=4 fuera_de_linea=0
+18:40:01.592 unidad minio2-d2 (vol-0927857554fce7634) desconectada en caliente (1 de 4 unidades fuera)
+18:40:21.400 etapa=falla-unidad lecturas_ok=40 lecturas_error=0 escrituras_ok=10 escrituras_error=0  | unidades_en_linea=3 fuera_de_linea=1
+18:40:42.328 unidad minio2-d2 reconectada y montada de nuevo en /data2
+[Green  ->  Green] documentos/tolerancia/unidad-recuperada-9.bin
+[Green  ->  Green] documentos/tolerancia/unidad-recuperada-9.bin
+Healed:	10/112 objects; 27 MiB in 1s
+18:41:16.640 etapa=unidad-recuperada lecturas_ok=40 lecturas_error=0 escrituras_ok=10 escrituras_error=0  | unidades_en_linea=4 fuera_de_linea=0
+18:41:20.070 nodo minio2 detenido (2 de 4 unidades fuera)
+18:42:19.950 etapa=falla-nodo lecturas_ok=40 lecturas_error=0 escrituras_ok=0 escrituras_error=10 mc: <ERROR> Failed to copy `/tmp/obj-tolerancia.bin`. Resource requested is unwritable, please reduce your request rate | unidades_en_linea=2 fuera_de_linea=2
+18:42:23.997 nodo minio2 de nuevo en línea
+autocuración: [Yellow -> Yellow] documentos/tolerancia/unidad-recuperada-9.bin
+[Yellow -> Yellow] documentos/tolerancia/unidad-recuperada-9.bin
+Healed:	0/122 objects; 30 MiB in 1s
+18:42:57.486 etapa=recuperado lecturas_ok=40 lecturas_error=0 escrituras_ok=10 escrituras_error=0  | unidades_en_linea=4 fuera_de_linea=0
+/data1: 50 objetos con fragmentos
+/data2: 50 objetos con fragmentos

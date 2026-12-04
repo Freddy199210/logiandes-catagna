@@ -1,0 +1,61 @@
+﻿
+cuenta         bucket     operacion resultado esperado    ok
+------         ------     --------- --------- --------    --
+svc-pedidos    documentos listar    PERMITIDO PERMITIDO True
+svc-pedidos    documentos escribir  PERMITIDO PERMITIDO True
+svc-pedidos    documentos leer      PERMITIDO PERMITIDO True
+svc-pedidos    documentos borrar    DENEGADO  DENEGADO  True
+svc-pedidos    evidencias listar    DENEGADO  DENEGADO  True
+svc-pedidos    evidencias escribir  DENEGADO  DENEGADO  True
+svc-pedidos    evidencias leer      DENEGADO  DENEGADO  True
+svc-pedidos    evidencias borrar    DENEGADO  DENEGADO  True
+svc-pedidos    pg-backups listar    DENEGADO  DENEGADO  True
+svc-pedidos    pg-backups escribir  DENEGADO  DENEGADO  True
+svc-pedidos    pg-backups leer      DENEGADO  DENEGADO  True
+svc-pedidos    pg-backups borrar    DENEGADO  DENEGADO  True
+svc-evidencias documentos listar    DENEGADO  DENEGADO  True
+svc-evidencias documentos escribir  DENEGADO  DENEGADO  True
+svc-evidencias documentos leer      DENEGADO  DENEGADO  True
+svc-evidencias documentos borrar    DENEGADO  DENEGADO  True
+svc-evidencias evidencias listar    PERMITIDO PERMITIDO True
+svc-evidencias evidencias escribir  PERMITIDO PERMITIDO True
+svc-evidencias evidencias leer      PERMITIDO PERMITIDO True
+svc-evidencias evidencias borrar    DENEGADO  DENEGADO  True
+svc-evidencias pg-backups listar    DENEGADO  DENEGADO  True
+svc-evidencias pg-backups escribir  DENEGADO  DENEGADO  True
+svc-evidencias pg-backups leer      DENEGADO  DENEGADO  True
+svc-evidencias pg-backups borrar    DENEGADO  DENEGADO  True
+svc-auditoria  documentos listar    PERMITIDO PERMITIDO True
+svc-auditoria  documentos escribir  DENEGADO  DENEGADO  True
+svc-auditoria  documentos leer      PERMITIDO PERMITIDO True
+svc-auditoria  documentos borrar    DENEGADO  DENEGADO  True
+svc-auditoria  evidencias listar    PERMITIDO PERMITIDO True
+svc-auditoria  evidencias escribir  DENEGADO  DENEGADO  True
+svc-auditoria  evidencias leer      PERMITIDO PERMITIDO True
+svc-auditoria  evidencias borrar    DENEGADO  DENEGADO  True
+svc-auditoria  pg-backups listar    PERMITIDO PERMITIDO True
+svc-auditoria  pg-backups escribir  DENEGADO  DENEGADO  True
+svc-auditoria  pg-backups leer      PERMITIDO PERMITIDO True
+svc-auditoria  pg-backups borrar    DENEGADO  DENEGADO  True
+svc-pgbackrest documentos listar    DENEGADO  DENEGADO  True
+svc-pgbackrest documentos escribir  DENEGADO  DENEGADO  True
+svc-pgbackrest documentos leer      DENEGADO  DENEGADO  True
+svc-pgbackrest documentos borrar    DENEGADO  DENEGADO  True
+svc-pgbackrest evidencias listar    DENEGADO  DENEGADO  True
+svc-pgbackrest evidencias escribir  DENEGADO  DENEGADO  True
+svc-pgbackrest evidencias leer      DENEGADO  DENEGADO  True
+svc-pgbackrest evidencias borrar    DENEGADO  DENEGADO  True
+svc-pgbackrest pg-backups listar    PERMITIDO PERMITIDO True
+svc-pgbackrest pg-backups escribir  PERMITIDO PERMITIDO True
+svc-pgbackrest pg-backups leer      PERMITIDO PERMITIDO True
+svc-pgbackrest pg-backups borrar    DENEGADO  DENEGADO  True
+
+
+
+Pruebas: 48; coinciden con lo esperado: 48
+
+Cuentas de respaldo adicionales (esperado: restauración solo lista/lee pg-backups; expiración lista/lee/escribe/borra solo en pg-backups):
+svc-restauracion       pg-backups  listar=PERMITIDO escribir=DENEGADO  leer=PERMITIDO borrar=DENEGADO
+svc-restauracion       documentos  listar=DENEGADO  escribir=DENEGADO  leer=DENEGADO  borrar=DENEGADO
+svc-pgbackrest-expira  pg-backups  listar=PERMITIDO escribir=PERMITIDO leer=PERMITIDO borrar=PERMITIDO
+svc-pgbackrest-expira  documentos  listar=DENEGADO  escribir=DENEGADO  leer=DENEGADO  borrar=DENEGADO

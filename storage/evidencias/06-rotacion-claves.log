@@ -1,0 +1,153 @@
+# RotaciÃ³n de claves del dominio documentos - 2026-12-03T18:43:17
+
+## Subida de guia-0001.pdf con la clave por defecto original  [nodo-a-1]
+c531a6d8ef0b86e82c4854df56dad2d71f606f8406bb9799517139f9404a0f8c  /tmp/guia-0001.pdf
+`/tmp/guia-0001.pdf` -> `svc-pedidos/documentos/2026/12/guia-0001.pdf`
+┌───────────┬─────────────┬──────────┬──────────────┐
+│ Total     │ Transferred │ Duration │ Speed        │
+│ 39.11 KiB │ 39.11 KiB   │ 00m00s   │ 757.89 KiB/s │
+└───────────┴─────────────┴──────────┴──────────────┘
+guia-0001.pdf clave=arn:aws:kms:clave-documentos sse=aws:kms version=2d6c4f2d-00e0-409b-8484-b6088dbf72e4
+
+## Inventario en Vault antes de la rotaciÃ³n  [kms]
+claves KMS guardadas por KES en Vault (kv/kes, cifradas con transit/kes-raiz):
+Error listing kv/kes: Error making API request.
+URL: GET https://127.0.0.1:8200/v1/kv/kes?list=true
+Code: 403. Errors:
+* 2 errors occurred:
+	* permission denied
+	* invalid token
+Error reading transit/keys/kes-raiz: Error making API request.
+URL: GET https://127.0.0.1:8200/v1/transit/keys/kes-raiz
+Code: 403. Errors:
+* 2 errors occurred:
+	* permission denied
+	* invalid token
+
+## Nueva clave clave-documentos-2 y cambio de la clave por defecto del bucket  [minio1]
+Auto encryption configuration has been set successfully for local/documentos
+Auto encryption 'sse-kms' is enabled with KeyID: clave-documentos-2
+┌──────────────────────────┐
+│ KMS Keys                 │
+├─────┬────────────────────┤
+│ S N │ NAME               │
+├─────┼────────────────────┤
+│   1 │ clave-documentos   │
+│   2 │ clave-documentos-2 │
+│   3 │ clave-evidencias   │
+│   4 │ clave-minio        │
+│   5 │ clave-respaldos    │
+└─────┴────────────────────┘
+
+## guia-0002.pdf usa la clave nueva; guia-0001 sigue legible con la original  [nodo-a-1]
+`/tmp/guia-0002.pdf` -> `svc-pedidos/documentos/2026/12/guia-0002.pdf`
+┌───────────┬─────────────┬──────────┬────────────┐
+│ Total     │ Transferred │ Duration │ Speed      │
+│ 39.09 KiB │ 39.09 KiB   │ 00m00s   │ 1.05 MiB/s │
+└───────────┴─────────────┴──────────┴────────────┘
+guia-0001.pdf clave=arn:aws:kms:clave-documentos sse=aws:kms version=2d6c4f2d-00e0-409b-8484-b6088dbf72e4
+guia-0002.pdf clave=arn:aws:kms:clave-documentos-2 sse=aws:kms version=456b61e1-af3c-4ed3-b46a-96f80d183da8
+lectura guia-0001:
+c531a6d8ef0b86e82c4854df56dad2d71f606f8406bb9799517139f9404a0f8c  -
+c531a6d8ef0b86e82c4854df56dad2d71f606f8406bb9799517139f9404a0f8c  /tmp/guia-0001.pdf
+
+## Recifrado de los objetos antiguos con clave-documentos-2  [minio1]
+└────────────┴─────────────┴──────────┴────────────┘
+recifrado: tolerancia/unidad-recuperada-8.bin (arn:aws:kms:clave-documentos -> clave-documentos-2)
+`local/documentos/tolerancia/unidad-recuperada-9.bin` -> `local/documentos/tolerancia/unidad-recuperada-9.bin`
+┌────────────┬─────────────┬──────────┬────────────┐
+│ Total      │ Transferred │ Duration │ Speed      │
+│ 256.00 KiB │ 256.00 KiB  │ 00m00s   │ 7.07 MiB/s │
+└────────────┴─────────────┴──────────┴────────────┘
+recifrado: tolerancia/unidad-recuperada-9.bin (arn:aws:kms:clave-documentos -> clave-documentos-2)
+objetos actuales por clave:
+     54 arn:aws:kms:clave-documentos-2
+
+## VerificaciÃ³n: guia-0001 recifrada y legible  [nodo-a-1]
+guia-0001.pdf clave=arn:aws:kms:clave-documentos-2 sse=aws:kms version=2e8cac4a-d9ad-4b6b-b610-14fb2206e18b
+c531a6d8ef0b86e82c4854df56dad2d71f606f8406bb9799517139f9404a0f8c  -
+
+## Inventario de versiones y retiro de las versiones con la clave anterior  [minio1]
+versiones (todas) por clave antes del retiro:
+    133 arn:aws:kms:clave-documentos
+     54 arn:aws:kms:clave-documentos-2
+eliminando versiones no actuales (cifradas con la clave anterior):
+Removed `local/documentos/tolerancia/unidad-recuperada-9.bin` (versionId=b37e20af-0db6-4225-a9c5-04dac842b11f).
+Removed `local/documentos/tolerancia/unidad-recuperada-9.bin` (versionId=9a69c453-3f89-4d7b-a645-a894663678b8).
+Removed `local/documentos/tolerancia/unidad-recuperada-9.bin` (versionId=53abc4bd-9267-42af-b133-e3368b8685bc).
+versiones restantes por clave:
+     54 arn:aws:kms:clave-documentos-2
+
+## Retiro de clave-documentos en KES (y por tanto en Vault)  [minio1]
+http_code=200
+┌──────────────────────────┐
+│ KMS Keys                 │
+├─────┬────────────────────┤
+│ S N │ NAME               │
+├─────┼────────────────────┤
+│   1 │ clave-documentos-2 │
+│   2 │ clave-evidencias   │
+│   3 │ clave-minio        │
+│   4 │ clave-respaldos    │
+└─────┴────────────────────┘
+
+## Inventario en Vault despuÃ©s del retiro  [kms]
+claves KMS guardadas por KES en Vault (kv/kes, cifradas con transit/kes-raiz):
+Error listing kv/kes: Error making API request.
+URL: GET https://127.0.0.1:8200/v1/kv/kes?list=true
+Code: 403. Errors:
+* 2 errors occurred:
+	* permission denied
+	* invalid token
+Error reading transit/keys/kes-raiz: Error making API request.
+URL: GET https://127.0.0.1:8200/v1/transit/keys/kes-raiz
+Code: 403. Errors:
+* 2 errors occurred:
+	* permission denied
+	* invalid token
+
+## Lectura de todos los objetos de documentos tras el retiro y subida nueva  [nodo-a-1]
+lecturas_ok=54 lecturas_error=0
+`/tmp/guia-0002.pdf` -> `svc-pedidos/documentos/2026/12/guia-0003.pdf`
+┌───────────┬─────────────┬──────────┬────────────┐
+│ Total     │ Transferred │ Duration │ Speed      │
+│ 39.09 KiB │ 39.09 KiB   │ 00m00s   │ 1.13 MiB/s │
+└───────────┴─────────────┴──────────┴────────────┘
+guia-0003.pdf clave=arn:aws:kms:clave-documentos-2 sse=aws:kms version=d7e64ec3-7f55-4a32-b9f6-da4d6a2ff5d0
+
+## RotaciÃ³n de la clave raÃ­z transit/kes-raiz (las claves KMS siguen descifrÃ¡ndose)  [kms]
+Error writing data to transit/keys/kes-raiz/rotate: Error making API request.
+URL: PUT https://127.0.0.1:8200/v1/transit/keys/kes-raiz/rotate
+Code: 403. Errors:
+* 2 errors occurred:
+	* permission denied
+	* invalid token
+
+## Tras rotar kes-raiz: KES sigue sirviendo claves (subida y lectura)  [nodo-a-1]
+`/tmp/guia-0001.pdf` -> `svc-pedidos/documentos/2026/12/guia-0004.pdf`
+┌───────────┬─────────────┬──────────┬────────────┐
+│ Total     │ Transferred │ Duration │ Speed      │
+│ 39.11 KiB │ 39.11 KiB   │ 00m00s   │ 1.13 MiB/s │
+└───────────┴─────────────┴──────────┴────────────┘
+c531a6d8ef0b86e82c4854df56dad2d71f606f8406bb9799517139f9404a0f8c  -
+guia-0004.pdf clave=arn:aws:kms:clave-documentos-2 sse=aws:kms version=a6fbc9d1-d09f-4446-9276-7954101ae238
+
+## Inventario en Vault tras el retiro de clave-documentos (token de operador, sin acceso a secretos)
+claves KMS que KES guarda en Vault (kv/kes), cifradas con transit/kes-raiz:
+Keys
+----
+clave-documentos-2
+clave-evidencias
+clave-minio
+clave-respaldos
+¿El operador puede leer el contenido de una clave?
+Code: 403. Errors:
+	* permission denied
+{"clave":"kes-raiz","tipo":"aes256-gcm96","exportable":false,"version_vigente":1}
+## Rotación de la clave raíz transit/kes-raiz
+{"version_vigente":2,"version_minima_descifrado":1}
+
+## Tras rotar kes-raiz: KES sigue sirviendo claves (subida y lectura)
+c531a6d8ef0b86e82c4854df56dad2d71f606f8406bb9799517139f9404a0f8c  -
+guia-0005.pdf clave=arn:aws:kms:clave-documentos-2
+lecturas_ok_tras_rotar_kes_raiz=57

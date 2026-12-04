@@ -51,3 +51,12 @@ La implementación de la red y el cómputo con OpenTofu obligó a ajustar cuatro
 (+) Sin NAT, el costo del entorno dev se reduce al balanceador, tres instancias t3.micro y las IP públicas, y se destruye con `tofu destroy` al terminar cada sesión.
 
 **Cumplimiento.** `tofu validate`, `tflint` y gitleaks en cada cambio; la prueba de falla de un nodo (`infra/scripts/prueba-falla.ps1`) como función de aptitud de alta disponibilidad.
+
+## Actualización (Tarea 4, 2026-12-03): residencia de los datos y almacenamiento
+
+La decisión de fondo se mantiene: cómputo y datos vivos en la nube pública AWS, en la región del entorno. La Tarea 4 precisa dos puntos (ver ADR-0006):
+
+- **Almacenamiento de objetos:** en lugar de S3 con claves del proveedor, los documentos, las evidencias y los respaldos viven en MinIO dentro de la VPC, cifrados con claves que KES guarda en un Vault operado por LogiAndes. El proveedor solo almacena texto cifrado.
+- **Segunda ubicación:** la copia fuera del sitio pasa de us-east-1 (prohibida por la SCP de la cuenta y fuera de la jurisdicción preferida) a un MinIO en un centro de datos de Quito, con su propio KES y una réplica de Vault.
+
+**Consecuencias de la actualización.** (+) Desaparece la dependencia de una segunda región de AWS y existe una copia íntegra bajo jurisdicción ecuatoriana. (−) Se añade un sitio físico que operar (MinIO + Vault en Quito).

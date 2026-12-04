@@ -129,3 +129,16 @@ Mediciones de la capa de datos desplegada (Patroni + etcd en tres zonas, pgBackR
 | R-18 | Repositorio de respaldos en la misma región que la base (nuevo) | Medio | Migrar el repositorio a MinIO en otro dominio de fallo y verificar su integridad | Tarea 4 |
 
 Resumen tras la Tarea 3: R-01 y R-04 dejan de ser riesgos altos, R-05 se cierra y se registran dos riesgos medios nuevos (R-17 y R-18).
+
+## Actualización de la Tarea 4 (2026-12-03)
+
+Almacenamiento de objetos MinIO (4 unidades EC:2, TLS) con SSE-KMS y claves en Vault mediante KES; cuentas de servicio con mínimo privilegio verificadas en 56 pruebas; rotación de claves sin pérdida de acceso; desellado probado; respaldos de la Tarea 3 migrados y restaurados (ver `informe-tarea4.md` y ADR-0006).
+
+| ID | Riesgo | Estado anterior → nuevo | Evidencia o acción pendiente | Tarea |
+|---|---|---|---|---|
+| R-08 | Cifrado no verificado | Bajo → Cerrado en el almacenamiento | SSE-KMS por defecto en los tres buckets con clave por dominio; TLS en S3, KES (mTLS) y Vault; falta la política como código | PF |
+| R-18 | Repositorio de respaldos en la misma región | Medio → Medio (mitigado en diseño) | repo2 en MinIO con claves propias; la copia en Quito (ADR-0006) queda por construir | PF |
+| R-17 | etcd y API de Patroni sin TLS | Medio (sin cambio) | La Tarea 4 se centró en el almacenamiento; se aplicará la PKI del módulo `pki` | PF |
+| R-19 | La edición comunitaria de MinIO dejó de distribuir binarios (410 en dl.min.io) (nuevo) | Medio | Versión fijada y verificada por SHA-256; evaluar compilación desde el código fuente o Ceph RGW | PF |
+| R-20 | Perder 2 de los 3 fragmentos de desellado hace ilegibles todos los objetos (nuevo) | Medio | Custodios separados, revisión trimestral, fragmentos cifrados con PGP en producción | PF |
+| R-21 | La cuota de 16 vCPU de la cuenta limita la topología de laboratorio (nuevo) | Bajo | 2 nodos × 2 unidades en lugar de 4 × 1; módulo parametrizable | — |

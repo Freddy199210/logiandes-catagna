@@ -1,0 +1,25 @@
+[Unit]
+Description=MinIO distribuido (LogiAndes)
+Documentation=https://min.io/docs/minio/linux/index.html
+Wants=network-online.target
+After=network-online.target
+AssertFileIsExecutable=/usr/local/bin/minio
+
+[Service]
+Type=notify
+User=minio-user
+Group=minio-user
+WorkingDirectory=/usr/local
+# Configuración sin secretos y credenciales de administración (0600, generadas desde Parameter Store)
+EnvironmentFile=/etc/default/minio
+EnvironmentFile=/etc/minio/secretos.env
+ExecStart=/usr/local/bin/minio server $MINIO_OPTS $MINIO_VOLUMES
+Restart=always
+LimitNOFILE=1048576
+MemoryAccounting=no
+TasksMax=infinity
+TimeoutSec=infinity
+SendSIGKILL=no
+
+[Install]
+WantedBy=multi-user.target

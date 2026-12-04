@@ -1,0 +1,78 @@
+﻿# Modo distribuido y TLS - 2026-12-03T18:32:27
+
+## Clúster distribuido: 4 nodos, 4 unidades, paridad  [minio1]
+●  minio1.datos.logiandes.local:9000
+   Uptime: 7 minutes 
+   Version: 2025-09-07T16:13:09Z
+   Network: 2/2 OK 
+   Drives: 2/2 OK 
+   Pool: 1
+
+●  minio2.datos.logiandes.local:9000
+   Uptime: 7 minutes 
+   Version: 2025-09-07T16:13:09Z
+   Network: 2/2 OK 
+   Drives: 2/2 OK 
+   Pool: 1
+
+┌──────┬──────────────────────┬─────────────────────┬──────────────┐
+│ Pool │ Drives Usage         │ Erasure stripe size │ Erasure sets │
+│ 1st  │ 2.2% (total: 20 GiB) │ 4                   │ 1            │
+└──────┴──────────────────────┴─────────────────────┴──────────────┘
+
+0 B Used, 3 Buckets, 0 Objects
+4 drives online, 0 drives offline, EC:2
+{"backendType":"Erasure","onlineDisks":4,"offlineDisks":0,"standardSCParity":2,"rrSCParity":1,"totalSets":[1],"totalDrivesPerSet":[4]}
+
+## Certificado TLS presentado por MinIO (cadena verificada contra la CA)  [minio2]
+subject=O = LogiAndes, CN = minio1.datos.logiandes.local
+issuer=O = LogiAndes, CN = LogiAndes CA del laboratorio (dev)
+New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256
+Verify return code: 0 (ok)
+    Protocol  : TLSv1.3
+    Verify return code: 0 (ok)
+X509v3 Subject Alternative Name: 
+    DNS:minio1.datos.logiandes.local, DNS:minio1, DNS:s3.datos.logiandes.local, DNS:localhost, IP Address:10.0.20.30, IP Address:127.0.0.1
+
+## Petición en claro (HTTP) al puerto 9000: rechazada  [minio2]
+http_code=400
+
+## KES sin certificado cliente: rechazado; con el certificado de MinIO: aceptado  [minio2]
+curl: (56) OpenSSL SSL_read: OpenSSL/3.0.13: error:0A00045C:SSL routines::tlsv13 alert certificate required, errno 0
+---
+{"version":"2025-03-12T09-35-18Z","uptime":507,"keystore_latency":null}
+
+## Vault: TLS solo en 127.0.0.1:8200; inaccesible desde la red  [kms]
+LISTEN 0      4096       127.0.0.1:8200      0.0.0.0:*    users:(("vault",pid=1855,fd=9))                       
+LISTEN 0      4096       127.0.0.1:8201      0.0.0.0:*    users:(("vault",pid=1855,fd=11))                      
+LISTEN 0      4096               *:7373            *:*    users:(("kes",pid=2619,fd=6))                         
+Sealed                  false
+Version                 2.2.2
+Storage Type            raft
+HA Enabled              true
+HA Cluster              https://10.0.21.40:8201
+HA Mode                 active
+
+## Vault desde un nodo MinIO (sin regla en sg-kms): sin conexión  [minio1]
+sin conexión (filtrado)
+
+## Buckets: versionado, cuotas, cifrado por defecto y ciclo de vida  [minio1]
+-- pg-backups
+local/pg-backups versioning is enabled
+Bucket `pg-backups` has hard quota of 8.0 GiB
+Auto encryption 'sse-kms' is enabled with KeyID: clave-respaldos
+-- documentos
+local/documentos versioning is enabled
+Bucket `documentos` has hard quota of 4.0 GiB
+Auto encryption 'sse-kms' is enabled with KeyID: clave-documentos
+-- evidencias
+local/evidencias is un-versioned
+Bucket `evidencias` has hard quota of 4.0 GiB
+Auto encryption 'sse-kms' is enabled with KeyID: clave-evidencias
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Expiration for older versions (NoncurrentVersionExpiration)                     │
+├──────────────────────┬─────────┬────────┬──────┬────────────────┬───────────────┤
+│ ID                   │ STATUS  │ PREFIX │ TAGS │ DAYS TO EXPIRE │ KEEP VERSIONS │
+├──────────────────────┼─────────┼────────┼──────┼────────────────┼───────────────┤
+│ dc8vktl9iffskon0bjcg │ Enabled │ -      │ -    │              7 │             0 │
+└──────────────────────┴─────────┴────────┴──────┴────────────────┴───────────────┘

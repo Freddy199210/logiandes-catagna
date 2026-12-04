@@ -37,6 +37,12 @@ function New-SshConfig {
   foreach ($p in $o.datos_miembros.value.PSObject.Properties) {
     $txt += "Host $($p.Name)`n  HostName $($p.Value.ip_privada)`n  ProxyJump bastion`n$comun`n"
   }
+  if ($o.PSObject.Properties.Name -contains "almacen_minio") {
+    foreach ($p in $o.almacen_minio.value.PSObject.Properties) {
+      $txt += "Host $($p.Name)`n  HostName $($p.Value.ip_privada)`n  ProxyJump bastion`n$comun`n"
+    }
+    $txt += "Host kms`n  HostName $($o.almacen_kms.value.ip_privada)`n  ProxyJump bastion`n$comun`n"
+  }
   if ($o.datos_restauracion.value) {
     $txt += "Host pg-restauracion`n  HostName $($o.datos_restauracion.value.ip_privada)`n  ProxyJump bastion`n$comun`n"
   }

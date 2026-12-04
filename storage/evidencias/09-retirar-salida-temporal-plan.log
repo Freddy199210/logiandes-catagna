@@ -1,0 +1,748 @@
+module.pki.tls_private_key.ca: Refreshing state... [id=d75ce15af838687db5f08f722bad04642d411840]
+module.pki.tls_self_signed_cert.ca: Refreshing state... [id=121706255333207290403370398241227564770]
+module.datos.random_password.secreto["pg/rewind"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pg/app"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pg/superusuario"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-pedidos"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pgbackrest/cifrado"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["pgbackrest/cifrado-repo2"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-restauracion"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-auditoria"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pg/restapi"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pg/replicacion"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-pgbackrest"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-evidencias"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-pgbackrest-expira"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["minio/root-clave"]: Refreshing state... [id=none]
+module.almacen.data.aws_ssm_parameter.ubuntu: Reading...
+module.almacen.data.aws_iam_policy_document.confianza_ec2: Reading...
+module.datos.data.aws_iam_policy_document.confianza_ec2: Reading...
+module.compute.data.aws_ssm_parameter.ubuntu: Reading...
+module.datos.data.aws_caller_identity.actual: Reading...
+module.almacen.data.aws_region.actual: Reading...
+module.datos.data.aws_ssm_parameter.ubuntu: Reading...
+module.almacen.aws_ssm_parameter.root_usuario: Refreshing state... [id=/logiandes/dev/almacen/minio/root-usuario]
+module.datos.aws_ssm_parameter.secreto["pg/superusuario"]: Refreshing state... [id=/logiandes/dev/datos/pg/superusuario]
+module.pki.aws_ssm_parameter.ca: Refreshing state... [id=/logiandes/dev/pki/ca]
+module.almacen.data.aws_region.actual: Read complete after 0s [id=us-east-2]
+module.almacen.data.aws_iam_policy_document.confianza_ec2: Read complete after 0s [id=2851119427]
+module.datos.data.aws_iam_policy_document.confianza_ec2: Read complete after 0s [id=2851119427]
+module.datos.aws_ssm_parameter.secreto["pg/restapi"]: Refreshing state... [id=/logiandes/dev/datos/pg/restapi]
+module.datos.aws_ssm_parameter.secreto["pg/app"]: Refreshing state... [id=/logiandes/dev/datos/pg/app]
+module.datos.aws_ssm_parameter.secreto["pg/replicacion"]: Refreshing state... [id=/logiandes/dev/datos/pg/replicacion]
+module.datos.data.aws_caller_identity.actual: Read complete after 0s [id=857145818011]
+module.datos.aws_ssm_parameter.secreto["pg/rewind"]: Refreshing state... [id=/logiandes/dev/datos/pg/rewind]
+module.datos.data.aws_ssm_parameter.ubuntu: Read complete after 0s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+module.datos.aws_ssm_parameter.secreto["pgbackrest/cifrado"]: Refreshing state... [id=/logiandes/dev/datos/pgbackrest/cifrado]
+module.almacen.data.aws_ssm_parameter.ubuntu: Read complete after 0s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+module.network.aws_vpc.this: Refreshing state... [id=vpc-0b5a418bb07bd5a8d]
+module.compute.data.aws_ssm_parameter.ubuntu: Read complete after 0s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+module.datos.data.aws_region.actual: Reading...
+module.datos.data.aws_region.actual: Read complete after 0s [id=us-east-2]
+module.almacen.aws_ssm_parameter.secreto["pgbackrest/cifrado-repo2"]: Refreshing state... [id=/logiandes/dev/almacen/pgbackrest/cifrado-repo2]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-evidencias"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-evidencias]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-pedidos"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-pedidos]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-pgbackrest-expira"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-pgbackrest-expira]
+module.almacen.aws_ssm_parameter.secreto["minio/root-clave"]: Refreshing state... [id=/logiandes/dev/almacen/minio/root-clave]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-pgbackrest"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-pgbackrest]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-restauracion"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-restauracion]
+data.aws_availability_zones.disponibles: Reading...
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-auditoria"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-auditoria]
+module.datos.aws_ssm_parameter.tls_ca: Refreshing state... [id=/logiandes/dev/datos/tls/ca]
+module.almacen.data.aws_caller_identity.actual: Reading...
+module.network.data.aws_region.actual: Reading...
+module.network.data.aws_region.actual: Read complete after 0s [id=us-east-2]
+module.almacen.aws_iam_role.minio: Refreshing state... [id=logiandes-dev-almacen-minio]
+module.almacen.aws_iam_role.kms: Refreshing state... [id=logiandes-dev-almacen-kms]
+module.datos.aws_iam_role.restauracion: Refreshing state... [id=logiandes-dev-datos-restauracion]
+module.datos.aws_iam_role.miembro: Refreshing state... [id=logiandes-dev-datos-miembro]
+data.aws_availability_zones.disponibles: Read complete after 0s [id=us-east-2]
+module.datos.aws_s3_bucket.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.almacen.data.aws_caller_identity.actual: Read complete after 0s [id=857145818011]
+module.almacen.data.aws_iam_policy_document.kms: Reading...
+module.almacen.data.aws_iam_policy_document.minio: Reading...
+module.almacen.data.aws_iam_policy_document.kms: Read complete after 0s [id=2368031486]
+module.almacen.data.aws_iam_policy_document.minio: Read complete after 0s [id=3502048870]
+module.datos.aws_iam_instance_profile.restauracion: Refreshing state... [id=logiandes-dev-datos-restauracion]
+module.datos.aws_iam_instance_profile.miembro: Refreshing state... [id=logiandes-dev-datos-miembro]
+module.almacen.aws_iam_role_policy.minio: Refreshing state... [id=logiandes-dev-almacen-minio:secretos-minio]
+module.almacen.aws_iam_instance_profile.minio: Refreshing state... [id=logiandes-dev-almacen-minio]
+module.almacen.aws_iam_instance_profile.kms: Refreshing state... [id=logiandes-dev-almacen-kms]
+module.almacen.aws_iam_role_policy.kms: Refreshing state... [id=logiandes-dev-almacen-kms:secretos-kms]
+module.network.aws_route_table.app: Refreshing state... [id=rtb-0ecd46242886d71e7]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-09bb2e01d2dda6504]
+module.network.aws_subnet.app["us-east-2b"]: Refreshing state... [id=subnet-0c47926cfcdba30e2]
+module.network.aws_subnet.app["us-east-2a"]: Refreshing state... [id=subnet-098606e09475b48ea]
+module.network.aws_security_group.bastion: Refreshing state... [id=sg-0942e9f051c9998f3]
+module.network.aws_security_group.app: Refreshing state... [id=sg-03fa58d184a79eb40]
+module.network.aws_security_group.datos: Refreshing state... [id=sg-0728c5a9eef8bb799]
+module.network.aws_route_table.datos: Refreshing state... [id=rtb-0c8806dea16768b18]
+module.network.aws_subnet.publica["us-east-2a"]: Refreshing state... [id=subnet-00a1adafc7fe26d28]
+module.network.aws_subnet.publica["us-east-2b"]: Refreshing state... [id=subnet-0e0b7c222bbeb6182]
+module.network.aws_route_table.publica: Refreshing state... [id=rtb-0ae47815368761f05]
+module.network.aws_subnet.datos["us-east-2b"]: Refreshing state... [id=subnet-0c0ebc281ea50c3b0]
+module.network.aws_subnet.datos["us-east-2a"]: Refreshing state... [id=subnet-078c0d9e8a35ee9fc]
+module.network.aws_subnet.datos["us-east-2c"]: Refreshing state... [id=subnet-0a9051613acd803e3]
+module.network.aws_security_group.alb: Refreshing state... [id=sg-05c75700b5342b770]
+module.almacen.aws_security_group.kms: Refreshing state... [id=sg-0ae5398b6b9242868]
+module.almacen.aws_security_group.almacen: Refreshing state... [id=sg-06edfac80c1351079]
+module.datos.aws_security_group.restauracion: Refreshing state... [id=sg-05e09c015eb317814]
+module.compute.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:857145818011:targetgroup/logiandes-dev-tg-app/755cde4b1a383a08]
+module.network.aws_vpc_security_group_ingress_rule.app_ssh_desde_bastion: Refreshing state... [id=sgr-0dfc184b73b246256]
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Refreshing state... [id=sgr-054588fb20ca37687]
+module.network.aws_vpc_security_group_egress_rule.bastion_a_app: Refreshing state... [id=sgr-0646bd2e1bffafe13]
+module.network.aws_vpc_security_group_egress_rule.app_a_datos: Refreshing state... [id=sgr-0737bd5ef37044192]
+module.network.aws_vpc_security_group_ingress_rule.patroni_desde_app: Refreshing state... [id=sgr-0284104f040bf30d8]
+module.network.aws_vpc_security_group_ingress_rule.datos_ssh_desde_bastion: Refreshing state... [id=sgr-0bb548277dccd9618]
+module.network.aws_vpc_security_group_egress_rule.bastion_a_datos: Refreshing state... [id=sgr-0a6bff33b53f20fee]
+module.network.aws_vpc_security_group_ingress_rule.datos_cluster["5432"]: Refreshing state... [id=sgr-08655213865604bb6]
+module.network.aws_vpc_security_group_ingress_rule.datos_cluster["2379"]: Refreshing state... [id=sgr-0fd58f3aaeb05f388]
+module.network.aws_vpc_security_group_ingress_rule.datos_cluster["8008"]: Refreshing state... [id=sgr-005dc9c583726314b]
+module.network.aws_vpc_security_group_egress_rule.app_a_patroni: Refreshing state... [id=sgr-0ba754cd54565d9f0]
+module.network.aws_vpc_security_group_egress_rule.datos_cluster["2379"]: Refreshing state... [id=sgr-07d4b0e69eddc9760]
+module.network.aws_vpc_security_group_egress_rule.datos_cluster["5432"]: Refreshing state... [id=sgr-0955adbb03436a141]
+module.network.aws_vpc_security_group_egress_rule.datos_cluster["8008"]: Refreshing state... [id=sgr-0f118491d04ae5223]
+module.network.aws_vpc_security_group_ingress_rule.datos_desde_app["us-east-2a"]: Refreshing state... [id=sgr-0bf1f654e6605a8f7]
+module.network.aws_vpc_security_group_ingress_rule.datos_desde_app["us-east-2b"]: Refreshing state... [id=sgr-087b78af3edbb31df]
+module.network.aws_route.publica_internet: Refreshing state... [id=r-rtb-0ae47815368761f051080289494]
+module.network.aws_route_table_association.publica["us-east-2a"]: Refreshing state... [id=rtbassoc-01d081055e9dbb317]
+module.network.aws_route_table_association.publica["us-east-2b"]: Refreshing state... [id=rtbassoc-07f1acab84b85dbab]
+module.network.aws_route_table_association.app["us-east-2a"]: Refreshing state... [id=rtbassoc-0f6e30905cbcd0224]
+module.network.aws_route_table_association.app["us-east-2b"]: Refreshing state... [id=rtbassoc-09f311240ed363276]
+module.network.aws_vpc_endpoint.s3[0]: Refreshing state... [id=vpce-06ae39a594d497f16]
+module.network.aws_route_table_association.datos["us-east-2c"]: Refreshing state... [id=rtbassoc-0827778fbf801b38a]
+module.network.aws_route_table_association.datos["us-east-2b"]: Refreshing state... [id=rtbassoc-0ad10f4eab0b02d7f]
+module.network.aws_route_table_association.datos["us-east-2a"]: Refreshing state... [id=rtbassoc-09c72cc2c19ac13f9]
+module.network.aws_vpc_security_group_ingress_rule.app_desde_alb: Refreshing state... [id=sgr-039407c1172d86b71]
+module.network.aws_vpc_security_group_egress_rule.alb_a_app: Refreshing state... [id=sgr-0728c412abfb6b68e]
+module.network.aws_vpc_security_group_ingress_rule.alb_web["443"]: Refreshing state... [id=sgr-0a51d067c741a8ed3]
+module.network.aws_vpc_security_group_ingress_rule.alb_web["80"]: Refreshing state... [id=sgr-0d13da9be9f475068]
+module.almacen.aws_vpc_security_group_egress_rule.minio_a_kes: Refreshing state... [id=sgr-0d85a6818f6827cf9]
+module.almacen.aws_vpc_security_group_ingress_rule.kes_desde_minio: Refreshing state... [id=sgr-03df1a10ad1da971d]
+aws_vpc_security_group_egress_rule.bastion_nat["80"]: Refreshing state... [id=sgr-0fd36f8ce6071a839]
+aws_vpc_security_group_egress_rule.bastion_nat["443"]: Refreshing state... [id=sgr-0b3ecb98458f24f21]
+module.compute.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:857145818011:loadbalancer/app/logiandes-dev-alb/0fdbd340446a6145]
+module.compute.aws_instance.bastion: Refreshing state... [id=i-0ecd314d3154583e5]
+module.datos.aws_vpc_security_group_egress_rule.bastion_a_restauracion: Refreshing state... [id=sgr-0fa5a29304ca8c282]
+module.datos.aws_vpc_security_group_ingress_rule.restauracion_ssh: Refreshing state... [id=sgr-0df9236001add650d]
+aws_vpc_security_group_egress_rule.salida_temporal["almacen-443"]: Refreshing state... [id=sgr-06c06466fdf1e70bb]
+aws_vpc_security_group_egress_rule.salida_temporal["kms-80"]: Refreshing state... [id=sgr-04c5b988dbcbe8a75]
+aws_vpc_security_group_egress_rule.salida_temporal["app-443"]: Refreshing state... [id=sgr-097cb8b0b49c15411]
+aws_vpc_security_group_egress_rule.salida_temporal["datos-443"]: Refreshing state... [id=sgr-0859292d7616d8a65]
+aws_vpc_security_group_egress_rule.salida_temporal["restauracion-80"]: Refreshing state... [id=sgr-0f45ba4ce510b668a]
+aws_vpc_security_group_egress_rule.salida_temporal["app-80"]: Refreshing state... [id=sgr-08d80fc39007a497e]
+aws_vpc_security_group_egress_rule.salida_temporal["datos-80"]: Refreshing state... [id=sgr-0900c730335cb95eb]
+aws_vpc_security_group_egress_rule.salida_temporal["kms-443"]: Refreshing state... [id=sgr-06c0ba9d41be937bd]
+aws_vpc_security_group_egress_rule.salida_temporal["almacen-80"]: Refreshing state... [id=sgr-0da9f4f76b825d370]
+aws_vpc_security_group_egress_rule.salida_temporal["restauracion-443"]: Refreshing state... [id=sgr-01ae8e5ecd954b7f5]
+aws_vpc_security_group_ingress_rule.bastion_nat["app-80"]: Refreshing state... [id=sgr-077c56d5290238404]
+aws_vpc_security_group_ingress_rule.bastion_nat["datos-443"]: Refreshing state... [id=sgr-089708d422060a08b]
+aws_vpc_security_group_ingress_rule.bastion_nat["restauracion-80"]: Refreshing state... [id=sgr-03f46dae146d0be54]
+aws_vpc_security_group_ingress_rule.bastion_nat["kms-443"]: Refreshing state... [id=sgr-0a62fb0603b2658f3]
+aws_vpc_security_group_ingress_rule.bastion_nat["restauracion-443"]: Refreshing state... [id=sgr-0a9705ede2a5a2bd5]
+aws_vpc_security_group_ingress_rule.bastion_nat["datos-80"]: Refreshing state... [id=sgr-0539555907767ce71]
+aws_vpc_security_group_ingress_rule.bastion_nat["app-443"]: Refreshing state... [id=sgr-0ec00160e0e3d5e55]
+aws_vpc_security_group_ingress_rule.bastion_nat["almacen-80"]: Refreshing state... [id=sgr-0f5a90d9565fd57b1]
+aws_vpc_security_group_ingress_rule.bastion_nat["almacen-443"]: Refreshing state... [id=sgr-076812e55b0559e24]
+aws_vpc_security_group_ingress_rule.bastion_nat["kms-80"]: Refreshing state... [id=sgr-01d098f4bb2717d46]
+module.almacen.aws_vpc_security_group_egress_rule.bastion_ssh["kms"]: Refreshing state... [id=sgr-0e2fc57912c8f7f51]
+module.almacen.aws_vpc_security_group_egress_rule.bastion_ssh["almacen"]: Refreshing state... [id=sgr-0e765db1954be57fa]
+module.almacen.aws_vpc_security_group_ingress_rule.ssh["kms"]: Refreshing state... [id=sgr-0b7d92e4337154e8c]
+module.almacen.aws_vpc_security_group_ingress_rule.ssh["almacen"]: Refreshing state... [id=sgr-0c3ca7229ac87847f]
+module.datos.tls_private_key.nodo["pg-a"]: Refreshing state... [id=bae78196c5ec6a20832119507f11d427f8bc0961]
+module.almacen.aws_vpc_security_group_ingress_rule.s3["datos"]: Refreshing state... [id=sgr-045b508b0251de848]
+module.almacen.aws_vpc_security_group_ingress_rule.s3["almacen"]: Refreshing state... [id=sgr-001027a04da3077c3]
+module.almacen.aws_vpc_security_group_ingress_rule.s3["app"]: Refreshing state... [id=sgr-0f2276b4dee32e8a1]
+module.almacen.aws_vpc_security_group_ingress_rule.s3["restauracion"]: Refreshing state... [id=sgr-0ea43ab4193d3714c]
+module.almacen.aws_vpc_security_group_egress_rule.s3["almacen"]: Refreshing state... [id=sgr-07182ac7b84358d94]
+module.almacen.aws_vpc_security_group_egress_rule.s3["app"]: Refreshing state... [id=sgr-0b46031a76fb2714a]
+module.almacen.aws_vpc_security_group_egress_rule.s3["datos"]: Refreshing state... [id=sgr-03f17efd228b9070d]
+module.almacen.aws_vpc_security_group_egress_rule.s3["restauracion"]: Refreshing state... [id=sgr-0a1399c060e0b7308]
+module.datos.aws_s3_bucket_ownership_controls.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.datos.aws_s3_bucket_lifecycle_configuration.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.datos.aws_s3_bucket_server_side_encryption_configuration.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.datos.aws_s3_bucket_public_access_block.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.datos.data.aws_iam_policy_document.restauracion: Reading...
+module.datos.data.aws_iam_policy_document.restauracion: Read complete after 0s [id=1711628465]
+module.datos.data.aws_iam_policy_document.miembro: Reading...
+module.datos.data.aws_iam_policy_document.miembro: Read complete after 0s [id=1410163120]
+module.network.aws_vpc_security_group_egress_rule.datos_a_s3[0]: Refreshing state... [id=sgr-0be7e902c33c5004f]
+module.almacen.aws_ebs_volume.unidad["minio1-d1"]: Refreshing state... [id=vol-0c7d3e31942336a6e]
+module.almacen.aws_ebs_volume.unidad["minio2-d1"]: Refreshing state... [id=vol-0cd9c97a49969ffc2]
+module.almacen.aws_ebs_volume.unidad["minio1-d2"]: Refreshing state... [id=vol-04a2af2ee35915802]
+module.almacen.aws_ebs_volume.unidad["minio2-d2"]: Refreshing state... [id=vol-0927857554fce7634]
+module.almacen.tls_private_key.cert["kms/tls/kes"]: Refreshing state... [id=7f6ebb602c10ddeb45915d85dbdc4e2d9f1ea80e]
+module.almacen.tls_private_key.cert["kms/tls/vault"]: Refreshing state... [id=357154fe576486bf3f88423c2a766608f3c93bc3]
+module.almacen.tls_private_key.cert["minio/kes-cliente"]: Refreshing state... [id=bb220e93630d2d7a4dbe9c85994a41170b459036]
+module.almacen.tls_private_key.cert["minio/tls/minio1"]: Refreshing state... [id=fb72af2c400230a1f8e06e57054577d90354f44a]
+module.almacen.tls_private_key.cert["minio/tls/minio2"]: Refreshing state... [id=bfb63ffccb87144f00cb4c2dc174ec332f985bdd]
+module.datos.aws_ssm_parameter.tls_key["pg-a"]: Refreshing state... [id=/logiandes/dev/datos/tls/pg-a/key]
+module.datos.tls_cert_request.nodo["pg-a"]: Refreshing state... [id=3583846ac843163706076abcc460e11530eaf187]
+module.compute.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:857145818011:listener/app/logiandes-dev-alb/0fdbd340446a6145/d109305712366905]
+module.datos.aws_iam_role_policy.restauracion: Refreshing state... [id=logiandes-dev-datos-restauracion:repositorio-solo-lectura]
+module.datos.aws_instance.restauracion[0]: Refreshing state... [id=i-014708435513bf2da]
+module.compute.module.nodo["nodo-b-1"].aws_instance.this: Refreshing state... [id=i-01f1645ccc6eb5f1e]
+module.datos.aws_iam_role_policy.miembro: Refreshing state... [id=logiandes-dev-datos-miembro:repositorio-y-secretos]
+module.almacen.tls_cert_request.cert["kms/tls/vault"]: Refreshing state... [id=9ad9d18f3cdae5268948fe9c70a6ed84926f8f17]
+module.compute.module.nodo["nodo-a-1"].aws_instance.this: Refreshing state... [id=i-0fa5745a9fecc5376]
+module.almacen.tls_cert_request.cert["minio/tls/minio2"]: Refreshing state... [id=101a42a49be9f127f25885af9812e34af6af0dff]
+module.almacen.tls_cert_request.cert["kms/tls/kes"]: Refreshing state... [id=f46604ec6d4bc41ff9673a7559798d5322a74e8c]
+module.almacen.tls_cert_request.cert["minio/tls/minio1"]: Refreshing state... [id=8d03eb021197e9d8a5a875b8375375441b3e00d7]
+module.almacen.tls_cert_request.cert["minio/kes-cliente"]: Refreshing state... [id=e6b7da724026152d60037587330464e8584ba4cc]
+module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio2"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio2/key]
+module.almacen.aws_ssm_parameter.tls_key["kms/tls/vault"]: Refreshing state... [id=/logiandes/dev/almacen/kms/tls/vault/key]
+module.almacen.aws_ssm_parameter.tls_key["minio/kes-cliente"]: Refreshing state... [id=/logiandes/dev/almacen/minio/kes-cliente/key]
+module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio1"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio1/key]
+module.almacen.aws_ssm_parameter.tls_key["kms/tls/kes"]: Refreshing state... [id=/logiandes/dev/almacen/kms/tls/kes/key]
+module.datos.tls_locally_signed_cert.nodo["pg-a"]: Refreshing state... [id=89351366284672302320287571522523256321]
+module.datos.aws_s3_bucket_policy.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.almacen.tls_locally_signed_cert.cert["kms/tls/vault"]: Refreshing state... [id=300149038875202324712551847420267841067]
+module.almacen.tls_locally_signed_cert.cert["minio/tls/minio2"]: Refreshing state... [id=290093514283101680939797345912857028594]
+module.almacen.tls_locally_signed_cert.cert["kms/tls/kes"]: Refreshing state... [id=294650930774678413970364435013663774186]
+module.almacen.tls_locally_signed_cert.cert["minio/tls/minio1"]: Refreshing state... [id=94249416613745882095649791746964876166]
+module.almacen.tls_locally_signed_cert.cert["minio/kes-cliente"]: Refreshing state... [id=250372059037817571823560882046160375424]
+module.datos.aws_ssm_parameter.tls_crt["pg-a"]: Refreshing state... [id=/logiandes/dev/datos/tls/pg-a/crt]
+module.datos.aws_vpc_security_group_egress_rule.restauracion_s3: Refreshing state... [id=sgr-0fb12f7216752a280]
+module.almacen.aws_ssm_parameter.identidad_minio: Refreshing state... [id=/logiandes/dev/almacen/kms/minio-cliente-crt]
+module.almacen.aws_ssm_parameter.tls_crt["kms/tls/vault"]: Refreshing state... [id=/logiandes/dev/almacen/kms/tls/vault/crt]
+module.almacen.aws_ssm_parameter.tls_crt["minio/kes-cliente"]: Refreshing state... [id=/logiandes/dev/almacen/minio/kes-cliente/crt]
+module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio1"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio1/crt]
+module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio2"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio2/crt]
+module.almacen.aws_ssm_parameter.tls_crt["kms/tls/kes"]: Refreshing state... [id=/logiandes/dev/almacen/kms/tls/kes/crt]
+module.datos.aws_instance.miembro["pg-a"]: Refreshing state... [id=i-0b1990f4d02b4ca78]
+aws_route.salida_temporal["datos"]: Refreshing state... [id=r-rtb-0c8806dea16768b181080289494]
+aws_route.salida_temporal["app"]: Refreshing state... [id=r-rtb-0ecd46242886d71e71080289494]
+module.almacen.aws_instance.minio["minio2"]: Refreshing state... [id=i-0ed39ba0ad1a4b5e7]
+module.almacen.aws_instance.minio["minio1"]: Refreshing state... [id=i-05f066d86fe030d4f]
+module.almacen.aws_instance.kms: Refreshing state... [id=i-07ffbc548e20a8791]
+module.compute.module.nodo["nodo-a-1"].aws_lb_target_group_attachment.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:857145818011:targetgroup/logiandes-dev-tg-app/755cde4b1a383a08,i-0fa5745a9fecc5376,8080]
+module.compute.module.nodo["nodo-b-1"].aws_lb_target_group_attachment.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:857145818011:targetgroup/logiandes-dev-tg-app/755cde4b1a383a08,i-01f1645ccc6eb5f1e,8080]
+module.almacen.aws_volume_attachment.unidad["minio1-d1"]: Refreshing state... [id=vai-3157072486]
+module.almacen.aws_volume_attachment.unidad["minio1-d2"]: Refreshing state... [id=vai-3349201723]
+module.almacen.aws_volume_attachment.unidad["minio2-d1"]: Refreshing state... [id=vai-934576539]
+module.almacen.aws_volume_attachment.unidad["minio2-d2"]: Refreshing state... [id=vai-1161873281]
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place (current -> planned)
+  - destroy
+
+OpenTofu will perform the following actions:
+
+  # aws_route.salida_temporal["app"] will be destroyed
+  # (because key ["app"] is not in for_each map)
+  - resource "aws_route" "salida_temporal" {
+      - destination_cidr_block = "0.0.0.0/0" -> null
+      - id                     = "r-rtb-0ecd46242886d71e71080289494" -> null
+      - igw_firewall           = [] -> null
+      - instance_id            = "i-0ecd314d3154583e5" -> null
+      - instance_owner_id      = "857145818011" -> null
+      - network_interface_id   = "eni-0abe18bf1cd4fe871" -> null
+      - origin                 = "CreateRoute" -> null
+      - region                 = "us-east-2" -> null
+      - route_table_id         = "rtb-0ecd46242886d71e7" -> null
+      - state                  = "active" -> null
+    }
+
+  # aws_route.salida_temporal["datos"] will be destroyed
+  # (because key ["datos"] is not in for_each map)
+  - resource "aws_route" "salida_temporal" {
+      - destination_cidr_block = "0.0.0.0/0" -> null
+      - id                     = "r-rtb-0c8806dea16768b181080289494" -> null
+      - igw_firewall           = [] -> null
+      - instance_id            = "i-0ecd314d3154583e5" -> null
+      - instance_owner_id      = "857145818011" -> null
+      - network_interface_id   = "eni-0abe18bf1cd4fe871" -> null
+      - origin                 = "CreateRoute" -> null
+      - region                 = "us-east-2" -> null
+      - route_table_id         = "rtb-0c8806dea16768b18" -> null
+      - state                  = "active" -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.bastion_nat["443"] will be destroyed
+  # (because key ["443"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "bastion_nat" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0b3ecb98458f24f21" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: NAT hacia Internet" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-0b3ecb98458f24f21" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id = "sgr-0b3ecb98458f24f21" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.bastion_nat["80"] will be destroyed
+  # (because key ["80"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "bastion_nat" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0fd36f8ce6071a839" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: NAT hacia Internet" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0fd36f8ce6071a839" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id = "sgr-0fd36f8ce6071a839" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.salida_temporal["almacen-443"] will be destroyed
+  # (because key ["almacen-443"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "salida_temporal" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-06c06466fdf1e70bb" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: paquetes durante el aprovisionamiento" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-06c06466fdf1e70bb" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-06edfac80c1351079" -> null
+      - security_group_rule_id = "sgr-06c06466fdf1e70bb" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.salida_temporal["almacen-80"] will be destroyed
+  # (because key ["almacen-80"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "salida_temporal" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0da9f4f76b825d370" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: paquetes durante el aprovisionamiento" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0da9f4f76b825d370" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-06edfac80c1351079" -> null
+      - security_group_rule_id = "sgr-0da9f4f76b825d370" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.salida_temporal["app-443"] will be destroyed
+  # (because key ["app-443"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "salida_temporal" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-097cb8b0b49c15411" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: paquetes durante el aprovisionamiento" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-097cb8b0b49c15411" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-03fa58d184a79eb40" -> null
+      - security_group_rule_id = "sgr-097cb8b0b49c15411" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.salida_temporal["app-80"] will be destroyed
+  # (because key ["app-80"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "salida_temporal" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-08d80fc39007a497e" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: paquetes durante el aprovisionamiento" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-08d80fc39007a497e" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-03fa58d184a79eb40" -> null
+      - security_group_rule_id = "sgr-08d80fc39007a497e" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.salida_temporal["datos-443"] will be destroyed
+  # (because key ["datos-443"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "salida_temporal" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0859292d7616d8a65" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: paquetes durante el aprovisionamiento" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-0859292d7616d8a65" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-0728c5a9eef8bb799" -> null
+      - security_group_rule_id = "sgr-0859292d7616d8a65" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.salida_temporal["datos-80"] will be destroyed
+  # (because key ["datos-80"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "salida_temporal" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0900c730335cb95eb" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: paquetes durante el aprovisionamiento" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0900c730335cb95eb" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-0728c5a9eef8bb799" -> null
+      - security_group_rule_id = "sgr-0900c730335cb95eb" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.salida_temporal["kms-443"] will be destroyed
+  # (because key ["kms-443"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "salida_temporal" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-06c0ba9d41be937bd" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: paquetes durante el aprovisionamiento" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-06c0ba9d41be937bd" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-0ae5398b6b9242868" -> null
+      - security_group_rule_id = "sgr-06c0ba9d41be937bd" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.salida_temporal["kms-80"] will be destroyed
+  # (because key ["kms-80"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "salida_temporal" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-04c5b988dbcbe8a75" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: paquetes durante el aprovisionamiento" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-04c5b988dbcbe8a75" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-0ae5398b6b9242868" -> null
+      - security_group_rule_id = "sgr-04c5b988dbcbe8a75" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.salida_temporal["restauracion-443"] will be destroyed
+  # (because key ["restauracion-443"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "salida_temporal" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-01ae8e5ecd954b7f5" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: paquetes durante el aprovisionamiento" -> null
+      - from_port              = 443 -> null
+      - id                     = "sgr-01ae8e5ecd954b7f5" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-05e09c015eb317814" -> null
+      - security_group_rule_id = "sgr-01ae8e5ecd954b7f5" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 443 -> null
+    }
+
+  # aws_vpc_security_group_egress_rule.salida_temporal["restauracion-80"] will be destroyed
+  # (because key ["restauracion-80"] is not in for_each map)
+  - resource "aws_vpc_security_group_egress_rule" "salida_temporal" {
+      - arn                    = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0f45ba4ce510b668a" -> null
+      - cidr_ipv4              = "0.0.0.0/0" -> null
+      - description            = "Temporal: paquetes durante el aprovisionamiento" -> null
+      - from_port              = 80 -> null
+      - id                     = "sgr-0f45ba4ce510b668a" -> null
+      - ip_protocol            = "tcp" -> null
+      - region                 = "us-east-2" -> null
+      - security_group_id      = "sg-05e09c015eb317814" -> null
+      - security_group_rule_id = "sgr-0f45ba4ce510b668a" -> null
+      - tags_all               = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                = 80 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.bastion_nat["almacen-443"] will be destroyed
+  # (because key ["almacen-443"] is not in for_each map)
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_nat" {
+      - arn                          = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-076812e55b0559e24" -> null
+      - description                  = "Temporal: NAT para almacen-443" -> null
+      - from_port                    = 443 -> null
+      - id                           = "sgr-076812e55b0559e24" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-06edfac80c1351079" -> null
+      - region                       = "us-east-2" -> null
+      - security_group_id            = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id       = "sgr-076812e55b0559e24" -> null
+      - tags_all                     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                      = 443 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.bastion_nat["almacen-80"] will be destroyed
+  # (because key ["almacen-80"] is not in for_each map)
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_nat" {
+      - arn                          = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0f5a90d9565fd57b1" -> null
+      - description                  = "Temporal: NAT para almacen-80" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-0f5a90d9565fd57b1" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-06edfac80c1351079" -> null
+      - region                       = "us-east-2" -> null
+      - security_group_id            = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id       = "sgr-0f5a90d9565fd57b1" -> null
+      - tags_all                     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.bastion_nat["app-443"] will be destroyed
+  # (because key ["app-443"] is not in for_each map)
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_nat" {
+      - arn                          = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0ec00160e0e3d5e55" -> null
+      - description                  = "Temporal: NAT para app-443" -> null
+      - from_port                    = 443 -> null
+      - id                           = "sgr-0ec00160e0e3d5e55" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-03fa58d184a79eb40" -> null
+      - region                       = "us-east-2" -> null
+      - security_group_id            = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id       = "sgr-0ec00160e0e3d5e55" -> null
+      - tags_all                     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                      = 443 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.bastion_nat["app-80"] will be destroyed
+  # (because key ["app-80"] is not in for_each map)
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_nat" {
+      - arn                          = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-077c56d5290238404" -> null
+      - description                  = "Temporal: NAT para app-80" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-077c56d5290238404" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-03fa58d184a79eb40" -> null
+      - region                       = "us-east-2" -> null
+      - security_group_id            = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id       = "sgr-077c56d5290238404" -> null
+      - tags_all                     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.bastion_nat["datos-443"] will be destroyed
+  # (because key ["datos-443"] is not in for_each map)
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_nat" {
+      - arn                          = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-089708d422060a08b" -> null
+      - description                  = "Temporal: NAT para datos-443" -> null
+      - from_port                    = 443 -> null
+      - id                           = "sgr-089708d422060a08b" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0728c5a9eef8bb799" -> null
+      - region                       = "us-east-2" -> null
+      - security_group_id            = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id       = "sgr-089708d422060a08b" -> null
+      - tags_all                     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                      = 443 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.bastion_nat["datos-80"] will be destroyed
+  # (because key ["datos-80"] is not in for_each map)
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_nat" {
+      - arn                          = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0539555907767ce71" -> null
+      - description                  = "Temporal: NAT para datos-80" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-0539555907767ce71" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0728c5a9eef8bb799" -> null
+      - region                       = "us-east-2" -> null
+      - security_group_id            = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id       = "sgr-0539555907767ce71" -> null
+      - tags_all                     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.bastion_nat["kms-443"] will be destroyed
+  # (because key ["kms-443"] is not in for_each map)
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_nat" {
+      - arn                          = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0a62fb0603b2658f3" -> null
+      - description                  = "Temporal: NAT para kms-443" -> null
+      - from_port                    = 443 -> null
+      - id                           = "sgr-0a62fb0603b2658f3" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0ae5398b6b9242868" -> null
+      - region                       = "us-east-2" -> null
+      - security_group_id            = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id       = "sgr-0a62fb0603b2658f3" -> null
+      - tags_all                     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                      = 443 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.bastion_nat["kms-80"] will be destroyed
+  # (because key ["kms-80"] is not in for_each map)
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_nat" {
+      - arn                          = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-01d098f4bb2717d46" -> null
+      - description                  = "Temporal: NAT para kms-80" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-01d098f4bb2717d46" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-0ae5398b6b9242868" -> null
+      - region                       = "us-east-2" -> null
+      - security_group_id            = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id       = "sgr-01d098f4bb2717d46" -> null
+      - tags_all                     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.bastion_nat["restauracion-443"] will be destroyed
+  # (because key ["restauracion-443"] is not in for_each map)
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_nat" {
+      - arn                          = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-0a9705ede2a5a2bd5" -> null
+      - description                  = "Temporal: NAT para restauracion-443" -> null
+      - from_port                    = 443 -> null
+      - id                           = "sgr-0a9705ede2a5a2bd5" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-05e09c015eb317814" -> null
+      - region                       = "us-east-2" -> null
+      - security_group_id            = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id       = "sgr-0a9705ede2a5a2bd5" -> null
+      - tags_all                     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                      = 443 -> null
+    }
+
+  # aws_vpc_security_group_ingress_rule.bastion_nat["restauracion-80"] will be destroyed
+  # (because key ["restauracion-80"] is not in for_each map)
+  - resource "aws_vpc_security_group_ingress_rule" "bastion_nat" {
+      - arn                          = "arn:aws:ec2:us-east-2:857145818011:security-group-rule/sgr-03f46dae146d0be54" -> null
+      - description                  = "Temporal: NAT para restauracion-80" -> null
+      - from_port                    = 80 -> null
+      - id                           = "sgr-03f46dae146d0be54" -> null
+      - ip_protocol                  = "tcp" -> null
+      - referenced_security_group_id = "sg-05e09c015eb317814" -> null
+      - region                       = "us-east-2" -> null
+      - security_group_id            = "sg-0942e9f051c9998f3" -> null
+      - security_group_rule_id       = "sgr-03f46dae146d0be54" -> null
+      - tags_all                     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - to_port                      = 80 -> null
+    }
+
+  # module.compute.aws_instance.bastion will be updated in-place
+  ~ resource "aws_instance" "bastion" {
+        id                                   = "i-0ecd314d3154583e5"
+      ~ source_dest_check                    = false -> true
+        tags                                 = {
+            "Name" = "logiandes-dev-bastion"
+            "Rol"  = "bastion"
+        }
+        # (31 unchanged attributes hidden)
+
+        # (9 unchanged blocks hidden)
+    }
+
+Plan: 0 to add, 1 to change, 24 to destroy.
+
+Changes to Outputs:
+  ~ salida_temporal          = true -> false
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    tofu apply "tfplan"
+Releasing state lock. This may take a few moments...

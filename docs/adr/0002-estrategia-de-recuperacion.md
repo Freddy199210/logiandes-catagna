@@ -44,3 +44,8 @@ Adoptaremos una estrategia diferenciada por servicio:
 - Simulacro mensual: restauración a un punto en el tiempo en un entorno aislado, midiendo el RTO y el RPO reales y registrándolos frente al objetivo.
 - Prueba de caos trimestral: detener la instancia primaria (o simular la caída de una zona) y verificar la conmutación en ≤ 30 min sin romper SLO-01.
 - Funciones de aptitud continuas (alertas en Prometheus): retraso de replicación < 60 s, último WAL archivado en us-east-1 hace < 2 min (base transaccional) y < 6 min (rastreo), y último respaldo base hace < 26 h.
+
+## Actualización (Tareas 3 y 4, 2026-12-03)
+
+- La herramienta de respaldo es **pgBackRest** en lugar de WAL-G: tiene archivado asíncrono, varios repositorios simultáneos y `verify`. La conmutación ya es automática con Patroni (ADR-0005).
+- El repositorio de la región de recuperación en us-east-1 no es posible en la cuenta del curso (SCP). Los respaldos se escriben en dos repositorios: `repo1` (S3 en la región) y `repo2` (MinIO de LogiAndes), con destino final en Quito según el ADR-0006.

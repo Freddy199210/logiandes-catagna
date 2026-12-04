@@ -35,5 +35,5 @@ output "prefijo_ssm" {
 
 output "ca_pem" {
   description = "Certificado público de la CA del clúster (para sslrootcert en los clientes)."
-  value       = tls_self_signed_cert.ca.cert_pem
+  value       = var.ca_cert_pem
 }

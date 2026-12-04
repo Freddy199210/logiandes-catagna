@@ -1,0 +1,12 @@
+[Unit]
+Description=Expiracion de respaldos pgBackRest con la cuenta svc-pgbackrest-expira (LogiAndes)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+# Credenciales de la cuenta con permiso de borrado (0600 root): systemd las lee antes de cambiar de
+# usuario y las pasa como variables de entorno, que tienen prioridad sobre /etc/pgbackrest/conf.d.
+EnvironmentFile=/etc/pgbackrest/expira.env
+ExecStart=/usr/bin/pgbackrest --stanza=logiandes --log-level-console=info expire

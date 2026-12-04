@@ -1,0 +1,75 @@
+﻿== Claves KMS por dominio (KES -> Vault)
+┌────────────────────────┐
+│ KMS Keys               │
+├─────┬──────────────────┤
+│ S N │ NAME             │
+├─────┼──────────────────┤
+│   1 │ clave-documentos │
+│   2 │ clave-evidencias │
+│   3 │ clave-minio      │
+│   4 │ clave-respaldos  │
+└─────┴──────────────────┘
+== Buckets, versionado, cuotas y cifrado por defecto
+Bucket created successfully `logiandes/pg-backups`.
+Bucket created successfully `logiandes/documentos`.
+Bucket created successfully `logiandes/evidencias`.
+logiandes/pg-backups versioning is enabled
+logiandes/documentos versioning is enabled
+Successfully set bucket quota of 8.0 GiB on `pg-backups`
+Successfully set bucket quota of 4.0 GiB on `documentos`
+Successfully set bucket quota of 4.0 GiB on `evidencias`
+Auto encryption configuration has been set successfully for logiandes/pg-backups
+Auto encryption configuration has been set successfully for logiandes/documentos
+Auto encryption configuration has been set successfully for logiandes/evidencias
+Lifecycle configuration rule added with ID `dc8vktl9iffskon0bjcg` to logiandes/pg-backups.
+== Políticas y cuentas de servicio (una por servicio)
+Created policy `svc-auditoria` successfully.
+Created policy `svc-evidencias` successfully.
+Created policy `svc-pedidos` successfully.
+Created policy `svc-pgbackrest-expira` successfully.
+Created policy `svc-pgbackrest` successfully.
+Created policy `svc-restauracion` successfully.
+Attached Policies: [svc-pgbackrest]
+To User: svc-pgbackrest
+  cuenta svc-pgbackrest -> política svc-pgbackrest
+Attached Policies: [svc-pgbackrest-expira]
+To User: svc-pgbackrest-expira
+  cuenta svc-pgbackrest-expira -> política svc-pgbackrest-expira
+Attached Policies: [svc-restauracion]
+To User: svc-restauracion
+  cuenta svc-restauracion -> política svc-restauracion
+Attached Policies: [svc-pedidos]
+To User: svc-pedidos
+  cuenta svc-pedidos -> política svc-pedidos
+Attached Policies: [svc-evidencias]
+To User: svc-evidencias
+  cuenta svc-evidencias -> política svc-evidencias
+Attached Policies: [svc-auditoria]
+To User: svc-auditoria
+  cuenta svc-auditoria -> política svc-auditoria
+== Resumen
+-- pg-backups
+logiandes/pg-backups versioning is enabled
+Bucket `pg-backups` has hard quota of 8.0 GiB
+Auto encryption 'sse-kms' is enabled with KeyID: clave-respaldos
+-- documentos
+logiandes/documentos versioning is enabled
+Bucket `documentos` has hard quota of 4.0 GiB
+Auto encryption 'sse-kms' is enabled with KeyID: clave-documentos
+-- evidencias
+logiandes/evidencias is un-versioned
+Bucket `evidencias` has hard quota of 4.0 GiB
+Auto encryption 'sse-kms' is enabled with KeyID: clave-evidencias
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Expiration for older versions (NoncurrentVersionExpiration)                     │
+├──────────────────────┬─────────┬────────┬──────┬────────────────┬───────────────┤
+│ ID                   │ STATUS  │ PREFIX │ TAGS │ DAYS TO EXPIRE │ KEEP VERSIONS │
+├──────────────────────┼─────────┼────────┼──────┼────────────────┼───────────────┤
+│ dc8vktl9iffskon0bjcg │ Enabled │ -      │ -    │              7 │             0 │
+└──────────────────────┴─────────┴────────┴──────┴────────────────┴───────────────┘
+enabled    svc-pedidos           svc-pedidos         
+enabled    svc-pgbackrest        svc-pgbackrest      
+enabled    svc-pgbackrest-ex...  svc-pgbackrest-ex...
+enabled    svc-restauracion      svc-restauracion    
+enabled    svc-auditoria         svc-auditoria       
+enabled    svc-evidencias        svc-evidencias      

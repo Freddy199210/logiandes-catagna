@@ -10,6 +10,8 @@ locals {
     app          = module.network.grupos_seguridad.app
     datos        = module.network.grupos_seguridad.datos
     restauracion = module.datos.grupo_seguridad_restauracion
+    almacen      = module.almacen.grupos_seguridad.almacen
+    kms          = module.almacen.grupos_seguridad.kms
   } : k => v if var.salida_temporal }
   salida_reglas = { for par in setproduct(keys(local.salida_origen), local.salida_puertos) : "${par[0]}-${par[1]}" => {
     sg     = local.salida_origen[par[0]]

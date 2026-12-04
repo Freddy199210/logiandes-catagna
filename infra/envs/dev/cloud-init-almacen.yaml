@@ -1,0 +1,67 @@
+#cloud-config
+# LogiAndes - ${nodo} (rol: ${rol}, zona: ${zona}) - almacenamiento de objetos y claves, Tarea 4
+# Plantilla procesada por templatefile() en el módulo almacen. Sin secretos: el nodo los lee de
+# Parameter Store (${prefijo_ssm}) con su rol de IAM al ejecutar instalar-almacen.sh.
+
+ssh_pwauth: false
+disable_root: true
+package_update: false
+package_upgrade: false
+
+users:
+  - name: deploy
+    gecos: Administrador LogiAndes
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-logiandes.conf
+    owner: root:root
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers deploy
+      MaxAuthTries 3
+      X11Forwarding no
+  - path: /etc/logiandes/hosts
+    owner: root:root
+    permissions: "0644"
+    content: |
+      ${indent(6, hosts)}
+  - path: /etc/logiandes/versiones.env
+    owner: root:root
+    permissions: "0644"
+    content: |
+      MINIO_VERSION=${versiones.minio}
+      MC_VERSION=${versiones.mc}
+      KES_VERSION=${versiones.kes}
+      VAULT_VERSION=${versiones.vault}
+      UNIDADES=${unidades}
+  - path: /opt/logiandes/instalar-almacen.sh
+    owner: root:root
+    permissions: "0755"
+    content: |
+      ${indent(6, instalar)}
+  - path: /opt/logiandes/obtener-secretos-almacen.py
+    owner: root:root
+    permissions: "0755"
+    content: |
+      ${indent(6, secretos)}
+%{ for a in archivos ~}
+  - path: ${a.ruta}
+    owner: root:root
+    permissions: "${a.modo}"
+    content: |
+      ${indent(6, a.contenido)}
+%{ endfor ~}
+
+runcmd:
+  - [systemctl, restart, ssh]
+  - [/opt/logiandes/instalar-almacen.sh, "${rol}", "${nodo}", "${prefijo_ssm}", "${region}", "${ca_parametro}"]

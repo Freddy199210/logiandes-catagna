@@ -55,6 +55,12 @@ variable "crear_restauracion" {
   default     = true
 }
 
+variable "miembros_pg" {
+  description = "Miembros del clúster PostgreSQL (3 en la Tarea 3; 1 en la Tarea 4 por la cuota de 16 vCPU de la cuenta)."
+  type        = number
+  default     = 3
+}
+
 variable "habilitar_nat" {
   description = "Crear la puerta NAT para las subredes de aplicación (tiene costo por hora; desactivada en dev)."
   type        = bool

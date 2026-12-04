@@ -17,27 +17,10 @@ resource "aws_ssm_parameter" "secreto" {
 }
 
 # ---------------------------------------------------------------------------
-# PKI propia del clúster: CA y un certificado por miembro (servidor y cliente de replicación).
+# Un certificado por miembro (servidor y cliente de replicación), firmado por la CA del módulo pki.
 # SAN: IP del miembro, su nombre DNS interno, "localhost" y 127.0.0.1 (las aplicaciones entran
 # por el HAProxy local y verifican con sslmode=verify-full contra esta CA).
 # ---------------------------------------------------------------------------
-resource "tls_private_key" "ca" {
-  algorithm   = "ECDSA"
-  ecdsa_curve = "P256"
-}
-
-resource "tls_self_signed_cert" "ca" {
-  private_key_pem       = tls_private_key.ca.private_key_pem
-  is_ca_certificate     = true
-  validity_period_hours = 24 * 365
-  allowed_uses          = ["cert_signing", "crl_signing", "digital_signature"]
-
-  subject {
-    common_name  = "LogiAndes CA de datos (dev)"
-    organization = "LogiAndes"
-  }
-}
-
 resource "tls_private_key" "nodo" {
   for_each    = local.miembros
   algorithm   = "ECDSA"
@@ -59,8 +42,8 @@ resource "tls_cert_request" "nodo" {
 resource "tls_locally_signed_cert" "nodo" {
   for_each              = local.miembros
   cert_request_pem      = tls_cert_request.nodo[each.key].cert_request_pem
-  ca_private_key_pem    = tls_private_key.ca.private_key_pem
-  ca_cert_pem           = tls_self_signed_cert.ca.cert_pem
+  ca_private_key_pem    = var.ca_key_pem
+  ca_cert_pem           = var.ca_cert_pem
   validity_period_hours = 24 * 90
   allowed_uses          = ["digital_signature", "key_encipherment", "server_auth", "client_auth"]
 }
@@ -68,7 +51,7 @@ resource "tls_locally_signed_cert" "nodo" {
 resource "aws_ssm_parameter" "tls_ca" {
   name  = "${local.prefijo_ssm}/tls/ca"
   type  = "String" # certificado público
-  value = tls_self_signed_cert.ca.cert_pem
+  value = var.ca_cert_pem
   tags  = var.etiquetas
 }
 

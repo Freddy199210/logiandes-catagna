@@ -1,0 +1,11 @@
+[Unit]
+Description=Expiracion diaria de respaldos (despues del respaldo diferencial de las 08:00 UTC)
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 UTC
+RandomizedDelaySec=300
+Persistent=true
+Unit=logiandes-expira.service
+
+[Install]
+WantedBy=timers.target

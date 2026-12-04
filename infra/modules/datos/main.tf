@@ -14,9 +14,9 @@ locals {
   region      = data.aws_region.actual.region
   prefijo_ssm = "/${replace(var.nombre, "-", "/")}/datos" # p. ej. /logiandes/dev/datos
 
-  # pg-a, pg-b, pg-c: un miembro por subred de datos, con IP fija (.10) para etcd, TLS y HAProxy
+  # pg-a, pg-b, pg-c: un miembro por subred de datos (num_miembros), con IP fija (.10) para etcd, TLS y HAProxy
   miembros = {
-    for i, subred in slice(var.subredes_datos, 0, 3) :
+    for i, subred in slice(var.subredes_datos, 0, var.num_miembros) :
     format("pg-%s", substr("abc", i, 1)) => {
       subred = subred
       zona   = var.zonas_datos[i]

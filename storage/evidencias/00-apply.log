@@ -1,0 +1,206 @@
+module.datos.aws_ssm_parameter.tls_key["pg-b"]: Destroying... [id=/logiandes/dev/datos/tls/pg-b/key]
+module.almacen.aws_ebs_volume.unidad["minio3"]: Destroying... [id=vol-034bfca5acda8a2a5]
+module.datos.aws_ssm_parameter.tls_crt["pg-b"]: Destroying... [id=/logiandes/dev/datos/tls/pg-b/crt]
+module.datos.aws_ssm_parameter.tls_key["pg-c"]: Destroying... [id=/logiandes/dev/datos/tls/pg-c/key]
+module.almacen.aws_ebs_volume.unidad["minio2"]: Destroying... [id=vol-0cab6649e0a4bc5e4]
+module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio4"]: Destroying... [id=/logiandes/dev/almacen/minio/tls/minio4/key]
+module.almacen.aws_ebs_volume.unidad["minio1"]: Destroying... [id=vol-037479f37a7bdb32e]
+module.datos.aws_ssm_parameter.tls_crt["pg-c"]: Destroying... [id=/logiandes/dev/datos/tls/pg-c/crt]
+module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio4"]: Destroying... [id=/logiandes/dev/almacen/minio/tls/minio4/crt]
+module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio3"]: Destroying... [id=/logiandes/dev/almacen/minio/tls/minio3/crt]
+module.datos.aws_ssm_parameter.tls_crt["pg-c"]: Destruction complete after 1s
+module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio4"]: Destruction complete after 1s
+module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio3"]: Destruction complete after 1s
+module.datos.aws_ssm_parameter.tls_key["pg-b"]: Destruction complete after 1s
+module.almacen.aws_ebs_volume.unidad["minio4"]: Destroying... [id=vol-0e17cd22a9ce6967f]
+module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio3"]: Destroying... [id=/logiandes/dev/almacen/minio/tls/minio3/key]
+module.datos.aws_ssm_parameter.tls_key["pg-c"]: Destruction complete after 1s
+module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio4"]: Destruction complete after 1s
+module.datos.aws_ssm_parameter.tls_crt["pg-b"]: Destruction complete after 1s
+module.almacen.tls_locally_signed_cert.cert["minio/tls/minio4"]: Destroying... [id=193613035120393817355055633687787112047]
+module.datos.tls_locally_signed_cert.nodo["pg-c"]: Destroying... [id=173818162219064998201484825257102103341]
+module.almacen.tls_locally_signed_cert.cert["minio/tls/minio3"]: Destroying... [id=63937172925475776656957905259689731219]
+module.datos.tls_locally_signed_cert.nodo["pg-b"]: Destroying... [id=182281946735283039725203952815162078873]
+module.almacen.tls_locally_signed_cert.cert["minio/tls/minio3"]: Destruction complete after 0s
+module.almacen.tls_locally_signed_cert.cert["minio/tls/minio4"]: Destruction complete after 0s
+module.datos.tls_locally_signed_cert.nodo["pg-b"]: Destruction complete after 0s
+module.datos.tls_locally_signed_cert.nodo["pg-c"]: Destruction complete after 0s
+module.almacen.tls_cert_request.cert["minio/tls/minio3"]: Destroying... [id=4a69ff4586c693db7c8e2e7eceb48d5bb543e0f4]
+module.datos.tls_cert_request.nodo["pg-c"]: Destroying... [id=b495282af3fa155d37f627bee34a4818a7c70e1b]
+module.datos.tls_cert_request.nodo["pg-b"]: Destroying... [id=31a891375989570f056b4ac9271b1b52f8111ed1]
+module.almacen.tls_cert_request.cert["minio/tls/minio4"]: Destroying... [id=3046531d5dfb0e4fbac22311935df8d680e5b576]
+module.datos.tls_cert_request.nodo["pg-c"]: Destruction complete after 0s
+module.almacen.tls_cert_request.cert["minio/tls/minio3"]: Destruction complete after 0s
+module.datos.tls_cert_request.nodo["pg-b"]: Destruction complete after 0s
+module.almacen.tls_cert_request.cert["minio/tls/minio4"]: Destruction complete after 0s
+module.datos.tls_private_key.nodo["pg-b"]: Destroying... [id=472a8732df85194c22ff32ea5116f8bc8107df24]
+module.datos.tls_private_key.nodo["pg-b"]: Destruction complete after 0s
+module.datos.tls_private_key.nodo["pg-c"]: Destroying... [id=c2e9d3a9b44e820ee3f26989601027e3b2c18c7a]
+module.datos.tls_private_key.nodo["pg-c"]: Destruction complete after 0s
+module.almacen.aws_ebs_volume.unidad["minio2-d2"]: Creating...
+module.almacen.aws_ebs_volume.unidad["minio1-d1"]: Creating...
+module.almacen.aws_ebs_volume.unidad["minio1-d2"]: Creating...
+module.compute.aws_instance.bastion: Creating...
+module.datos.aws_instance.restauracion[0]: Creating...
+module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio3"]: Destruction complete after 0s
+module.almacen.aws_ebs_volume.unidad["minio2-d1"]: Creating...
+module.almacen.aws_ebs_volume.unidad["minio3"]: Still destroying... [id=vol-034bfca5acda8a2a5, 10s elapsed]
+module.almacen.aws_ebs_volume.unidad["minio1"]: Still destroying... [id=vol-037479f37a7bdb32e, 10s elapsed]
+module.almacen.aws_ebs_volume.unidad["minio2"]: Still destroying... [id=vol-0cab6649e0a4bc5e4, 10s elapsed]
+module.almacen.aws_ebs_volume.unidad["minio4"]: Still destroying... [id=vol-0e17cd22a9ce6967f, 10s elapsed]
+module.almacen.aws_ebs_volume.unidad["minio2-d2"]: Still creating... [10s elapsed]
+module.almacen.aws_ebs_volume.unidad["minio1-d1"]: Still creating... [10s elapsed]
+module.almacen.aws_ebs_volume.unidad["minio1-d2"]: Still creating... [10s elapsed]
+module.compute.aws_instance.bastion: Still creating... [10s elapsed]
+module.datos.aws_instance.restauracion[0]: Still creating... [10s elapsed]
+module.almacen.aws_ebs_volume.unidad["minio2-d1"]: Still creating... [10s elapsed]
+module.almacen.aws_ebs_volume.unidad["minio2"]: Destruction complete after 11s
+module.almacen.tls_private_key.cert["minio/tls/minio4"]: Destroying... [id=b08fdcbdaec94ebd7eb96f7e390795a667501ebc]
+module.almacen.tls_private_key.cert["minio/tls/minio4"]: Destruction complete after 0s
+module.almacen.tls_private_key.cert["minio/tls/minio3"]: Destroying... [id=2e053cd7d7598dacc6aae08c9f7f14be18485938]
+module.almacen.tls_private_key.cert["minio/tls/minio3"]: Destruction complete after 0s
+module.almacen.aws_ebs_volume.unidad["minio1"]: Destruction complete after 11s
+module.compute.module.nodo["nodo-a-1"].aws_instance.this: Creating...
+module.compute.module.nodo["nodo-b-1"].aws_instance.this: Creating...
+module.almacen.aws_ebs_volume.unidad["minio3"]: Destruction complete after 11s
+module.datos.aws_instance.miembro["pg-a"]: Creating...
+module.almacen.aws_ebs_volume.unidad["minio4"]: Destruction complete after 11s
+module.almacen.aws_instance.minio["minio1"]: Creating...
+module.almacen.aws_ebs_volume.unidad["minio1-d1"]: Creation complete after 11s [id=vol-0ed322a4bd735bd38]
+module.almacen.aws_ebs_volume.unidad["minio2-d2"]: Creation complete after 11s [id=vol-012ada42c0faa989e]
+module.almacen.aws_instance.kms: Creating...
+module.almacen.aws_instance.minio["minio2"]: Creating...
+module.almacen.aws_ebs_volume.unidad["minio1-d2"]: Creation complete after 11s [id=vol-0850816ae6a84dbd4]
+module.almacen.aws_ebs_volume.unidad["minio2-d1"]: Creation complete after 11s [id=vol-05ad617b690c9f565]
+module.datos.aws_instance.restauracion[0]: Creation complete after 14s [id=i-014708435513bf2da]
+module.compute.aws_instance.bastion: Creation complete after 15s [id=i-0ecd314d3154583e5]
+aws_route.salida_temporal["app"]: Creating...
+aws_route.salida_temporal["datos"]: Creating...
+aws_route.salida_temporal["app"]: Creation complete after 1s [id=r-rtb-0ecd46242886d71e71080289494]
+aws_route.salida_temporal["datos"]: Creation complete after 1s [id=r-rtb-0c8806dea16768b181080289494]
+module.compute.module.nodo["nodo-a-1"].aws_instance.this: Still creating... [10s elapsed]
+module.compute.module.nodo["nodo-b-1"].aws_instance.this: Still creating... [10s elapsed]
+module.datos.aws_instance.miembro["pg-a"]: Still creating... [10s elapsed]
+module.almacen.aws_instance.minio["minio1"]: Still creating... [10s elapsed]
+module.almacen.aws_instance.kms: Still creating... [10s elapsed]
+module.almacen.aws_instance.minio["minio2"]: Still creating... [10s elapsed]
+module.compute.module.nodo["nodo-a-1"].aws_instance.this: Creation complete after 14s [id=i-0fa5745a9fecc5376]
+module.compute.module.nodo["nodo-b-1"].aws_instance.this: Creation complete after 14s [id=i-01f1645ccc6eb5f1e]
+module.almacen.aws_instance.minio["minio1"]: Creation complete after 13s [id=i-07a269b691cf3979a]
+module.datos.aws_instance.miembro["pg-a"]: Creation complete after 14s [id=i-0b1990f4d02b4ca78]
+module.almacen.aws_instance.minio["minio2"]: Creation complete after 14s [id=i-07dbd7d0f17028b0e]
+module.almacen.aws_instance.kms: Creation complete after 14s [id=i-09f583714be7e43de]
+module.compute.module.nodo["nodo-b-1"].aws_lb_target_group_attachment.this: Creating...
+module.compute.module.nodo["nodo-a-1"].aws_lb_target_group_attachment.this: Creating...
+module.almacen.aws_volume_attachment.unidad["minio2-d1"]: Creating...
+module.almacen.aws_volume_attachment.unidad["minio2-d2"]: Creating...
+module.almacen.aws_volume_attachment.unidad["minio1-d1"]: Creating...
+module.almacen.aws_volume_attachment.unidad["minio1-d2"]: Creating...
+module.compute.module.nodo["nodo-b-1"].aws_lb_target_group_attachment.this: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-2:857145818011:targetgroup/logiandes-dev-tg-app/755cde4b1a383a08,i-01f1645ccc6eb5f1e,8080]
+module.compute.module.nodo["nodo-a-1"].aws_lb_target_group_attachment.this: Creation complete after 1s [id=arn:aws:elasticloadbalancing:us-east-2:857145818011:targetgroup/logiandes-dev-tg-app/755cde4b1a383a08,i-0fa5745a9fecc5376,8080]
+module.almacen.aws_volume_attachment.unidad["minio2-d1"]: Still creating... [10s elapsed]
+module.almacen.aws_volume_attachment.unidad["minio1-d2"]: Still creating... [10s elapsed]
+module.almacen.aws_volume_attachment.unidad["minio1-d1"]: Still creating... [10s elapsed]
+module.almacen.aws_volume_attachment.unidad["minio2-d2"]: Still creating... [10s elapsed]
+module.almacen.aws_volume_attachment.unidad["minio2-d1"]: Still creating... [20s elapsed]
+module.almacen.aws_volume_attachment.unidad["minio2-d2"]: Still creating... [20s elapsed]
+module.almacen.aws_volume_attachment.unidad["minio1-d2"]: Still creating... [20s elapsed]
+module.almacen.aws_volume_attachment.unidad["minio1-d1"]: Still creating... [20s elapsed]
+module.almacen.aws_volume_attachment.unidad["minio1-d2"]: Creation complete after 21s [id=vai-3383660744]
+module.almacen.aws_volume_attachment.unidad["minio2-d2"]: Creation complete after 22s [id=vai-505349623]
+module.almacen.aws_volume_attachment.unidad["minio1-d1"]: Creation complete after 22s [id=vai-1771266783]
+module.almacen.aws_volume_attachment.unidad["minio2-d1"]: Creation complete after 22s [id=vai-3149787097]
+
+Apply complete! Resources: 20 added, 0 changed, 24 destroyed.
+
+Outputs:
+
+almacen_kms = {
+  "id" = "i-09f583714be7e43de"
+  "ip_privada" = "10.0.21.40"
+  "zona" = "us-east-2b"
+}
+almacen_minio = {
+  "minio1" = {
+    "id" = "i-07a269b691cf3979a"
+    "ip_privada" = "10.0.20.30"
+    "unidades" = {
+      "minio1-d1" = "vol-0ed322a4bd735bd38"
+      "minio1-d2" = "vol-0850816ae6a84dbd4"
+    }
+    "zona" = "us-east-2a"
+  }
+  "minio2" = {
+    "id" = "i-07dbd7d0f17028b0e"
+    "ip_privada" = "10.0.21.30"
+    "unidades" = {
+      "minio2-d1" = "vol-05ad617b690c9f565"
+      "minio2-d2" = "vol-012ada42c0faa989e"
+    }
+    "zona" = "us-east-2b"
+  }
+}
+bastion_ip_publica = "3.149.235.154"
+bucket_respaldos = "logiandes-catagna-pgbackrest-857145818011"
+ca_datos_pem = <<EOT
+-----BEGIN CERTIFICATE-----
+MIIBwTCCAWigAwIBAgIQW4/FrA0pmQmdPSIMVHhm4jAKBggqhkjOPQQDAjBBMRIw
+EAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwgbGFi
+b3JhdG9yaW8gKGRldikwHhcNMjYxMjAzMjEzNTExWhcNMjcxMjAzMjEzNTExWjBB
+MRIwEAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwg
+bGFib3JhdG9yaW8gKGRldikwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATRUrgB
+z6WR08HnG+w2MI28/LGa32giG2/hEgfHNhGPHvrpajRbtPHOzWoeD+CWAC2JOeC9
+sLBmWwm9GS1js2Jlo0IwQDAOBgNVHQ8BAf8EBAMCAYYwDwYDVR0TAQH/BAUwAwEB
+/zAdBgNVHQ4EFgQU6N2dJ7/qAJUF5yq0Mctn50sDZbIwCgYIKoZIzj0EAwIDRwAw
+RAIge86L+AZx37UiL2y7wQ1rJqHhOvLyN8GaYx4hrlivm2ECIEffC2qXc5hqewc9
+3sJSn8+WwV44lty7E+S45kEJESP8
+-----END CERTIFICATE-----
+
+EOT
+datos_miembros = {
+  "pg-a" = {
+    "id" = "i-0b1990f4d02b4ca78"
+    "ip_privada" = "10.0.20.10"
+    "zona" = "us-east-2a"
+  }
+}
+datos_restauracion = {
+  "id" = "i-014708435513bf2da"
+  "ip_privada" = "10.0.21.20"
+  "zona" = "us-east-2b"
+}
+lb_dns = "logiandes-dev-alb-1007907772.us-east-2.elb.amazonaws.com"
+lb_url = "http://logiandes-dev-alb-1007907772.us-east-2.elb.amazonaws.com/"
+nodos = {
+  "nodo-a-1" = {
+    "id" = "i-0fa5745a9fecc5376"
+    "ip_privada" = "10.0.10.93"
+    "zona" = "us-east-2a"
+  }
+  "nodo-b-1" = {
+    "id" = "i-01f1645ccc6eb5f1e"
+    "ip_privada" = "10.0.11.14"
+    "zona" = "us-east-2b"
+  }
+}
+prefijo_ssm = "/logiandes/dev/datos"
+prefijo_ssm_almacen = "/logiandes/dev/almacen"
+salida_temporal = true
+ssh_ejemplo = "ssh -i ~/.ssh/logiandes_ed25519 -J deploy@3.149.235.154 deploy@<ip_privada_del_nodo>"
+subredes = {
+  "app" = {
+    "us-east-2a" = "10.0.10.0/24"
+    "us-east-2b" = "10.0.11.0/24"
+  }
+  "datos" = {
+    "us-east-2a" = "10.0.20.0/24"
+    "us-east-2b" = "10.0.21.0/24"
+    "us-east-2c" = "10.0.22.0/24"
+  }
+  "publica" = {
+    "us-east-2a" = "10.0.0.0/24"
+    "us-east-2b" = "10.0.1.0/24"
+  }
+}
+target_group_arn = "arn:aws:elasticloadbalancing:us-east-2:857145818011:targetgroup/logiandes-dev-tg-app/755cde4b1a383a08"
+tiempo_retiro_esperado_s = 20

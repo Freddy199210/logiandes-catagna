@@ -1,0 +1,13 @@
+# Desellado de Vault tras reinicio - 2026-12-03T18:47:54
+18:48:03.967 antes del reinicio | escritura=OK lectura=OK | vault={"sealed":false,"progress":0,"t":2}
+18:48:07.143 reinicio del nodo kms
+18:48:45.653 kms de nuevo arriba tras 42 s; servicios: active activating
+18:49:22.591 Vault sellado | escritura=FALLA lectura=FALLA | vault={"sealed":true,"progress":0,"t":2}
+kes.service: Main process exited, code=exited, status=1/FAILURE
+kes.service: Failed with result 'exit-code'.
+kes.service: Scheduled restart job, restart counter is at 7.
+Started kes.service - KES - servidor de gestion de claves de MinIO (LogiAndes).
+18:49:37.341 custodio 1 aporta su fragmento: {"sealed":true,"progress":1,"t":2}
+18:49:47.425 custodio 2 aporta su fragmento: {"sealed":false,"progress":0,"t":2}
+18:49:54.350 servicio de cifrado recuperado 28 s despuÃ©s de iniciar el desellado (sin tocar MinIO; systemd reinicia KES hasta que Vault responde)
+18:50:01.856 despuÃ©s del desellado | escritura=OK lectura=OK | vault={"sealed":false,"progress":0,"t":2}

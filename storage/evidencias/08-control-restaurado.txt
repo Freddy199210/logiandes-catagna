@@ -1,0 +1,5 @@
+﻿total | 60000 | 14956638.61 | b1d6d02598e1a1d2458f595dfa680be8
+estado | cancelado | 15024
+estado | en_ruta | 15040
+estado | entregado | 15152
+estado | registrado | 14784

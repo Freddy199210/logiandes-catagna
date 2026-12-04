@@ -1,0 +1,17 @@
+[Unit]
+Description=KES - servidor de gestion de claves de MinIO (LogiAndes)
+Documentation=https://github.com/minio/kes
+After=network-online.target vault.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kes
+Group=kes
+AmbientCapabilities=CAP_IPC_LOCK
+ExecStart=/usr/local/bin/kes server --config /etc/kes/config.yml
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -52,10 +52,11 @@ $limite = (Get-Date).AddMinutes(10)
 do {
   $l = Invoke-Nodo "pg-a" "sudo -u postgres patronictl -c /etc/patroni/patroni.yml list" -Silencioso
   Write-Host $l
-  $ok = ([regex]::Matches($l, "Leader").Count -eq 1) -and ([regex]::Matches($l, "streaming").Count -eq 2)
+  $esperadas = @($o.datos_miembros.value.PSObject.Properties).Count - 1
+  $ok = ([regex]::Matches($l, "Leader").Count -eq 1) -and ([regex]::Matches($l, "streaming").Count -eq $esperadas)
   if (-not $ok) { Start-Sleep 15 }
 } while (-not $ok -and (Get-Date) -lt $limite)
-Write-Marca $log "Clúster Patroni con líder y dos réplicas en streaming"
+Write-Marca $log "Clúster Patroni con líder y $esperadas réplica(s) en streaming"
 
 # 4. esquema, stanza y respaldo completo inicial en el líder
 $lider = Get-Lider

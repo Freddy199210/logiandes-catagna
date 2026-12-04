@@ -1,0 +1,2427 @@
+module.pki.tls_private_key.ca: Refreshing state... [id=d75ce15af838687db5f08f722bad04642d411840]
+module.pki.tls_self_signed_cert.ca: Refreshing state... [id=121706255333207290403370398241227564770]
+module.almacen.random_password.secreto["pgbackrest/cifrado-repo2"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["minio/root-clave"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-restauracion"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-pedidos"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-pgbackrest-expira"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-evidencias"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-pgbackrest"]: Refreshing state... [id=none]
+module.almacen.random_password.secreto["servicios/svc-auditoria"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pg/rewind"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pg/app"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pg/superusuario"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pg/replicacion"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pg/restapi"]: Refreshing state... [id=none]
+module.datos.random_password.secreto["pgbackrest/cifrado"]: Refreshing state... [id=none]
+module.compute.data.aws_ssm_parameter.ubuntu: Reading...
+module.datos.data.aws_iam_policy_document.confianza_ec2: Reading...
+module.almacen.data.aws_region.actual: Reading...
+module.almacen.data.aws_ssm_parameter.ubuntu: Reading...
+module.network.data.aws_region.actual: Reading...
+module.datos.data.aws_caller_identity.actual: Reading...
+module.almacen.data.aws_caller_identity.actual: Reading...
+module.datos.aws_ssm_parameter.secreto["pg/rewind"]: Refreshing state... [id=/logiandes/dev/datos/pg/rewind]
+module.datos.aws_ssm_parameter.tls_ca: Refreshing state... [id=/logiandes/dev/datos/tls/ca]
+module.pki.aws_ssm_parameter.ca: Refreshing state... [id=/logiandes/dev/pki/ca]
+module.almacen.data.aws_region.actual: Read complete after 0s [id=us-east-2]
+module.datos.data.aws_iam_policy_document.confianza_ec2: Read complete after 0s [id=2851119427]
+module.network.data.aws_region.actual: Read complete after 0s [id=us-east-2]
+module.datos.data.aws_ssm_parameter.ubuntu: Reading...
+module.almacen.aws_ssm_parameter.root_usuario: Refreshing state... [id=/logiandes/dev/almacen/minio/root-usuario]
+module.datos.aws_ssm_parameter.secreto["pg/superusuario"]: Refreshing state... [id=/logiandes/dev/datos/pg/superusuario]
+module.datos.data.aws_caller_identity.actual: Read complete after 0s [id=857145818011]
+module.datos.aws_ssm_parameter.secreto["pgbackrest/cifrado"]: Refreshing state... [id=/logiandes/dev/datos/pgbackrest/cifrado]
+module.almacen.data.aws_caller_identity.actual: Read complete after 0s [id=857145818011]
+module.datos.aws_ssm_parameter.secreto["pg/app"]: Refreshing state... [id=/logiandes/dev/datos/pg/app]
+module.almacen.data.aws_ssm_parameter.ubuntu: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+module.datos.aws_ssm_parameter.secreto["pg/replicacion"]: Refreshing state... [id=/logiandes/dev/datos/pg/replicacion]
+module.compute.data.aws_ssm_parameter.ubuntu: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+module.datos.data.aws_ssm_parameter.ubuntu: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+module.almacen.data.aws_iam_policy_document.confianza_ec2: Reading...
+module.datos.aws_ssm_parameter.secreto["pg/restapi"]: Refreshing state... [id=/logiandes/dev/datos/pg/restapi]
+module.almacen.data.aws_iam_policy_document.confianza_ec2: Read complete after 0s [id=2851119427]
+module.datos.data.aws_region.actual: Reading...
+module.datos.data.aws_region.actual: Read complete after 0s [id=us-east-2]
+module.network.aws_vpc.this: Refreshing state... [id=vpc-0b5a418bb07bd5a8d]
+data.aws_availability_zones.disponibles: Reading...
+module.almacen.aws_ssm_parameter.secreto["minio/root-clave"]: Refreshing state... [id=/logiandes/dev/almacen/minio/root-clave]
+module.almacen.aws_ssm_parameter.secreto["pgbackrest/cifrado-repo2"]: Refreshing state... [id=/logiandes/dev/almacen/pgbackrest/cifrado-repo2]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-restauracion"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-restauracion]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-pgbackrest-expira"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-pgbackrest-expira]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-evidencias"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-evidencias]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-pedidos"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-pedidos]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-pgbackrest"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-pgbackrest]
+module.almacen.aws_ssm_parameter.secreto["servicios/svc-auditoria"]: Refreshing state... [id=/logiandes/dev/almacen/servicios/svc-auditoria]
+module.datos.aws_iam_role.restauracion: Refreshing state... [id=logiandes-dev-datos-restauracion]
+module.datos.aws_iam_role.miembro: Refreshing state... [id=logiandes-dev-datos-miembro]
+module.datos.aws_s3_bucket.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.almacen.aws_iam_role.kms: Refreshing state... [id=logiandes-dev-almacen-kms]
+module.almacen.aws_iam_role.minio: Refreshing state... [id=logiandes-dev-almacen-minio]
+data.aws_availability_zones.disponibles: Read complete after 0s [id=us-east-2]
+module.almacen.data.aws_iam_policy_document.minio: Reading...
+module.almacen.data.aws_iam_policy_document.minio: Read complete after 0s [id=3502048870]
+module.almacen.data.aws_iam_policy_document.kms: Reading...
+module.almacen.data.aws_iam_policy_document.kms: Read complete after 0s [id=2368031486]
+module.datos.aws_iam_instance_profile.miembro: Refreshing state... [id=logiandes-dev-datos-miembro]
+module.almacen.aws_iam_instance_profile.kms: Refreshing state... [id=logiandes-dev-almacen-kms]
+module.almacen.aws_iam_role_policy.kms: Refreshing state... [id=logiandes-dev-almacen-kms:secretos-kms]
+module.datos.aws_iam_instance_profile.restauracion: Refreshing state... [id=logiandes-dev-datos-restauracion]
+module.almacen.aws_iam_role_policy.minio: Refreshing state... [id=logiandes-dev-almacen-minio:secretos-minio]
+module.almacen.aws_iam_instance_profile.minio: Refreshing state... [id=logiandes-dev-almacen-minio]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-09bb2e01d2dda6504]
+module.network.aws_security_group.bastion: Refreshing state... [id=sg-0942e9f051c9998f3]
+module.network.aws_route_table.app: Refreshing state... [id=rtb-0ecd46242886d71e7]
+module.network.aws_security_group.datos: Refreshing state... [id=sg-0728c5a9eef8bb799]
+module.network.aws_route_table.datos: Refreshing state... [id=rtb-0c8806dea16768b18]
+module.network.aws_security_group.alb: Refreshing state... [id=sg-05c75700b5342b770]
+module.network.aws_route_table.publica: Refreshing state... [id=rtb-0ae47815368761f05]
+module.network.aws_security_group.app: Refreshing state... [id=sg-03fa58d184a79eb40]
+module.network.aws_subnet.publica["us-east-2b"]: Refreshing state... [id=subnet-0e0b7c222bbeb6182]
+module.network.aws_subnet.publica["us-east-2a"]: Refreshing state... [id=subnet-00a1adafc7fe26d28]
+module.network.aws_subnet.app["us-east-2a"]: Refreshing state... [id=subnet-098606e09475b48ea]
+module.network.aws_subnet.app["us-east-2b"]: Refreshing state... [id=subnet-0c47926cfcdba30e2]
+module.network.aws_subnet.datos["us-east-2c"]: Refreshing state... [id=subnet-0a9051613acd803e3]
+module.network.aws_subnet.datos["us-east-2a"]: Refreshing state... [id=subnet-078c0d9e8a35ee9fc]
+module.network.aws_subnet.datos["us-east-2b"]: Refreshing state... [id=subnet-0c0ebc281ea50c3b0]
+module.network.aws_vpc_security_group_egress_rule.datos_cluster["5432"]: Refreshing state... [id=sgr-0955adbb03436a141]
+module.network.aws_vpc_security_group_egress_rule.datos_cluster["2379"]: Refreshing state... [id=sgr-07d4b0e69eddc9760]
+module.network.aws_vpc_security_group_egress_rule.datos_cluster["8008"]: Refreshing state... [id=sgr-0f118491d04ae5223]
+module.network.aws_vpc_security_group_ingress_rule.datos_cluster["2379"]: Refreshing state... [id=sgr-0fd58f3aaeb05f388]
+module.network.aws_vpc_security_group_ingress_rule.datos_cluster["8008"]: Refreshing state... [id=sgr-005dc9c583726314b]
+module.network.aws_vpc_security_group_ingress_rule.datos_cluster["5432"]: Refreshing state... [id=sgr-08655213865604bb6]
+module.network.aws_vpc_security_group_ingress_rule.datos_ssh_desde_bastion: Refreshing state... [id=sgr-0bb548277dccd9618]
+module.network.aws_vpc_security_group_egress_rule.bastion_a_datos: Refreshing state... [id=sgr-0a6bff33b53f20fee]
+module.network.aws_vpc_security_group_ingress_rule.bastion_ssh: Refreshing state... [id=sgr-054588fb20ca37687]
+module.network.aws_route.publica_internet: Refreshing state... [id=r-rtb-0ae47815368761f051080289494]
+module.network.aws_vpc_security_group_ingress_rule.alb_web["80"]: Refreshing state... [id=sgr-0d13da9be9f475068]
+module.network.aws_vpc_security_group_ingress_rule.alb_web["443"]: Refreshing state... [id=sgr-0a51d067c741a8ed3]
+module.network.aws_vpc_security_group_ingress_rule.app_desde_alb: Refreshing state... [id=sgr-039407c1172d86b71]
+module.network.aws_vpc_security_group_ingress_rule.patroni_desde_app: Refreshing state... [id=sgr-0284104f040bf30d8]
+module.network.aws_vpc_security_group_ingress_rule.app_ssh_desde_bastion: Refreshing state... [id=sgr-0dfc184b73b246256]
+module.network.aws_vpc_security_group_egress_rule.app_a_datos: Refreshing state... [id=sgr-0737bd5ef37044192]
+module.network.aws_vpc_security_group_egress_rule.alb_a_app: Refreshing state... [id=sgr-0728c412abfb6b68e]
+module.network.aws_vpc_security_group_egress_rule.bastion_a_app: Refreshing state... [id=sgr-0646bd2e1bffafe13]
+module.network.aws_vpc_security_group_egress_rule.app_a_patroni: Refreshing state... [id=sgr-0ba754cd54565d9f0]
+module.network.aws_vpc_endpoint.s3[0]: Refreshing state... [id=vpce-06ae39a594d497f16]
+module.network.aws_route_table_association.publica["us-east-2b"]: Refreshing state... [id=rtbassoc-07f1acab84b85dbab]
+module.network.aws_route_table_association.publica["us-east-2a"]: Refreshing state... [id=rtbassoc-01d081055e9dbb317]
+module.network.aws_route_table_association.app["us-east-2b"]: Refreshing state... [id=rtbassoc-09f311240ed363276]
+module.network.aws_route_table_association.app["us-east-2a"]: Refreshing state... [id=rtbassoc-0f6e30905cbcd0224]
+module.network.aws_vpc_security_group_ingress_rule.datos_desde_app["us-east-2b"]: Refreshing state... [id=sgr-087b78af3edbb31df]
+module.network.aws_vpc_security_group_ingress_rule.datos_desde_app["us-east-2a"]: Refreshing state... [id=sgr-0bf1f654e6605a8f7]
+module.network.aws_route_table_association.datos["us-east-2a"]: Refreshing state... [id=rtbassoc-09c72cc2c19ac13f9]
+module.network.aws_route_table_association.datos["us-east-2b"]: Refreshing state... [id=rtbassoc-0ad10f4eab0b02d7f]
+module.network.aws_route_table_association.datos["us-east-2c"]: Refreshing state... [id=rtbassoc-0827778fbf801b38a]
+aws_vpc_security_group_egress_rule.bastion_nat["443"]: Refreshing state... [id=sgr-0e1c944c31155df94]
+aws_vpc_security_group_egress_rule.bastion_nat["80"]: Refreshing state... [id=sgr-0c0de4e2a117038b0]
+module.datos.aws_security_group.restauracion: Refreshing state... [id=sg-05e09c015eb317814]
+module.almacen.aws_security_group.kms: Refreshing state... [id=sg-0ae5398b6b9242868]
+module.almacen.aws_security_group.almacen: Refreshing state... [id=sg-06edfac80c1351079]
+module.compute.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:857145818011:targetgroup/logiandes-dev-tg-app/755cde4b1a383a08]
+module.compute.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:857145818011:loadbalancer/app/logiandes-dev-alb/0fdbd340446a6145]
+module.datos.tls_private_key.nodo["pg-a"]: Refreshing state... [id=bae78196c5ec6a20832119507f11d427f8bc0961]
+module.datos.tls_private_key.nodo["pg-b"]: Refreshing state... [id=472a8732df85194c22ff32ea5116f8bc8107df24]
+module.datos.tls_private_key.nodo["pg-c"]: Refreshing state... [id=c2e9d3a9b44e820ee3f26989601027e3b2c18c7a]
+module.almacen.aws_ebs_volume.unidad["minio3"]: Refreshing state... [id=vol-034bfca5acda8a2a5]
+module.almacen.aws_ebs_volume.unidad["minio4"]: Refreshing state... [id=vol-0e17cd22a9ce6967f]
+module.almacen.aws_ebs_volume.unidad["minio2"]: Refreshing state... [id=vol-0cab6649e0a4bc5e4]
+module.almacen.aws_ebs_volume.unidad["minio1"]: Refreshing state... [id=vol-037479f37a7bdb32e]
+module.datos.aws_ssm_parameter.tls_key["pg-b"]: Refreshing state... [id=/logiandes/dev/datos/tls/pg-b/key]
+module.datos.aws_ssm_parameter.tls_key["pg-a"]: Refreshing state... [id=/logiandes/dev/datos/tls/pg-a/key]
+module.datos.aws_ssm_parameter.tls_key["pg-c"]: Refreshing state... [id=/logiandes/dev/datos/tls/pg-c/key]
+module.datos.tls_cert_request.nodo["pg-a"]: Refreshing state... [id=3583846ac843163706076abcc460e11530eaf187]
+module.datos.tls_cert_request.nodo["pg-b"]: Refreshing state... [id=31a891375989570f056b4ac9271b1b52f8111ed1]
+module.datos.tls_cert_request.nodo["pg-c"]: Refreshing state... [id=b495282af3fa155d37f627bee34a4818a7c70e1b]
+module.almacen.tls_private_key.cert["minio/tls/minio1"]: Refreshing state... [id=fb72af2c400230a1f8e06e57054577d90354f44a]
+module.almacen.tls_private_key.cert["minio/tls/minio2"]: Refreshing state... [id=bfb63ffccb87144f00cb4c2dc174ec332f985bdd]
+module.almacen.tls_private_key.cert["minio/tls/minio3"]: Refreshing state... [id=2e053cd7d7598dacc6aae08c9f7f14be18485938]
+module.almacen.tls_private_key.cert["minio/kes-cliente"]: Refreshing state... [id=bb220e93630d2d7a4dbe9c85994a41170b459036]
+module.almacen.tls_private_key.cert["kms/tls/kes"]: Refreshing state... [id=7f6ebb602c10ddeb45915d85dbdc4e2d9f1ea80e]
+module.almacen.tls_private_key.cert["kms/tls/vault"]: Refreshing state... [id=357154fe576486bf3f88423c2a766608f3c93bc3]
+module.almacen.tls_private_key.cert["minio/tls/minio4"]: Refreshing state... [id=b08fdcbdaec94ebd7eb96f7e390795a667501ebc]
+module.datos.aws_vpc_security_group_ingress_rule.restauracion_ssh: Refreshing state... [id=sgr-0df9236001add650d]
+module.datos.aws_vpc_security_group_egress_rule.bastion_a_restauracion: Refreshing state... [id=sgr-0fa5a29304ca8c282]
+module.almacen.aws_vpc_security_group_ingress_rule.kes_desde_minio: Refreshing state... [id=sgr-03df1a10ad1da971d]
+module.almacen.aws_vpc_security_group_egress_rule.minio_a_kes: Refreshing state... [id=sgr-0d85a6818f6827cf9]
+module.datos.aws_s3_bucket_public_access_block.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.datos.aws_s3_bucket_ownership_controls.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.datos.aws_s3_bucket_server_side_encryption_configuration.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.datos.data.aws_iam_policy_document.miembro: Reading...
+module.datos.aws_s3_bucket_lifecycle_configuration.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.datos.data.aws_iam_policy_document.miembro: Read complete after 0s [id=1410163120]
+module.datos.data.aws_iam_policy_document.restauracion: Reading...
+module.network.aws_vpc_security_group_egress_rule.datos_a_s3[0]: Refreshing state... [id=sgr-0be7e902c33c5004f]
+module.datos.data.aws_iam_policy_document.restauracion: Read complete after 0s [id=1711628465]
+module.datos.tls_locally_signed_cert.nodo["pg-a"]: Refreshing state... [id=89351366284672302320287571522523256321]
+module.datos.tls_locally_signed_cert.nodo["pg-b"]: Refreshing state... [id=182281946735283039725203952815162078873]
+module.datos.tls_locally_signed_cert.nodo["pg-c"]: Refreshing state... [id=173818162219064998201484825257102103341]
+module.almacen.tls_cert_request.cert["minio/tls/minio4"]: Refreshing state... [id=3046531d5dfb0e4fbac22311935df8d680e5b576]
+module.almacen.tls_cert_request.cert["minio/tls/minio1"]: Refreshing state... [id=8d03eb021197e9d8a5a875b8375375441b3e00d7]
+module.almacen.tls_cert_request.cert["minio/tls/minio2"]: Refreshing state... [id=101a42a49be9f127f25885af9812e34af6af0dff]
+module.almacen.tls_cert_request.cert["minio/tls/minio3"]: Refreshing state... [id=4a69ff4586c693db7c8e2e7eceb48d5bb543e0f4]
+module.almacen.tls_cert_request.cert["kms/tls/vault"]: Refreshing state... [id=9ad9d18f3cdae5268948fe9c70a6ed84926f8f17]
+module.almacen.tls_cert_request.cert["kms/tls/kes"]: Refreshing state... [id=f46604ec6d4bc41ff9673a7559798d5322a74e8c]
+module.almacen.tls_cert_request.cert["minio/kes-cliente"]: Refreshing state... [id=e6b7da724026152d60037587330464e8584ba4cc]
+module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio1"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio1/key]
+module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio2"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio2/key]
+module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio4"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio4/key]
+module.almacen.aws_ssm_parameter.tls_key["minio/kes-cliente"]: Refreshing state... [id=/logiandes/dev/almacen/minio/kes-cliente/key]
+module.almacen.aws_ssm_parameter.tls_key["kms/tls/kes"]: Refreshing state... [id=/logiandes/dev/almacen/kms/tls/kes/key]
+module.almacen.aws_ssm_parameter.tls_key["kms/tls/vault"]: Refreshing state... [id=/logiandes/dev/almacen/kms/tls/vault/key]
+module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio3"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio3/key]
+module.datos.aws_s3_bucket_policy.respaldos: Refreshing state... [id=logiandes-catagna-pgbackrest-857145818011]
+module.datos.aws_iam_role_policy.miembro: Refreshing state... [id=logiandes-dev-datos-miembro:repositorio-y-secretos]
+module.datos.aws_iam_role_policy.restauracion: Refreshing state... [id=logiandes-dev-datos-restauracion:repositorio-solo-lectura]
+module.datos.aws_ssm_parameter.tls_crt["pg-c"]: Refreshing state... [id=/logiandes/dev/datos/tls/pg-c/crt]
+module.datos.aws_ssm_parameter.tls_crt["pg-a"]: Refreshing state... [id=/logiandes/dev/datos/tls/pg-a/crt]
+module.datos.aws_ssm_parameter.tls_crt["pg-b"]: Refreshing state... [id=/logiandes/dev/datos/tls/pg-b/crt]
+module.almacen.tls_locally_signed_cert.cert["minio/tls/minio1"]: Refreshing state... [id=94249416613745882095649791746964876166]
+module.almacen.tls_locally_signed_cert.cert["minio/tls/minio2"]: Refreshing state... [id=290093514283101680939797345912857028594]
+module.almacen.tls_locally_signed_cert.cert["minio/tls/minio3"]: Refreshing state... [id=63937172925475776656957905259689731219]
+module.almacen.tls_locally_signed_cert.cert["minio/tls/minio4"]: Refreshing state... [id=193613035120393817355055633687787112047]
+module.almacen.tls_locally_signed_cert.cert["minio/kes-cliente"]: Refreshing state... [id=250372059037817571823560882046160375424]
+module.almacen.tls_locally_signed_cert.cert["kms/tls/vault"]: Refreshing state... [id=300149038875202324712551847420267841067]
+module.almacen.tls_locally_signed_cert.cert["kms/tls/kes"]: Refreshing state... [id=294650930774678413970364435013663774186]
+module.almacen.aws_vpc_security_group_ingress_rule.ssh["kms"]: Refreshing state... [id=sgr-0b7d92e4337154e8c]
+module.compute.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-2:857145818011:listener/app/logiandes-dev-alb/0fdbd340446a6145/d109305712366905]
+module.almacen.aws_vpc_security_group_ingress_rule.ssh["almacen"]: Refreshing state... [id=sgr-0c3ca7229ac87847f]
+module.almacen.aws_vpc_security_group_egress_rule.bastion_ssh["kms"]: Refreshing state... [id=sgr-0e2fc57912c8f7f51]
+module.almacen.aws_vpc_security_group_egress_rule.bastion_ssh["almacen"]: Refreshing state... [id=sgr-0e765db1954be57fa]
+module.datos.aws_vpc_security_group_egress_rule.restauracion_s3: Refreshing state... [id=sgr-0fb12f7216752a280]
+aws_vpc_security_group_ingress_rule.bastion_nat["datos-80"]: Refreshing state... [id=sgr-0aabf022d01dadafb]
+aws_vpc_security_group_ingress_rule.bastion_nat["kms-80"]: Refreshing state... [id=sgr-0f43e9e788a0764b5]
+aws_vpc_security_group_ingress_rule.bastion_nat["almacen-80"]: Refreshing state... [id=sgr-0e9838a6dbe7a4fb3]
+aws_vpc_security_group_ingress_rule.bastion_nat["datos-443"]: Refreshing state... [id=sgr-009585e8a8efd29ed]
+aws_vpc_security_group_ingress_rule.bastion_nat["app-443"]: Refreshing state... [id=sgr-0807536c9de0d4f11]
+aws_vpc_security_group_ingress_rule.bastion_nat["restauracion-80"]: Refreshing state... [id=sgr-03193f50ba8ac93d2]
+aws_vpc_security_group_ingress_rule.bastion_nat["restauracion-443"]: Refreshing state... [id=sgr-0aa99681963fce19f]
+aws_vpc_security_group_ingress_rule.bastion_nat["kms-443"]: Refreshing state... [id=sgr-05d7a24c716a97e06]
+aws_vpc_security_group_ingress_rule.bastion_nat["app-80"]: Refreshing state... [id=sgr-0b104f847dc6cc203]
+aws_vpc_security_group_ingress_rule.bastion_nat["almacen-443"]: Refreshing state... [id=sgr-0c66d34c1937f692d]
+aws_vpc_security_group_egress_rule.salida_temporal["almacen-443"]: Refreshing state... [id=sgr-0a21bef96f67b5838]
+aws_vpc_security_group_egress_rule.salida_temporal["app-80"]: Refreshing state... [id=sgr-067c391356e0b2bf2]
+aws_vpc_security_group_egress_rule.salida_temporal["kms-443"]: Refreshing state... [id=sgr-06ee280d57c3c8e88]
+aws_vpc_security_group_egress_rule.salida_temporal["almacen-80"]: Refreshing state... [id=sgr-076755b255f7eaba4]
+aws_vpc_security_group_egress_rule.salida_temporal["restauracion-443"]: Refreshing state... [id=sgr-0817ebb0d25651baf]
+aws_vpc_security_group_egress_rule.salida_temporal["restauracion-80"]: Refreshing state... [id=sgr-076bb48a44db9dd6a]
+aws_vpc_security_group_egress_rule.salida_temporal["kms-80"]: Refreshing state... [id=sgr-0d6dc724d90cff449]
+aws_vpc_security_group_egress_rule.salida_temporal["datos-80"]: Refreshing state... [id=sgr-00662b405358d953c]
+aws_vpc_security_group_egress_rule.salida_temporal["app-443"]: Refreshing state... [id=sgr-05c01b78f56a9ece8]
+aws_vpc_security_group_egress_rule.salida_temporal["datos-443"]: Refreshing state... [id=sgr-0f6f8566596047639]
+module.almacen.aws_vpc_security_group_egress_rule.s3["app"]: Refreshing state... [id=sgr-0b46031a76fb2714a]
+module.almacen.aws_vpc_security_group_egress_rule.s3["almacen"]: Refreshing state... [id=sgr-07182ac7b84358d94]
+module.almacen.aws_vpc_security_group_egress_rule.s3["restauracion"]: Refreshing state... [id=sgr-0a1399c060e0b7308]
+module.almacen.aws_vpc_security_group_egress_rule.s3["datos"]: Refreshing state... [id=sgr-03f17efd228b9070d]
+module.almacen.aws_vpc_security_group_ingress_rule.s3["restauracion"]: Refreshing state... [id=sgr-0ea43ab4193d3714c]
+module.almacen.aws_vpc_security_group_ingress_rule.s3["app"]: Refreshing state... [id=sgr-0f2276b4dee32e8a1]
+module.almacen.aws_vpc_security_group_ingress_rule.s3["almacen"]: Refreshing state... [id=sgr-001027a04da3077c3]
+module.almacen.aws_vpc_security_group_ingress_rule.s3["datos"]: Refreshing state... [id=sgr-045b508b0251de848]
+module.almacen.aws_ssm_parameter.identidad_minio: Refreshing state... [id=/logiandes/dev/almacen/kms/minio-cliente-crt]
+module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio3"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio3/crt]
+module.almacen.aws_ssm_parameter.tls_crt["kms/tls/vault"]: Refreshing state... [id=/logiandes/dev/almacen/kms/tls/vault/crt]
+module.almacen.aws_ssm_parameter.tls_crt["minio/kes-cliente"]: Refreshing state... [id=/logiandes/dev/almacen/minio/kes-cliente/crt]
+module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio2"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio2/crt]
+module.almacen.aws_ssm_parameter.tls_crt["kms/tls/kes"]: Refreshing state... [id=/logiandes/dev/almacen/kms/tls/kes/crt]
+module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio1"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio1/crt]
+module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio4"]: Refreshing state... [id=/logiandes/dev/almacen/minio/tls/minio4/crt]
+
+OpenTofu used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  - destroy
+
+OpenTofu will perform the following actions:
+
+  # aws_route.salida_temporal["app"] will be created
+  + resource "aws_route" "salida_temporal" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + igw_firewall           = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-2"
+      + route_table_id         = "rtb-0ecd46242886d71e7"
+      + state                  = (known after apply)
+    }
+
+  # aws_route.salida_temporal["datos"] will be created
+  + resource "aws_route" "salida_temporal" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + igw_firewall           = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + region                 = "us-east-2"
+      + route_table_id         = "rtb-0c8806dea16768b18"
+      + state                  = (known after apply)
+    }
+
+  # module.almacen.aws_ebs_volume.unidad["minio1"] will be destroyed
+  # (because key ["minio1"] is not in for_each map)
+  - resource "aws_ebs_volume" "unidad" {
+      - arn                        = "arn:aws:ec2:us-east-2:857145818011:volume/vol-037479f37a7bdb32e" -> null
+      - availability_zone          = "us-east-2a" -> null
+      - create_time                = "2026-12-03T21:35:37Z" -> null
+      - encrypted                  = true -> null
+      - final_snapshot             = false -> null
+      - id                         = "vol-037479f37a7bdb32e" -> null
+      - iops                       = 3000 -> null
+      - kms_key_id                 = "arn:aws:kms:us-east-2:857145818011:key/96705d66-370f-4fa4-8ee1-97789af638b9" -> null
+      - multi_attach_enabled       = false -> null
+      - region                     = "us-east-2" -> null
+      - size                       = 10 -> null
+      - tags                       = {
+          - "Name" = "logiandes-dev-minio1-unidad"
+          - "Rol"  = "almacen"
+        } -> null
+      - tags_all                   = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Name"        = "logiandes-dev-minio1-unidad"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          - "Rol"         = "almacen"
+        } -> null
+      - throughput                 = 125 -> null
+      - type                       = "gp3" -> null
+      - volume_initialization_rate = 0 -> null
+    }
+
+  # module.almacen.aws_ebs_volume.unidad["minio1-d1"] will be created
+  + resource "aws_ebs_volume" "unidad" {
+      + arn               = (known after apply)
+      + availability_zone = "us-east-2a"
+      + create_time       = (known after apply)
+      + encrypted         = true
+      + final_snapshot    = false
+      + id                = (known after apply)
+      + iops              = (known after apply)
+      + kms_key_id        = (known after apply)
+      + region            = "us-east-2"
+      + size              = 10
+      + snapshot_id       = (known after apply)
+      + tags              = {
+          + "Name" = "logiandes-dev-minio1-d1"
+          + "Nodo" = "minio1"
+          + "Rol"  = "almacen"
+        }
+      + tags_all          = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-minio1-d1"
+          + "Nodo"        = "minio1"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "almacen"
+        }
+      + throughput        = (known after apply)
+      + type              = "gp3"
+    }
+
+  # module.almacen.aws_ebs_volume.unidad["minio1-d2"] will be created
+  + resource "aws_ebs_volume" "unidad" {
+      + arn               = (known after apply)
+      + availability_zone = "us-east-2a"
+      + create_time       = (known after apply)
+      + encrypted         = true
+      + final_snapshot    = false
+      + id                = (known after apply)
+      + iops              = (known after apply)
+      + kms_key_id        = (known after apply)
+      + region            = "us-east-2"
+      + size              = 10
+      + snapshot_id       = (known after apply)
+      + tags              = {
+          + "Name" = "logiandes-dev-minio1-d2"
+          + "Nodo" = "minio1"
+          + "Rol"  = "almacen"
+        }
+      + tags_all          = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-minio1-d2"
+          + "Nodo"        = "minio1"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "almacen"
+        }
+      + throughput        = (known after apply)
+      + type              = "gp3"
+    }
+
+  # module.almacen.aws_ebs_volume.unidad["minio2"] will be destroyed
+  # (because key ["minio2"] is not in for_each map)
+  - resource "aws_ebs_volume" "unidad" {
+      - arn                        = "arn:aws:ec2:us-east-2:857145818011:volume/vol-0cab6649e0a4bc5e4" -> null
+      - availability_zone          = "us-east-2b" -> null
+      - create_time                = "2026-12-03T21:35:37Z" -> null
+      - encrypted                  = true -> null
+      - final_snapshot             = false -> null
+      - id                         = "vol-0cab6649e0a4bc5e4" -> null
+      - iops                       = 3000 -> null
+      - kms_key_id                 = "arn:aws:kms:us-east-2:857145818011:key/96705d66-370f-4fa4-8ee1-97789af638b9" -> null
+      - multi_attach_enabled       = false -> null
+      - region                     = "us-east-2" -> null
+      - size                       = 10 -> null
+      - tags                       = {
+          - "Name" = "logiandes-dev-minio2-unidad"
+          - "Rol"  = "almacen"
+        } -> null
+      - tags_all                   = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Name"        = "logiandes-dev-minio2-unidad"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          - "Rol"         = "almacen"
+        } -> null
+      - throughput                 = 125 -> null
+      - type                       = "gp3" -> null
+      - volume_initialization_rate = 0 -> null
+    }
+
+  # module.almacen.aws_ebs_volume.unidad["minio2-d1"] will be created
+  + resource "aws_ebs_volume" "unidad" {
+      + arn               = (known after apply)
+      + availability_zone = "us-east-2b"
+      + create_time       = (known after apply)
+      + encrypted         = true
+      + final_snapshot    = false
+      + id                = (known after apply)
+      + iops              = (known after apply)
+      + kms_key_id        = (known after apply)
+      + region            = "us-east-2"
+      + size              = 10
+      + snapshot_id       = (known after apply)
+      + tags              = {
+          + "Name" = "logiandes-dev-minio2-d1"
+          + "Nodo" = "minio2"
+          + "Rol"  = "almacen"
+        }
+      + tags_all          = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-minio2-d1"
+          + "Nodo"        = "minio2"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "almacen"
+        }
+      + throughput        = (known after apply)
+      + type              = "gp3"
+    }
+
+  # module.almacen.aws_ebs_volume.unidad["minio2-d2"] will be created
+  + resource "aws_ebs_volume" "unidad" {
+      + arn               = (known after apply)
+      + availability_zone = "us-east-2b"
+      + create_time       = (known after apply)
+      + encrypted         = true
+      + final_snapshot    = false
+      + id                = (known after apply)
+      + iops              = (known after apply)
+      + kms_key_id        = (known after apply)
+      + region            = "us-east-2"
+      + size              = 10
+      + snapshot_id       = (known after apply)
+      + tags              = {
+          + "Name" = "logiandes-dev-minio2-d2"
+          + "Nodo" = "minio2"
+          + "Rol"  = "almacen"
+        }
+      + tags_all          = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-minio2-d2"
+          + "Nodo"        = "minio2"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "almacen"
+        }
+      + throughput        = (known after apply)
+      + type              = "gp3"
+    }
+
+  # module.almacen.aws_ebs_volume.unidad["minio3"] will be destroyed
+  # (because key ["minio3"] is not in for_each map)
+  - resource "aws_ebs_volume" "unidad" {
+      - arn                        = "arn:aws:ec2:us-east-2:857145818011:volume/vol-034bfca5acda8a2a5" -> null
+      - availability_zone          = "us-east-2c" -> null
+      - create_time                = "2026-12-03T21:35:37Z" -> null
+      - encrypted                  = true -> null
+      - final_snapshot             = false -> null
+      - id                         = "vol-034bfca5acda8a2a5" -> null
+      - iops                       = 3000 -> null
+      - kms_key_id                 = "arn:aws:kms:us-east-2:857145818011:key/96705d66-370f-4fa4-8ee1-97789af638b9" -> null
+      - multi_attach_enabled       = false -> null
+      - region                     = "us-east-2" -> null
+      - size                       = 10 -> null
+      - tags                       = {
+          - "Name" = "logiandes-dev-minio3-unidad"
+          - "Rol"  = "almacen"
+        } -> null
+      - tags_all                   = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Name"        = "logiandes-dev-minio3-unidad"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          - "Rol"         = "almacen"
+        } -> null
+      - throughput                 = 125 -> null
+      - type                       = "gp3" -> null
+      - volume_initialization_rate = 0 -> null
+    }
+
+  # module.almacen.aws_ebs_volume.unidad["minio4"] will be destroyed
+  # (because key ["minio4"] is not in for_each map)
+  - resource "aws_ebs_volume" "unidad" {
+      - arn                        = "arn:aws:ec2:us-east-2:857145818011:volume/vol-0e17cd22a9ce6967f" -> null
+      - availability_zone          = "us-east-2a" -> null
+      - create_time                = "2026-12-03T21:35:37Z" -> null
+      - encrypted                  = true -> null
+      - final_snapshot             = false -> null
+      - id                         = "vol-0e17cd22a9ce6967f" -> null
+      - iops                       = 3000 -> null
+      - kms_key_id                 = "arn:aws:kms:us-east-2:857145818011:key/96705d66-370f-4fa4-8ee1-97789af638b9" -> null
+      - multi_attach_enabled       = false -> null
+      - region                     = "us-east-2" -> null
+      - size                       = 10 -> null
+      - tags                       = {
+          - "Name" = "logiandes-dev-minio4-unidad"
+          - "Rol"  = "almacen"
+        } -> null
+      - tags_all                   = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Name"        = "logiandes-dev-minio4-unidad"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          - "Rol"         = "almacen"
+        } -> null
+      - throughput                 = 125 -> null
+      - type                       = "gp3" -> null
+      - volume_initialization_rate = 0 -> null
+    }
+
+  # module.almacen.aws_instance.kms will be created
+  + resource "aws_instance" "kms" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "logiandes-dev-almacen-kms"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.0.21.40"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-0c0ebc281ea50c3b0"
+      + tags                                 = {
+          + "Name" = "logiandes-dev-kms"
+          + "Rol"  = "claves"
+          + "Zona" = "us-east-2b"
+        }
+      + tags_all                             = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-kms"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "claves"
+          + "Zona"        = "us-east-2b"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = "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"
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = [
+          + "sg-0ae5398b6b9242868",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.almacen.aws_instance.minio["minio1"] will be created
+  + resource "aws_instance" "minio" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "logiandes-dev-almacen-minio"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.0.20.30"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-078c0d9e8a35ee9fc"
+      + tags                                 = {
+          + "Name" = "logiandes-dev-minio1"
+          + "Rol"  = "almacen"
+          + "Zona" = "us-east-2a"
+        }
+      + tags_all                             = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-minio1"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "almacen"
+          + "Zona"        = "us-east-2a"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = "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"
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = [
+          + "sg-06edfac80c1351079",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.almacen.aws_instance.minio["minio2"] will be created
+  + resource "aws_instance" "minio" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "logiandes-dev-almacen-minio"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.0.21.30"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-0c0ebc281ea50c3b0"
+      + tags                                 = {
+          + "Name" = "logiandes-dev-minio2"
+          + "Rol"  = "almacen"
+          + "Zona" = "us-east-2b"
+        }
+      + tags_all                             = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-minio2"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "almacen"
+          + "Zona"        = "us-east-2b"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = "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"
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = [
+          + "sg-06edfac80c1351079",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio3"] will be destroyed
+  # (because key ["minio/tls/minio3"] is not in for_each map)
+  - resource "aws_ssm_parameter" "tls_crt" {
+      - arn          = "arn:aws:ssm:us-east-2:857145818011:parameter/logiandes/dev/almacen/minio/tls/minio3/crt" -> null
+      - data_type    = "text" -> null
+      - has_value_wo = false -> null
+      - id           = "/logiandes/dev/almacen/minio/tls/minio3/crt" -> null
+      - name         = "/logiandes/dev/almacen/minio/tls/minio3/crt" -> null
+      - region       = "us-east-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - tier         = "Standard" -> null
+      - type         = "String" -> null
+      - value        = (sensitive value) -> null
+      - value_wo     = (write-only attribute) -> null
+      - version      = 1 -> null
+    }
+
+  # module.almacen.aws_ssm_parameter.tls_crt["minio/tls/minio4"] will be destroyed
+  # (because key ["minio/tls/minio4"] is not in for_each map)
+  - resource "aws_ssm_parameter" "tls_crt" {
+      - arn          = "arn:aws:ssm:us-east-2:857145818011:parameter/logiandes/dev/almacen/minio/tls/minio4/crt" -> null
+      - data_type    = "text" -> null
+      - has_value_wo = false -> null
+      - id           = "/logiandes/dev/almacen/minio/tls/minio4/crt" -> null
+      - name         = "/logiandes/dev/almacen/minio/tls/minio4/crt" -> null
+      - region       = "us-east-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - tier         = "Standard" -> null
+      - type         = "String" -> null
+      - value        = (sensitive value) -> null
+      - value_wo     = (write-only attribute) -> null
+      - version      = 1 -> null
+    }
+
+  # module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio3"] will be destroyed
+  # (because key ["minio/tls/minio3"] is not in for_each map)
+  - resource "aws_ssm_parameter" "tls_key" {
+      - arn          = "arn:aws:ssm:us-east-2:857145818011:parameter/logiandes/dev/almacen/minio/tls/minio3/key" -> null
+      - data_type    = "text" -> null
+      - has_value_wo = false -> null
+      - id           = "/logiandes/dev/almacen/minio/tls/minio3/key" -> null
+      - key_id       = "alias/aws/ssm" -> null
+      - name         = "/logiandes/dev/almacen/minio/tls/minio3/key" -> null
+      - region       = "us-east-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - tier         = "Standard" -> null
+      - type         = "SecureString" -> null
+      - value        = (sensitive value) -> null
+      - value_wo     = (write-only attribute) -> null
+      - version      = 1 -> null
+    }
+
+  # module.almacen.aws_ssm_parameter.tls_key["minio/tls/minio4"] will be destroyed
+  # (because key ["minio/tls/minio4"] is not in for_each map)
+  - resource "aws_ssm_parameter" "tls_key" {
+      - arn          = "arn:aws:ssm:us-east-2:857145818011:parameter/logiandes/dev/almacen/minio/tls/minio4/key" -> null
+      - data_type    = "text" -> null
+      - has_value_wo = false -> null
+      - id           = "/logiandes/dev/almacen/minio/tls/minio4/key" -> null
+      - key_id       = "alias/aws/ssm" -> null
+      - name         = "/logiandes/dev/almacen/minio/tls/minio4/key" -> null
+      - region       = "us-east-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - tier         = "Standard" -> null
+      - type         = "SecureString" -> null
+      - value        = (sensitive value) -> null
+      - value_wo     = (write-only attribute) -> null
+      - version      = 1 -> null
+    }
+
+  # module.almacen.aws_volume_attachment.unidad["minio1-d1"] will be created
+  + resource "aws_volume_attachment" "unidad" {
+      + device_name                    = "/dev/sdf"
+      + id                             = (known after apply)
+      + instance_id                    = (known after apply)
+      + region                         = "us-east-2"
+      + stop_instance_before_detaching = true
+      + volume_id                      = (known after apply)
+    }
+
+  # module.almacen.aws_volume_attachment.unidad["minio1-d2"] will be created
+  + resource "aws_volume_attachment" "unidad" {
+      + device_name                    = "/dev/sdg"
+      + id                             = (known after apply)
+      + instance_id                    = (known after apply)
+      + region                         = "us-east-2"
+      + stop_instance_before_detaching = true
+      + volume_id                      = (known after apply)
+    }
+
+  # module.almacen.aws_volume_attachment.unidad["minio2-d1"] will be created
+  + resource "aws_volume_attachment" "unidad" {
+      + device_name                    = "/dev/sdf"
+      + id                             = (known after apply)
+      + instance_id                    = (known after apply)
+      + region                         = "us-east-2"
+      + stop_instance_before_detaching = true
+      + volume_id                      = (known after apply)
+    }
+
+  # module.almacen.aws_volume_attachment.unidad["minio2-d2"] will be created
+  + resource "aws_volume_attachment" "unidad" {
+      + device_name                    = "/dev/sdg"
+      + id                             = (known after apply)
+      + instance_id                    = (known after apply)
+      + region                         = "us-east-2"
+      + stop_instance_before_detaching = true
+      + volume_id                      = (known after apply)
+    }
+
+  # module.almacen.tls_cert_request.cert["minio/tls/minio3"] will be destroyed
+  # (because key ["minio/tls/minio3"] is not in for_each map)
+  - resource "tls_cert_request" "cert" {
+      - cert_request_pem   = <<-EOT
+            -----BEGIN CERTIFICATE REQUEST-----
+            MIIBaTCCARACAQAwOzESMBAGA1UEChMJTG9naUFuZGVzMSUwIwYDVQQDExxtaW5p
+            bzMuZGF0b3MubG9naWFuZGVzLmxvY2FsMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD
+            QgAEFlil/yZERyv4/bNKEQ+b2ipGX6qcktfLKtCk+w79TjGNS8tQCHOWIuV50bsZ
+            XA89R4x4uSO8WC9Hl60dSyMOP6BzMHEGCSqGSIb3DQEJDjFkMGIwYAYDVR0RBFkw
+            V4IcbWluaW8zLmRhdG9zLmxvZ2lhbmRlcy5sb2NhbIIGbWluaW8zghhzMy5kYXRv
+            cy5sb2dpYW5kZXMubG9jYWyCCWxvY2FsaG9zdIcECgAWHocEfwAAATAKBggqhkjO
+            PQQDAgNHADBEAiAnrhu2LybHQN65iH8+ssigYmyOrX/ZZT/65sALw7zCOgIgcwRG
+            75CIH8zleHuoPJPZIZaab3XeBT7iAuQGayOF+EA=
+            -----END CERTIFICATE REQUEST-----
+        EOT -> null
+      - dns_names          = [
+          - "minio3.datos.logiandes.local",
+          - "minio3",
+          - "s3.datos.logiandes.local",
+          - "localhost",
+        ] -> null
+      - id                 = "4a69ff4586c693db7c8e2e7eceb48d5bb543e0f4" -> null
+      - ip_addresses       = [
+          - "10.0.22.30",
+          - "127.0.0.1",
+        ] -> null
+      - key_algorithm      = "ECDSA" -> null
+      - private_key_pem    = (sensitive value) -> null
+      - private_key_pem_wo = (write-only attribute) -> null
+
+      - subject {
+          - common_name  = "minio3.datos.logiandes.local" -> null
+          - organization = "LogiAndes" -> null
+        }
+    }
+
+  # module.almacen.tls_cert_request.cert["minio/tls/minio4"] will be destroyed
+  # (because key ["minio/tls/minio4"] is not in for_each map)
+  - resource "tls_cert_request" "cert" {
+      - cert_request_pem   = <<-EOT
+            -----BEGIN CERTIFICATE REQUEST-----
+            MIIBaTCCARACAQAwOzESMBAGA1UEChMJTG9naUFuZGVzMSUwIwYDVQQDExxtaW5p
+            bzQuZGF0b3MubG9naWFuZGVzLmxvY2FsMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD
+            QgAEST0zq3mR2rV0Qr7Kknby2tj3icBKxLtTPba4p41ORRul2IIVnBJp7b+pUR4A
+            YhMiP/SosItIw0GyfnMmagp24aBzMHEGCSqGSIb3DQEJDjFkMGIwYAYDVR0RBFkw
+            V4IcbWluaW80LmRhdG9zLmxvZ2lhbmRlcy5sb2NhbIIGbWluaW80ghhzMy5kYXRv
+            cy5sb2dpYW5kZXMubG9jYWyCCWxvY2FsaG9zdIcECgAUH4cEfwAAATAKBggqhkjO
+            PQQDAgNHADBEAiA3qAhlqKggRAGC7jb5oKXBz9zCWWOia6p3evLs4Fo6RQIgNc6S
+            /qWbRCWrefJTXmVuU4DQ+pI3qpkx8rm1u+tktxg=
+            -----END CERTIFICATE REQUEST-----
+        EOT -> null
+      - dns_names          = [
+          - "minio4.datos.logiandes.local",
+          - "minio4",
+          - "s3.datos.logiandes.local",
+          - "localhost",
+        ] -> null
+      - id                 = "3046531d5dfb0e4fbac22311935df8d680e5b576" -> null
+      - ip_addresses       = [
+          - "10.0.20.31",
+          - "127.0.0.1",
+        ] -> null
+      - key_algorithm      = "ECDSA" -> null
+      - private_key_pem    = (sensitive value) -> null
+      - private_key_pem_wo = (write-only attribute) -> null
+
+      - subject {
+          - common_name  = "minio4.datos.logiandes.local" -> null
+          - organization = "LogiAndes" -> null
+        }
+    }
+
+  # module.almacen.tls_locally_signed_cert.cert["minio/tls/minio3"] will be destroyed
+  # (because key ["minio/tls/minio3"] is not in for_each map)
+  - resource "tls_locally_signed_cert" "cert" {
+      - allowed_uses          = [
+          - "digital_signature",
+          - "key_encipherment",
+          - "server_auth",
+          - "client_auth",
+        ] -> null
+      - ca_cert_pem           = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIBwTCCAWigAwIBAgIQW4/FrA0pmQmdPSIMVHhm4jAKBggqhkjOPQQDAjBBMRIw
+            EAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwgbGFi
+            b3JhdG9yaW8gKGRldikwHhcNMjYxMjAzMjEzNTExWhcNMjcxMjAzMjEzNTExWjBB
+            MRIwEAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwg
+            bGFib3JhdG9yaW8gKGRldikwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATRUrgB
+            z6WR08HnG+w2MI28/LGa32giG2/hEgfHNhGPHvrpajRbtPHOzWoeD+CWAC2JOeC9
+            sLBmWwm9GS1js2Jlo0IwQDAOBgNVHQ8BAf8EBAMCAYYwDwYDVR0TAQH/BAUwAwEB
+            /zAdBgNVHQ4EFgQU6N2dJ7/qAJUF5yq0Mctn50sDZbIwCgYIKoZIzj0EAwIDRwAw
+            RAIge86L+AZx37UiL2y7wQ1rJqHhOvLyN8GaYx4hrlivm2ECIEffC2qXc5hqewc9
+            3sJSn8+WwV44lty7E+S45kEJESP8
+            -----END CERTIFICATE-----
+        EOT -> null
+      - ca_key_algorithm      = "ECDSA" -> null
+      - ca_private_key_pem    = (sensitive value) -> null
+      - ca_private_key_pem_wo = (write-only attribute) -> null
+      - cert_pem              = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIICPjCCAeSgAwIBAgIQMBnaAce76M7nbeTS9IjkkzAKBggqhkjOPQQDAjBBMRIw
+            EAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwgbGFi
+            b3JhdG9yaW8gKGRldikwHhcNMjYxMjAzMjEzNTQxWhcNMjcwMzAzMjEzNTQxWjA7
+            MRIwEAYDVQQKEwlMb2dpQW5kZXMxJTAjBgNVBAMTHG1pbmlvMy5kYXRvcy5sb2dp
+            YW5kZXMubG9jYWwwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQWWKX/JkRHK/j9
+            s0oRD5vaKkZfqpyS18sq0KT7Dv1OMY1Ly1AIc5Yi5XnRuxlcDz1HjHi5I7xYL0eX
+            rR1LIw4/o4HDMIHAMA4GA1UdDwEB/wQEAwIFoDAdBgNVHSUEFjAUBggrBgEFBQcD
+            AQYIKwYBBQUHAwIwDAYDVR0TAQH/BAIwADAfBgNVHSMEGDAWgBTo3Z0nv+oAlQXn
+            KrQxy2fnSwNlsjBgBgNVHREEWTBXghxtaW5pbzMuZGF0b3MubG9naWFuZGVzLmxv
+            Y2FsggZtaW5pbzOCGHMzLmRhdG9zLmxvZ2lhbmRlcy5sb2NhbIIJbG9jYWxob3N0
+            hwQKABYehwR/AAABMAoGCCqGSM49BAMCA0gAMEUCICY6Rw/3mY5BHqosvZIqUhbA
+            kIBXxVyI/NkN5hvSWRQlAiEA+yseqSOHjj2m9s8Cth0ZwrnrIfT6btWdE5CDpqXy
+            83Y=
+            -----END CERTIFICATE-----
+        EOT -> null
+      - cert_request_pem      = <<-EOT
+            -----BEGIN CERTIFICATE REQUEST-----
+            MIIBaTCCARACAQAwOzESMBAGA1UEChMJTG9naUFuZGVzMSUwIwYDVQQDExxtaW5p
+            bzMuZGF0b3MubG9naWFuZGVzLmxvY2FsMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD
+            QgAEFlil/yZERyv4/bNKEQ+b2ipGX6qcktfLKtCk+w79TjGNS8tQCHOWIuV50bsZ
+            XA89R4x4uSO8WC9Hl60dSyMOP6BzMHEGCSqGSIb3DQEJDjFkMGIwYAYDVR0RBFkw
+            V4IcbWluaW8zLmRhdG9zLmxvZ2lhbmRlcy5sb2NhbIIGbWluaW8zghhzMy5kYXRv
+            cy5sb2dpYW5kZXMubG9jYWyCCWxvY2FsaG9zdIcECgAWHocEfwAAATAKBggqhkjO
+            PQQDAgNHADBEAiAnrhu2LybHQN65iH8+ssigYmyOrX/ZZT/65sALw7zCOgIgcwRG
+            75CIH8zleHuoPJPZIZaab3XeBT7iAuQGayOF+EA=
+            -----END CERTIFICATE REQUEST-----
+        EOT -> null
+      - early_renewal_hours   = 0 -> null
+      - id                    = "63937172925475776656957905259689731219" -> null
+      - is_ca_certificate     = false -> null
+      - ready_for_renewal     = false -> null
+      - set_subject_key_id    = false -> null
+      - validity_end_time     = "2027-03-03T16:35:41.0227828-05:00" -> null
+      - validity_period_hours = 2160 -> null
+      - validity_start_time   = "2026-12-03T16:35:41.0227828-05:00" -> null
+    }
+
+  # module.almacen.tls_locally_signed_cert.cert["minio/tls/minio4"] will be destroyed
+  # (because key ["minio/tls/minio4"] is not in for_each map)
+  - resource "tls_locally_signed_cert" "cert" {
+      - allowed_uses          = [
+          - "digital_signature",
+          - "key_encipherment",
+          - "server_auth",
+          - "client_auth",
+        ] -> null
+      - ca_cert_pem           = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIBwTCCAWigAwIBAgIQW4/FrA0pmQmdPSIMVHhm4jAKBggqhkjOPQQDAjBBMRIw
+            EAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwgbGFi
+            b3JhdG9yaW8gKGRldikwHhcNMjYxMjAzMjEzNTExWhcNMjcxMjAzMjEzNTExWjBB
+            MRIwEAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwg
+            bGFib3JhdG9yaW8gKGRldikwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATRUrgB
+            z6WR08HnG+w2MI28/LGa32giG2/hEgfHNhGPHvrpajRbtPHOzWoeD+CWAC2JOeC9
+            sLBmWwm9GS1js2Jlo0IwQDAOBgNVHQ8BAf8EBAMCAYYwDwYDVR0TAQH/BAUwAwEB
+            /zAdBgNVHQ4EFgQU6N2dJ7/qAJUF5yq0Mctn50sDZbIwCgYIKoZIzj0EAwIDRwAw
+            RAIge86L+AZx37UiL2y7wQ1rJqHhOvLyN8GaYx4hrlivm2ECIEffC2qXc5hqewc9
+            3sJSn8+WwV44lty7E+S45kEJESP8
+            -----END CERTIFICATE-----
+        EOT -> null
+      - ca_key_algorithm      = "ECDSA" -> null
+      - ca_private_key_pem    = (sensitive value) -> null
+      - ca_private_key_pem_wo = (write-only attribute) -> null
+      - cert_pem              = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIICPjCCAeWgAwIBAgIRAJGog6Jc0jfZNzm8iZtkhm8wCgYIKoZIzj0EAwIwQTES
+            MBAGA1UEChMJTG9naUFuZGVzMSswKQYDVQQDEyJMb2dpQW5kZXMgQ0EgZGVsIGxh
+            Ym9yYXRvcmlvIChkZXYpMB4XDTI2MTIwMzIxMzU0MVoXDTI3MDMwMzIxMzU0MVow
+            OzESMBAGA1UEChMJTG9naUFuZGVzMSUwIwYDVQQDExxtaW5pbzQuZGF0b3MubG9n
+            aWFuZGVzLmxvY2FsMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEST0zq3mR2rV0
+            Qr7Kknby2tj3icBKxLtTPba4p41ORRul2IIVnBJp7b+pUR4AYhMiP/SosItIw0Gy
+            fnMmagp24aOBwzCBwDAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0lBBYwFAYIKwYBBQUH
+            AwEGCCsGAQUFBwMCMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAU6N2dJ7/qAJUF
+            5yq0Mctn50sDZbIwYAYDVR0RBFkwV4IcbWluaW80LmRhdG9zLmxvZ2lhbmRlcy5s
+            b2NhbIIGbWluaW80ghhzMy5kYXRvcy5sb2dpYW5kZXMubG9jYWyCCWxvY2FsaG9z
+            dIcECgAUH4cEfwAAATAKBggqhkjOPQQDAgNHADBEAiBxTYfp6Ro1alvT2iuYO2NJ
+            6Lzs/1WhaI9MuUf76dHQlAIgfMaMIrXBp271eI7rtCJiybxbFtjiMZ8zoa9CqOPl
+            zoA=
+            -----END CERTIFICATE-----
+        EOT -> null
+      - cert_request_pem      = <<-EOT
+            -----BEGIN CERTIFICATE REQUEST-----
+            MIIBaTCCARACAQAwOzESMBAGA1UEChMJTG9naUFuZGVzMSUwIwYDVQQDExxtaW5p
+            bzQuZGF0b3MubG9naWFuZGVzLmxvY2FsMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD
+            QgAEST0zq3mR2rV0Qr7Kknby2tj3icBKxLtTPba4p41ORRul2IIVnBJp7b+pUR4A
+            YhMiP/SosItIw0GyfnMmagp24aBzMHEGCSqGSIb3DQEJDjFkMGIwYAYDVR0RBFkw
+            V4IcbWluaW80LmRhdG9zLmxvZ2lhbmRlcy5sb2NhbIIGbWluaW80ghhzMy5kYXRv
+            cy5sb2dpYW5kZXMubG9jYWyCCWxvY2FsaG9zdIcECgAUH4cEfwAAATAKBggqhkjO
+            PQQDAgNHADBEAiA3qAhlqKggRAGC7jb5oKXBz9zCWWOia6p3evLs4Fo6RQIgNc6S
+            /qWbRCWrefJTXmVuU4DQ+pI3qpkx8rm1u+tktxg=
+            -----END CERTIFICATE REQUEST-----
+        EOT -> null
+      - early_renewal_hours   = 0 -> null
+      - id                    = "193613035120393817355055633687787112047" -> null
+      - is_ca_certificate     = false -> null
+      - ready_for_renewal     = false -> null
+      - set_subject_key_id    = false -> null
+      - validity_end_time     = "2027-03-03T16:35:41.0015166-05:00" -> null
+      - validity_period_hours = 2160 -> null
+      - validity_start_time   = "2026-12-03T16:35:41.0015166-05:00" -> null
+    }
+
+  # module.almacen.tls_private_key.cert["minio/tls/minio3"] will be destroyed
+  # (because key ["minio/tls/minio3"] is not in for_each map)
+  - resource "tls_private_key" "cert" {
+      - algorithm                     = "ECDSA" -> null
+      - ecdsa_curve                   = "P256" -> null
+      - id                            = "2e053cd7d7598dacc6aae08c9f7f14be18485938" -> null
+      - private_key_openssh           = (sensitive value) -> null
+      - private_key_pem               = (sensitive value) -> null
+      - private_key_pem_pkcs8         = (sensitive value) -> null
+      - public_key_fingerprint_md5    = "68:1b:af:ef:de:da:c6:6f:50:e7:34:39:5b:b4:e4:3f" -> null
+      - public_key_fingerprint_sha256 = "SHA256:oaOLExN3/dphT/HKJL+7hjXeSWb89dnZ8drBxx+dT4A" -> null
+      - public_key_openssh            = <<-EOT
+            ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBZYpf8mREcr+P2zShEPm9oqRl+qnJLXyyrQpPsO/U4xjUvLUAhzliLledG7GVwPPUeMeLkjvFgvR5etHUsjDj8=
+        EOT -> null
+      - public_key_pem                = <<-EOT
+            -----BEGIN PUBLIC KEY-----
+            MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEFlil/yZERyv4/bNKEQ+b2ipGX6qc
+            ktfLKtCk+w79TjGNS8tQCHOWIuV50bsZXA89R4x4uSO8WC9Hl60dSyMOPw==
+            -----END PUBLIC KEY-----
+        EOT -> null
+      - rsa_bits                      = 2048 -> null
+    }
+
+  # module.almacen.tls_private_key.cert["minio/tls/minio4"] will be destroyed
+  # (because key ["minio/tls/minio4"] is not in for_each map)
+  - resource "tls_private_key" "cert" {
+      - algorithm                     = "ECDSA" -> null
+      - ecdsa_curve                   = "P256" -> null
+      - id                            = "b08fdcbdaec94ebd7eb96f7e390795a667501ebc" -> null
+      - private_key_openssh           = (sensitive value) -> null
+      - private_key_pem               = (sensitive value) -> null
+      - private_key_pem_pkcs8         = (sensitive value) -> null
+      - public_key_fingerprint_md5    = "d8:46:bc:da:7e:7b:ee:dd:5d:fd:ca:78:86:ef:df:27" -> null
+      - public_key_fingerprint_sha256 = "SHA256:bJC5M8RPHHw7xelMn5XRYLTZYZmh5eU4JHS47FDfbe4" -> null
+      - public_key_openssh            = <<-EOT
+            ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEk9M6t5kdq1dEK+ypJ28trY94nASsS7Uz22uKeNTkUbpdiCFZwSae2/qVEeAGITIj/0qLCLSMNBsn5zJmoKduE=
+        EOT -> null
+      - public_key_pem                = <<-EOT
+            -----BEGIN PUBLIC KEY-----
+            MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEST0zq3mR2rV0Qr7Kknby2tj3icBK
+            xLtTPba4p41ORRul2IIVnBJp7b+pUR4AYhMiP/SosItIw0GyfnMmagp24Q==
+            -----END PUBLIC KEY-----
+        EOT -> null
+      - rsa_bits                      = 2048 -> null
+    }
+
+  # module.compute.aws_instance.bastion will be created
+  + resource "aws_instance" "bastion" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = false
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-00a1adafc7fe26d28"
+      + tags                                 = {
+          + "Name" = "logiandes-dev-bastion"
+          + "Rol"  = "bastion"
+        }
+      + tags_all                             = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-bastion"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "bastion"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #cloud-config
+            # LogiAndes - bastion (rol: bastion, zona: us-east-2a)
+            # Plantilla procesada por templatefile() en el módulo compute.
+            
+            # Endurecimiento: sin contraseñas, sin root, solo el usuario deploy con llave
+            ssh_pwauth: false
+            disable_root: true
+            package_update: false
+            package_upgrade: false
+            
+            users:
+              - name: deploy
+                gecos: Administrador LogiAndes
+                groups: [sudo]
+                shell: /bin/bash
+                sudo: "ALL=(ALL) NOPASSWD:ALL"
+                lock_passwd: true
+                ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIChJQg/k/CRqY2Rv+FWNY1ypQ9ZE/IjzEl5A1E9a2vdW logiandes-deploy
+            
+            write_files:
+              - path: /etc/ssh/sshd_config.d/99-logiandes.conf
+                owner: root:root
+                permissions: "0644"
+                content: |
+                  # Aplicado por cloud-init (Tarea 2 - LogiAndes)
+                  PasswordAuthentication no
+                  KbdInteractiveAuthentication no
+                  PermitRootLogin no
+                  PubkeyAuthentication yes
+                  AllowUsers deploy
+                  MaxAuthTries 3
+                  X11Forwarding no
+            
+            
+            
+              # Tarea 3: NAT temporal para aprovisionar las subredes privadas sin NAT Gateway (capa gratuita).
+              # Sin la ruta 0.0.0.0/0 hacia el bastión y sin las reglas de salida_temporal, no reenvía nada.
+              - path: /etc/sysctl.d/90-logiandes-nat.conf
+                owner: root:root
+                permissions: "0644"
+                content: |
+                  net.ipv4.ip_forward = 1
+              - path: /usr/local/sbin/logiandes-nat.sh
+                owner: root:root
+                permissions: "0755"
+                content: |
+                  #!/bin/sh
+                  # Enmascara solo el tráfico de la VPC que sale por la interfaz pública.
+                  IF=$(ip -4 route show default | awk '{print $5; exit}')
+                  if command -v nft >/dev/null 2>&1; then
+                    nft list table ip logiandes_nat >/dev/null 2>&1 && nft delete table ip logiandes_nat
+                    nft add table ip logiandes_nat
+                    nft add chain ip logiandes_nat post '{ type nat hook postrouting priority 100 ; }'
+                    nft add rule ip logiandes_nat post ip saddr 10.0.0.0/16 oifname "$IF" masquerade
+                  else
+                    iptables -t nat -C POSTROUTING -s 10.0.0.0/16 -o "$IF" -j MASQUERADE 2>/dev/null ||
+                      iptables -t nat -A POSTROUTING -s 10.0.0.0/16 -o "$IF" -j MASQUERADE
+                  fi
+            
+            
+            runcmd:
+              - [systemctl, restart, ssh]
+            
+              - [sysctl, --system]
+              - [/usr/local/sbin/logiandes-nat.sh]
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = [
+          + "sg-0942e9f051c9998f3",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.datos.aws_instance.miembro["pg-a"] will be created
+  + resource "aws_instance" "miembro" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "logiandes-dev-datos-miembro"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.0.20.10"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-078c0d9e8a35ee9fc"
+      + tags                                 = {
+          + "Name" = "logiandes-dev-pg-a"
+          + "Rol"  = "datos"
+          + "Zona" = "us-east-2a"
+        }
+      + tags_all                             = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-pg-a"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "datos"
+          + "Zona"        = "us-east-2a"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = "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"
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = [
+          + "sg-0728c5a9eef8bb799",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 10
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.datos.aws_instance.restauracion[0] will be created
+  + resource "aws_instance" "restauracion" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "logiandes-dev-datos-restauracion"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = "10.0.21.20"
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-0c0ebc281ea50c3b0"
+      + tags                                 = {
+          + "Name" = "logiandes-dev-pg-restauracion"
+          + "Rol"  = "restauracion"
+          + "Zona" = "us-east-2b"
+        }
+      + tags_all                             = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-pg-restauracion"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "restauracion"
+          + "Zona"        = "us-east-2b"
+        }
+      + tenancy                              = (known after apply)
+      + user_data_base64                     = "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"
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = [
+          + "sg-05e09c015eb317814",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 10
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.datos.aws_ssm_parameter.tls_crt["pg-b"] will be destroyed
+  # (because key ["pg-b"] is not in for_each map)
+  - resource "aws_ssm_parameter" "tls_crt" {
+      - arn          = "arn:aws:ssm:us-east-2:857145818011:parameter/logiandes/dev/datos/tls/pg-b/crt" -> null
+      - data_type    = "text" -> null
+      - has_value_wo = false -> null
+      - id           = "/logiandes/dev/datos/tls/pg-b/crt" -> null
+      - name         = "/logiandes/dev/datos/tls/pg-b/crt" -> null
+      - region       = "us-east-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - tier         = "Standard" -> null
+      - type         = "String" -> null
+      - value        = (sensitive value) -> null
+      - value_wo     = (write-only attribute) -> null
+      - version      = 1 -> null
+    }
+
+  # module.datos.aws_ssm_parameter.tls_crt["pg-c"] will be destroyed
+  # (because key ["pg-c"] is not in for_each map)
+  - resource "aws_ssm_parameter" "tls_crt" {
+      - arn          = "arn:aws:ssm:us-east-2:857145818011:parameter/logiandes/dev/datos/tls/pg-c/crt" -> null
+      - data_type    = "text" -> null
+      - has_value_wo = false -> null
+      - id           = "/logiandes/dev/datos/tls/pg-c/crt" -> null
+      - name         = "/logiandes/dev/datos/tls/pg-c/crt" -> null
+      - region       = "us-east-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - tier         = "Standard" -> null
+      - type         = "String" -> null
+      - value        = (sensitive value) -> null
+      - value_wo     = (write-only attribute) -> null
+      - version      = 1 -> null
+    }
+
+  # module.datos.aws_ssm_parameter.tls_key["pg-b"] will be destroyed
+  # (because key ["pg-b"] is not in for_each map)
+  - resource "aws_ssm_parameter" "tls_key" {
+      - arn          = "arn:aws:ssm:us-east-2:857145818011:parameter/logiandes/dev/datos/tls/pg-b/key" -> null
+      - data_type    = "text" -> null
+      - has_value_wo = false -> null
+      - id           = "/logiandes/dev/datos/tls/pg-b/key" -> null
+      - key_id       = "alias/aws/ssm" -> null
+      - name         = "/logiandes/dev/datos/tls/pg-b/key" -> null
+      - region       = "us-east-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - tier         = "Standard" -> null
+      - type         = "SecureString" -> null
+      - value        = (sensitive value) -> null
+      - value_wo     = (write-only attribute) -> null
+      - version      = 1 -> null
+    }
+
+  # module.datos.aws_ssm_parameter.tls_key["pg-c"] will be destroyed
+  # (because key ["pg-c"] is not in for_each map)
+  - resource "aws_ssm_parameter" "tls_key" {
+      - arn          = "arn:aws:ssm:us-east-2:857145818011:parameter/logiandes/dev/datos/tls/pg-c/key" -> null
+      - data_type    = "text" -> null
+      - has_value_wo = false -> null
+      - id           = "/logiandes/dev/datos/tls/pg-c/key" -> null
+      - key_id       = "alias/aws/ssm" -> null
+      - name         = "/logiandes/dev/datos/tls/pg-c/key" -> null
+      - region       = "us-east-2" -> null
+      - tags         = {} -> null
+      - tags_all     = {
+          - "Entorno"     = "dev"
+          - "Gestionado"  = "opentofu"
+          - "Proyecto"    = "logiandes"
+          - "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+        } -> null
+      - tier         = "Standard" -> null
+      - type         = "SecureString" -> null
+      - value        = (sensitive value) -> null
+      - value_wo     = (write-only attribute) -> null
+      - version      = 1 -> null
+    }
+
+  # module.datos.tls_cert_request.nodo["pg-b"] will be destroyed
+  # (because key ["pg-b"] is not in for_each map)
+  - resource "tls_cert_request" "nodo" {
+      - cert_request_pem   = <<-EOT
+            -----BEGIN CERTIFICATE REQUEST-----
+            MIIBQTCB6AIBADAjMRIwEAYDVQQKEwlMb2dpQW5kZXMxDTALBgNVBAMTBHBnLWIw
+            WTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARbilhrwC6FQxywEDL7pRZI+lbA2F9X
+            JJG2mFErFRPD+l84F7mtCXqKcYbBjA8wx9KwGjzhO82KhD7ZAW1kAM23oGMwYQYJ
+            KoZIhvcNAQkOMVQwUjBQBgNVHREESTBHggRwZy1igglsb2NhbGhvc3SCKGlwLTEw
+            LTAtMjEtMTAudXMtZWFzdC0yLmNvbXB1dGUuaW50ZXJuYWyHBAoAFQqHBH8AAAEw
+            CgYIKoZIzj0EAwIDSAAwRQIhAMfzNaSOanALoyfiLlgc1DCZHQjrQODBZCaTPlNt
+            FyG8AiA5XtfsUf7FGwYUK5gWjiEG9JnkB8WTmJvzp98Co0vV2Q==
+            -----END CERTIFICATE REQUEST-----
+        EOT -> null
+      - dns_names          = [
+          - "pg-b",
+          - "localhost",
+          - "ip-10-0-21-10.us-east-2.compute.internal",
+        ] -> null
+      - id                 = "31a891375989570f056b4ac9271b1b52f8111ed1" -> null
+      - ip_addresses       = [
+          - "10.0.21.10",
+          - "127.0.0.1",
+        ] -> null
+      - key_algorithm      = "ECDSA" -> null
+      - private_key_pem    = (sensitive value) -> null
+      - private_key_pem_wo = (write-only attribute) -> null
+
+      - subject {
+          - common_name  = "pg-b" -> null
+          - organization = "LogiAndes" -> null
+        }
+    }
+
+  # module.datos.tls_cert_request.nodo["pg-c"] will be destroyed
+  # (because key ["pg-c"] is not in for_each map)
+  - resource "tls_cert_request" "nodo" {
+      - cert_request_pem   = <<-EOT
+            -----BEGIN CERTIFICATE REQUEST-----
+            MIIBQTCB6AIBADAjMRIwEAYDVQQKEwlMb2dpQW5kZXMxDTALBgNVBAMTBHBnLWMw
+            WTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARiRdlRSDkz6K5gZ4nuZIirpEy+tBji
+            bADvwkUXcOH9bF95wyJYND4v/qJdQ2EhBMRWb80RSwkLN4uCxipZJY2foGMwYQYJ
+            KoZIhvcNAQkOMVQwUjBQBgNVHREESTBHggRwZy1jgglsb2NhbGhvc3SCKGlwLTEw
+            LTAtMjItMTAudXMtZWFzdC0yLmNvbXB1dGUuaW50ZXJuYWyHBAoAFgqHBH8AAAEw
+            CgYIKoZIzj0EAwIDSAAwRQIhAJ+Ba5Fjj+z4Ks7naiM5Nfb2PrxKjSYjIPR/MFpk
+            iBGsAiA10dyYK2n1dDB6QSI4ixYi2bd3SeWd5ZfR2jtPWZ0ClA==
+            -----END CERTIFICATE REQUEST-----
+        EOT -> null
+      - dns_names          = [
+          - "pg-c",
+          - "localhost",
+          - "ip-10-0-22-10.us-east-2.compute.internal",
+        ] -> null
+      - id                 = "b495282af3fa155d37f627bee34a4818a7c70e1b" -> null
+      - ip_addresses       = [
+          - "10.0.22.10",
+          - "127.0.0.1",
+        ] -> null
+      - key_algorithm      = "ECDSA" -> null
+      - private_key_pem    = (sensitive value) -> null
+      - private_key_pem_wo = (write-only attribute) -> null
+
+      - subject {
+          - common_name  = "pg-c" -> null
+          - organization = "LogiAndes" -> null
+        }
+    }
+
+  # module.datos.tls_locally_signed_cert.nodo["pg-b"] will be destroyed
+  # (because key ["pg-b"] is not in for_each map)
+  - resource "tls_locally_signed_cert" "nodo" {
+      - allowed_uses          = [
+          - "digital_signature",
+          - "key_encipherment",
+          - "server_auth",
+          - "client_auth",
+        ] -> null
+      - ca_cert_pem           = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIBwTCCAWigAwIBAgIQW4/FrA0pmQmdPSIMVHhm4jAKBggqhkjOPQQDAjBBMRIw
+            EAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwgbGFi
+            b3JhdG9yaW8gKGRldikwHhcNMjYxMjAzMjEzNTExWhcNMjcxMjAzMjEzNTExWjBB
+            MRIwEAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwg
+            bGFib3JhdG9yaW8gKGRldikwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATRUrgB
+            z6WR08HnG+w2MI28/LGa32giG2/hEgfHNhGPHvrpajRbtPHOzWoeD+CWAC2JOeC9
+            sLBmWwm9GS1js2Jlo0IwQDAOBgNVHQ8BAf8EBAMCAYYwDwYDVR0TAQH/BAUwAwEB
+            /zAdBgNVHQ4EFgQU6N2dJ7/qAJUF5yq0Mctn50sDZbIwCgYIKoZIzj0EAwIDRwAw
+            RAIge86L+AZx37UiL2y7wQ1rJqHhOvLyN8GaYx4hrlivm2ECIEffC2qXc5hqewc9
+            3sJSn8+WwV44lty7E+S45kEJESP8
+            -----END CERTIFICATE-----
+        EOT -> null
+      - ca_key_algorithm      = "ECDSA" -> null
+      - ca_private_key_pem    = (sensitive value) -> null
+      - ca_private_key_pem_wo = (write-only attribute) -> null
+      - cert_pem              = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIICFjCCAb2gAwIBAgIRAIkiOdgc2cm4N0dieMZBNpkwCgYIKoZIzj0EAwIwQTES
+            MBAGA1UEChMJTG9naUFuZGVzMSswKQYDVQQDEyJMb2dpQW5kZXMgQ0EgZGVsIGxh
+            Ym9yYXRvcmlvIChkZXYpMB4XDTI2MTIwMzIxMzU0MFoXDTI3MDMwMzIxMzU0MFow
+            IzESMBAGA1UEChMJTG9naUFuZGVzMQ0wCwYDVQQDEwRwZy1iMFkwEwYHKoZIzj0C
+            AQYIKoZIzj0DAQcDQgAEW4pYa8AuhUMcsBAy+6UWSPpWwNhfVySRtphRKxUTw/pf
+            OBe5rQl6inGGwYwPMMfSsBo84TvNioQ+2QFtZADNt6OBszCBsDAOBgNVHQ8BAf8E
+            BAMCBaAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMAwGA1UdEwEB/wQC
+            MAAwHwYDVR0jBBgwFoAU6N2dJ7/qAJUF5yq0Mctn50sDZbIwUAYDVR0RBEkwR4IE
+            cGctYoIJbG9jYWxob3N0gihpcC0xMC0wLTIxLTEwLnVzLWVhc3QtMi5jb21wdXRl
+            LmludGVybmFshwQKABUKhwR/AAABMAoGCCqGSM49BAMCA0cAMEQCIAvs4BJTwTa7
+            h3bzJtS8BlI8J0Wdz4m2cqCnbeEfbKzrAiBfdTC8BPyx4b4a6JjO811o27/cla4x
+            giMX4m1bgCgFYg==
+            -----END CERTIFICATE-----
+        EOT -> null
+      - cert_request_pem      = <<-EOT
+            -----BEGIN CERTIFICATE REQUEST-----
+            MIIBQTCB6AIBADAjMRIwEAYDVQQKEwlMb2dpQW5kZXMxDTALBgNVBAMTBHBnLWIw
+            WTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARbilhrwC6FQxywEDL7pRZI+lbA2F9X
+            JJG2mFErFRPD+l84F7mtCXqKcYbBjA8wx9KwGjzhO82KhD7ZAW1kAM23oGMwYQYJ
+            KoZIhvcNAQkOMVQwUjBQBgNVHREESTBHggRwZy1igglsb2NhbGhvc3SCKGlwLTEw
+            LTAtMjEtMTAudXMtZWFzdC0yLmNvbXB1dGUuaW50ZXJuYWyHBAoAFQqHBH8AAAEw
+            CgYIKoZIzj0EAwIDSAAwRQIhAMfzNaSOanALoyfiLlgc1DCZHQjrQODBZCaTPlNt
+            FyG8AiA5XtfsUf7FGwYUK5gWjiEG9JnkB8WTmJvzp98Co0vV2Q==
+            -----END CERTIFICATE REQUEST-----
+        EOT -> null
+      - early_renewal_hours   = 0 -> null
+      - id                    = "182281946735283039725203952815162078873" -> null
+      - is_ca_certificate     = false -> null
+      - ready_for_renewal     = false -> null
+      - set_subject_key_id    = false -> null
+      - validity_end_time     = "2027-03-03T16:35:40.9390532-05:00" -> null
+      - validity_period_hours = 2160 -> null
+      - validity_start_time   = "2026-12-03T16:35:40.9390532-05:00" -> null
+    }
+
+  # module.datos.tls_locally_signed_cert.nodo["pg-c"] will be destroyed
+  # (because key ["pg-c"] is not in for_each map)
+  - resource "tls_locally_signed_cert" "nodo" {
+      - allowed_uses          = [
+          - "digital_signature",
+          - "key_encipherment",
+          - "server_auth",
+          - "client_auth",
+        ] -> null
+      - ca_cert_pem           = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIIBwTCCAWigAwIBAgIQW4/FrA0pmQmdPSIMVHhm4jAKBggqhkjOPQQDAjBBMRIw
+            EAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwgbGFi
+            b3JhdG9yaW8gKGRldikwHhcNMjYxMjAzMjEzNTExWhcNMjcxMjAzMjEzNTExWjBB
+            MRIwEAYDVQQKEwlMb2dpQW5kZXMxKzApBgNVBAMTIkxvZ2lBbmRlcyBDQSBkZWwg
+            bGFib3JhdG9yaW8gKGRldikwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATRUrgB
+            z6WR08HnG+w2MI28/LGa32giG2/hEgfHNhGPHvrpajRbtPHOzWoeD+CWAC2JOeC9
+            sLBmWwm9GS1js2Jlo0IwQDAOBgNVHQ8BAf8EBAMCAYYwDwYDVR0TAQH/BAUwAwEB
+            /zAdBgNVHQ4EFgQU6N2dJ7/qAJUF5yq0Mctn50sDZbIwCgYIKoZIzj0EAwIDRwAw
+            RAIge86L+AZx37UiL2y7wQ1rJqHhOvLyN8GaYx4hrlivm2ECIEffC2qXc5hqewc9
+            3sJSn8+WwV44lty7E+S45kEJESP8
+            -----END CERTIFICATE-----
+        EOT -> null
+      - ca_key_algorithm      = "ECDSA" -> null
+      - ca_private_key_pem    = (sensitive value) -> null
+      - ca_private_key_pem_wo = (write-only attribute) -> null
+      - cert_pem              = <<-EOT
+            -----BEGIN CERTIFICATE-----
+            MIICFzCCAb2gAwIBAgIRAILEKQyr97emYWQ39DT5Uy0wCgYIKoZIzj0EAwIwQTES
+            MBAGA1UEChMJTG9naUFuZGVzMSswKQYDVQQDEyJMb2dpQW5kZXMgQ0EgZGVsIGxh
+            Ym9yYXRvcmlvIChkZXYpMB4XDTI2MTIwMzIxMzU0MFoXDTI3MDMwMzIxMzU0MFow
+            IzESMBAGA1UEChMJTG9naUFuZGVzMQ0wCwYDVQQDEwRwZy1jMFkwEwYHKoZIzj0C
+            AQYIKoZIzj0DAQcDQgAEYkXZUUg5M+iuYGeJ7mSIq6RMvrQY4mwA78JFF3Dh/Wxf
+            ecMiWDQ+L/6iXUNhIQTEVm/NEUsJCzeLgsYqWSWNn6OBszCBsDAOBgNVHQ8BAf8E
+            BAMCBaAwHQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMAwGA1UdEwEB/wQC
+            MAAwHwYDVR0jBBgwFoAU6N2dJ7/qAJUF5yq0Mctn50sDZbIwUAYDVR0RBEkwR4IE
+            cGctY4IJbG9jYWxob3N0gihpcC0xMC0wLTIyLTEwLnVzLWVhc3QtMi5jb21wdXRl
+            LmludGVybmFshwQKABYKhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIA92nhbQ5V7J
+            lWfKclH0XPsEpcUwIqmj5cV8WWCJDHhzAiEAy2kPIJVGLZYBG1XRZmPc1mFh8p4s
+            7j4WPk8Tm6Fby00=
+            -----END CERTIFICATE-----
+        EOT -> null
+      - cert_request_pem      = <<-EOT
+            -----BEGIN CERTIFICATE REQUEST-----
+            MIIBQTCB6AIBADAjMRIwEAYDVQQKEwlMb2dpQW5kZXMxDTALBgNVBAMTBHBnLWMw
+            WTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARiRdlRSDkz6K5gZ4nuZIirpEy+tBji
+            bADvwkUXcOH9bF95wyJYND4v/qJdQ2EhBMRWb80RSwkLN4uCxipZJY2foGMwYQYJ
+            KoZIhvcNAQkOMVQwUjBQBgNVHREESTBHggRwZy1jgglsb2NhbGhvc3SCKGlwLTEw
+            LTAtMjItMTAudXMtZWFzdC0yLmNvbXB1dGUuaW50ZXJuYWyHBAoAFgqHBH8AAAEw
+            CgYIKoZIzj0EAwIDSAAwRQIhAJ+Ba5Fjj+z4Ks7naiM5Nfb2PrxKjSYjIPR/MFpk
+            iBGsAiA10dyYK2n1dDB6QSI4ixYi2bd3SeWd5ZfR2jtPWZ0ClA==
+            -----END CERTIFICATE REQUEST-----
+        EOT -> null
+      - early_renewal_hours   = 0 -> null
+      - id                    = "173818162219064998201484825257102103341" -> null
+      - is_ca_certificate     = false -> null
+      - ready_for_renewal     = false -> null
+      - set_subject_key_id    = false -> null
+      - validity_end_time     = "2027-03-03T16:35:40.953284-05:00" -> null
+      - validity_period_hours = 2160 -> null
+      - validity_start_time   = "2026-12-03T16:35:40.953284-05:00" -> null
+    }
+
+  # module.datos.tls_private_key.nodo["pg-b"] will be destroyed
+  # (because key ["pg-b"] is not in for_each map)
+  - resource "tls_private_key" "nodo" {
+      - algorithm                     = "ECDSA" -> null
+      - ecdsa_curve                   = "P256" -> null
+      - id                            = "472a8732df85194c22ff32ea5116f8bc8107df24" -> null
+      - private_key_openssh           = (sensitive value) -> null
+      - private_key_pem               = (sensitive value) -> null
+      - private_key_pem_pkcs8         = (sensitive value) -> null
+      - public_key_fingerprint_md5    = "b0:9f:10:22:de:c4:79:c0:4e:f1:87:90:df:3c:ad:83" -> null
+      - public_key_fingerprint_sha256 = "SHA256:flgIs4IkiVYmeI2/CBFoFBJwinCFLDkCI81fBgXRymo" -> null
+      - public_key_openssh            = <<-EOT
+            ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFuKWGvALoVDHLAQMvulFkj6VsDYX1ckkbaYUSsVE8P6XzgXua0JeopxhsGMDzDH0rAaPOE7zYqEPtkBbWQAzbc=
+        EOT -> null
+      - public_key_pem                = <<-EOT
+            -----BEGIN PUBLIC KEY-----
+            MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEW4pYa8AuhUMcsBAy+6UWSPpWwNhf
+            VySRtphRKxUTw/pfOBe5rQl6inGGwYwPMMfSsBo84TvNioQ+2QFtZADNtw==
+            -----END PUBLIC KEY-----
+        EOT -> null
+      - rsa_bits                      = 2048 -> null
+    }
+
+  # module.datos.tls_private_key.nodo["pg-c"] will be destroyed
+  # (because key ["pg-c"] is not in for_each map)
+  - resource "tls_private_key" "nodo" {
+      - algorithm                     = "ECDSA" -> null
+      - ecdsa_curve                   = "P256" -> null
+      - id                            = "c2e9d3a9b44e820ee3f26989601027e3b2c18c7a" -> null
+      - private_key_openssh           = (sensitive value) -> null
+      - private_key_pem               = (sensitive value) -> null
+      - private_key_pem_pkcs8         = (sensitive value) -> null
+      - public_key_fingerprint_md5    = "f3:a6:03:a8:7d:83:68:32:49:af:0b:59:b4:c7:bb:31" -> null
+      - public_key_fingerprint_sha256 = "SHA256:Mskuu2cCA2dJtcL6Vg0Pet9ZAPp416rDsuB5Mlt5EiU" -> null
+      - public_key_openssh            = <<-EOT
+            ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGJF2VFIOTPormBnie5kiKukTL60GOJsAO/CRRdw4f1sX3nDIlg0Pi/+ol1DYSEExFZvzRFLCQs3i4LGKlkljZ8=
+        EOT -> null
+      - public_key_pem                = <<-EOT
+            -----BEGIN PUBLIC KEY-----
+            MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYkXZUUg5M+iuYGeJ7mSIq6RMvrQY
+            4mwA78JFF3Dh/WxfecMiWDQ+L/6iXUNhIQTEVm/NEUsJCzeLgsYqWSWNnw==
+            -----END PUBLIC KEY-----
+        EOT -> null
+      - rsa_bits                      = 2048 -> null
+    }
+
+  # module.compute.module.nodo["nodo-a-1"].aws_instance.this will be created
+  + resource "aws_instance" "this" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-098606e09475b48ea"
+      + tags                                 = {
+          + "Name" = "logiandes-dev-nodo-a-1"
+          + "Rol"  = "app"
+          + "Zona" = "us-east-2a"
+        }
+      + tags_all                             = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-nodo-a-1"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "app"
+          + "Zona"        = "us-east-2a"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #cloud-config
+            # LogiAndes - nodo-a-1 (rol: app, zona: us-east-2a)
+            # Plantilla procesada por templatefile() en el módulo compute.
+            
+            # Endurecimiento: sin contraseñas, sin root, solo el usuario deploy con llave
+            ssh_pwauth: false
+            disable_root: true
+            package_update: false
+            package_upgrade: false
+            
+            users:
+              - name: deploy
+                gecos: Administrador LogiAndes
+                groups: [sudo]
+                shell: /bin/bash
+                sudo: "ALL=(ALL) NOPASSWD:ALL"
+                lock_passwd: true
+                ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIChJQg/k/CRqY2Rv+FWNY1ypQ9ZE/IjzEl5A1E9a2vdW logiandes-deploy
+            
+            write_files:
+              - path: /etc/ssh/sshd_config.d/99-logiandes.conf
+                owner: root:root
+                permissions: "0644"
+                content: |
+                  # Aplicado por cloud-init (Tarea 2 - LogiAndes)
+                  PasswordAuthentication no
+                  KbdInteractiveAuthentication no
+                  PermitRootLogin no
+                  PubkeyAuthentication yes
+                  AllowUsers deploy
+                  MaxAuthTries 3
+                  X11Forwarding no
+            
+              - path: /opt/logiandes/servicio.py
+                owner: root:root
+                permissions: "0755"
+                content: |
+                  #!/usr/bin/env python3
+                  """Servicio HTTP de prueba: /healthz para el balanceador y / identifica el nodo."""
+                  import json
+                  import socket
+                  from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+            
+                  NODO = "nodo-a-1"
+                  ZONA = "us-east-2a"
+            
+            
+                  class Manejador(BaseHTTPRequestHandler):
+                      def _enviar(self, codigo, cuerpo, tipo="text/plain; charset=utf-8"):
+                          datos = cuerpo.encode("utf-8")
+                          self.send_response(codigo)
+                          self.send_header("Content-Type", tipo)
+                          self.send_header("Content-Length", str(len(datos)))
+                          self.send_header("X-Nodo", NODO)
+                          self.send_header("Cache-Control", "no-store")
+                          self.end_headers()
+                          self.wfile.write(datos)
+            
+                      def do_GET(self):
+                          if self.path == "/healthz":
+                              self._enviar(200, "ok " + NODO + "\n")
+                          elif self.path == "/":
+                              cuerpo = {"servicio": "logiandes-prueba", "nodo": NODO, "zona": ZONA, "host": socket.gethostname()}
+                              self._enviar(200, json.dumps(cuerpo) + "\n", "application/json")
+                          else:
+                              self._enviar(404, "no encontrado\n")
+            
+                      def log_message(self, *args):
+                          pass
+            
+            
+                  ThreadingHTTPServer(("0.0.0.0", 8080), Manejador).serve_forever()
+            
+              - path: /etc/systemd/system/logiandes-app.service
+                owner: root:root
+                permissions: "0644"
+                content: |
+                  [Unit]
+                  Description=Servicio de prueba LogiAndes (nodo-a-1)
+                  After=network-online.target
+                  Wants=network-online.target
+            
+                  [Service]
+                  ExecStart=/usr/bin/python3 /opt/logiandes/servicio.py
+                  DynamicUser=yes
+                  NoNewPrivileges=yes
+                  ProtectSystem=strict
+                  ProtectHome=yes
+                  PrivateTmp=yes
+                  Restart=always
+                  RestartSec=2
+            
+                  [Install]
+                  WantedBy=multi-user.target
+            
+            
+            
+            
+            runcmd:
+              - [systemctl, restart, ssh]
+            
+            
+              - [systemctl, daemon-reload]
+              - [systemctl, enable, --now, logiandes-app.service]
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = [
+          + "sg-03fa58d184a79eb40",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.compute.module.nodo["nodo-a-1"].aws_lb_target_group_attachment.this will be created
+  + resource "aws_lb_target_group_attachment" "this" {
+      + id               = (known after apply)
+      + port             = 8080
+      + region           = "us-east-2"
+      + target_group_arn = "arn:aws:elasticloadbalancing:us-east-2:857145818011:targetgroup/logiandes-dev-tg-app/755cde4b1a383a08"
+      + target_id        = (known after apply)
+    }
+
+  # module.compute.module.nodo["nodo-b-1"].aws_instance.this will be created
+  + resource "aws_instance" "this" {
+      + ami                                  = (sensitive value)
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = false
+      + availability_zone                    = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + force_destroy                        = false
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = (known after apply)
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = (known after apply)
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_group_id                   = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + region                               = "us-east-2"
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-0c47926cfcdba30e2"
+      + tags                                 = {
+          + "Name" = "logiandes-dev-nodo-b-1"
+          + "Rol"  = "app"
+          + "Zona" = "us-east-2b"
+        }
+      + tags_all                             = {
+          + "Entorno"     = "dev"
+          + "Gestionado"  = "opentofu"
+          + "Name"        = "logiandes-dev-nodo-b-1"
+          + "Proyecto"    = "logiandes"
+          + "Repositorio" = "github.com/Freddy199210/logiandes-catagna"
+          + "Rol"         = "app"
+          + "Zona"        = "us-east-2b"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = <<-EOT
+            #cloud-config
+            # LogiAndes - nodo-b-1 (rol: app, zona: us-east-2b)
+            # Plantilla procesada por templatefile() en el módulo compute.
+            
+            # Endurecimiento: sin contraseñas, sin root, solo el usuario deploy con llave
+            ssh_pwauth: false
+            disable_root: true
+            package_update: false
+            package_upgrade: false
+            
+            users:
+              - name: deploy
+                gecos: Administrador LogiAndes
+                groups: [sudo]
+                shell: /bin/bash
+                sudo: "ALL=(ALL) NOPASSWD:ALL"
+                lock_passwd: true
+                ssh_authorized_keys:
+                  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIChJQg/k/CRqY2Rv+FWNY1ypQ9ZE/IjzEl5A1E9a2vdW logiandes-deploy
+            
+            write_files:
+              - path: /etc/ssh/sshd_config.d/99-logiandes.conf
+                owner: root:root
+                permissions: "0644"
+                content: |
+                  # Aplicado por cloud-init (Tarea 2 - LogiAndes)
+                  PasswordAuthentication no
+                  KbdInteractiveAuthentication no
+                  PermitRootLogin no
+                  PubkeyAuthentication yes
+                  AllowUsers deploy
+                  MaxAuthTries 3
+                  X11Forwarding no
+            
+              - path: /opt/logiandes/servicio.py
+                owner: root:root
+                permissions: "0755"
+                content: |
+                  #!/usr/bin/env python3
+                  """Servicio HTTP de prueba: /healthz para el balanceador y / identifica el nodo."""
+                  import json
+                  import socket
+                  from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+            
+                  NODO = "nodo-b-1"
+                  ZONA = "us-east-2b"
+            
+            
+                  class Manejador(BaseHTTPRequestHandler):
+                      def _enviar(self, codigo, cuerpo, tipo="text/plain; charset=utf-8"):
+                          datos = cuerpo.encode("utf-8")
+                          self.send_response(codigo)
+                          self.send_header("Content-Type", tipo)
+                          self.send_header("Content-Length", str(len(datos)))
+                          self.send_header("X-Nodo", NODO)
+                          self.send_header("Cache-Control", "no-store")
+                          self.end_headers()
+                          self.wfile.write(datos)
+            
+                      def do_GET(self):
+                          if self.path == "/healthz":
+                              self._enviar(200, "ok " + NODO + "\n")
+                          elif self.path == "/":
+                              cuerpo = {"servicio": "logiandes-prueba", "nodo": NODO, "zona": ZONA, "host": socket.gethostname()}
+                              self._enviar(200, json.dumps(cuerpo) + "\n", "application/json")
+                          else:
+                              self._enviar(404, "no encontrado\n")
+            
+                      def log_message(self, *args):
+                          pass
+            
+            
+                  ThreadingHTTPServer(("0.0.0.0", 8080), Manejador).serve_forever()
+            
+              - path: /etc/systemd/system/logiandes-app.service
+                owner: root:root
+                permissions: "0644"
+                content: |
+                  [Unit]
+                  Description=Servicio de prueba LogiAndes (nodo-b-1)
+                  After=network-online.target
+                  Wants=network-online.target
+            
+                  [Service]
+                  ExecStart=/usr/bin/python3 /opt/logiandes/servicio.py
+                  DynamicUser=yes
+                  NoNewPrivileges=yes
+                  ProtectSystem=strict
+                  ProtectHome=yes
+                  PrivateTmp=yes
+                  Restart=always
+                  RestartSec=2
+            
+                  [Install]
+                  WantedBy=multi-user.target
+            
+            
+            
+            
+            runcmd:
+              - [systemctl, restart, ssh]
+            
+            
+              - [systemctl, daemon-reload]
+              - [systemctl, enable, --now, logiandes-app.service]
+        EOT
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = true
+      + vpc_security_group_ids               = [
+          + "sg-03fa58d184a79eb40",
+        ]
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = (known after apply)
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + primary_network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+
+      + secondary_network_interface (known after apply)
+    }
+
+  # module.compute.module.nodo["nodo-b-1"].aws_lb_target_group_attachment.this will be created
+  + resource "aws_lb_target_group_attachment" "this" {
+      + id               = (known after apply)
+      + port             = 8080
+      + region           = "us-east-2"
+      + target_group_arn = "arn:aws:elasticloadbalancing:us-east-2:857145818011:targetgroup/logiandes-dev-tg-app/755cde4b1a383a08"
+      + target_id        = (known after apply)
+    }
+
+Plan: 20 to add, 0 to change, 24 to destroy.
+
+Changes to Outputs:
+  + almacen_kms              = {
+      + id         = (known after apply)
+      + ip_privada = "10.0.21.40"
+      + zona       = (known after apply)
+    }
+  + almacen_minio            = {
+      + minio1 = {
+          + id         = (known after apply)
+          + ip_privada = "10.0.20.30"
+          + unidades   = {
+              + minio1-d1 = (known after apply)
+              + minio1-d2 = (known after apply)
+            }
+          + zona       = (known after apply)
+        }
+      + minio2 = {
+          + id         = (known after apply)
+          + ip_privada = "10.0.21.30"
+          + unidades   = {
+              + minio2-d1 = (known after apply)
+              + minio2-d2 = (known after apply)
+            }
+          + zona       = (known after apply)
+        }
+    }
+  + bastion_ip_publica       = (known after apply)
+  + datos_miembros           = {
+      + pg-a = {
+          + id         = (known after apply)
+          + ip_privada = "10.0.20.10"
+          + zona       = (known after apply)
+        }
+    }
+  + datos_restauracion       = {
+      + id         = (known after apply)
+      + ip_privada = "10.0.21.20"
+      + zona       = (known after apply)
+    }
+  + nodos                    = {
+      + nodo-a-1 = {
+          + id         = (known after apply)
+          + ip_privada = (known after apply)
+          + zona       = (known after apply)
+        }
+      + nodo-b-1 = {
+          + id         = (known after apply)
+          + ip_privada = (known after apply)
+          + zona       = (known after apply)
+        }
+    }
+  + ssh_ejemplo              = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    tofu apply "tfplan"
+Releasing state lock. This may take a few moments...

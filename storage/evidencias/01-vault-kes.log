@@ -1,0 +1,30 @@
+﻿Success! Enabled the kv secrets engine at: kv/
+Success! Enabled the transit secrets engine at: transit/
+Key                       Value
+---                       -----
+allow_plaintext_backup    false
+auto_rotate_period        0s
+deletion_allowed          false
+derived                   false
+exportable                false
+imported_key              false
+key_usages                [aead-encryption]
+keys                      map[1:1796340253]
+latest_version            1
+latest_version_type       aes256-gcm96
+min_available_version     0
+min_decryption_version    1
+min_encryption_version    0
+name                      kes-raiz
+supports_decryption       true
+supports_derivation       true
+supports_encryption       true
+supports_signing          false
+type                      aes256-gcm96
+Success! Enabled approle auth method at: approle/
+Success! Enabled the file audit device at: file/
+Success! Uploaded policy: kes
+Success! Data written to: auth/approle/role/kes
+Success! Uploaded policy: operador
+identidad de MinIO ante KES: 06a5a49a969a7179938a934bdb0150d20ed8e077821a64e49e7f08a49cbaef1c
+active

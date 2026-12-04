@@ -1,0 +1,50 @@
+﻿# Estado final del almacenamiento - 2026-12-03T18:57:26
+## MinIO
+└──────┴──────────────────────┴─────────────────────┴──────────────┘
+
+28 MiB Used, 3 Buckets, 91 Objects, 105 Versions, 13 Delete Markers
+4 drives online, 0 drives offline, EC:2
+┌──────────────────────────┐
+│ KMS Keys                 │
+├─────┬────────────────────┤
+│ S N │ NAME               │
+├─────┼────────────────────┤
+│   1 │ clave-documentos-2 │
+│   2 │ clave-evidencias   │
+│   3 │ clave-minio        │
+│   4 │ clave-respaldos    │
+└─────┴────────────────────┘
+pg-backups: 26 objetos actuales, 66 versiones
+documentos: 57 objetos actuales, 57 versiones
+evidencias: 5 objetos actuales, 5 versiones
+## pgBackRest (repo1 S3 de AWS y repo2 MinIO)
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (17): 000000010000000000000001/000000010000000000000010
+
+        full backup: 20261203-224842F
+            timestamp start/stop: 2026-12-03 22:48:42+00 / 2026-12-03 22:48:43+00
+            wal start/stop: 000000010000000000000004 / 000000010000000000000005
+            database size: 29.9MB, database backup size: 29.9MB
+            repo1: backup size: 3.6MB
+
+        full backup: 20261203-235404F
+            timestamp start/stop: 2026-12-03 23:54:04+00 / 2026-12-03 23:54:06+00
+            wal start/stop: 00000001000000000000000E / 00000001000000000000000E
+            database size: 35.5MB, database backup size: 35.5MB
+            repo2: backup size: 4.8MB
+
+        full backup: 20261203-235609F
+            timestamp start/stop: 2026-12-03 23:56:09+00 / 2026-12-03 23:56:10+00
+            wal start/stop: 000000010000000000000010 / 000000010000000000000010
+            database size: 35.5MB, database backup size: 35.5MB
+            repo2: backup size: 4.8MB
+## Vault
+Sealed                  false
+Total Shares            3
+Threshold               2
+Version                 2.2.2
+Storage Type            raft

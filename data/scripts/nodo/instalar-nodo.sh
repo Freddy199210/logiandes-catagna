@@ -34,10 +34,12 @@ apt_r() { for i in 1 2 3 4 5 6; do apt-get -o Dpkg::Options::=--force-confold "$
 apt_r update
 apt_r install -y postgresql-common ca-certificates curl gnupg
 /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
-PAQUETES="postgresql-$VERSION_PG pgbackrest python3-boto3"
+# haproxy: punto de acceso local al almacenamiento de objetos MinIO (Tarea 4), se configura después
+PAQUETES="postgresql-$VERSION_PG pgbackrest python3-boto3 haproxy"
 if [ "$ROL" = "miembro" ]; then PAQUETES="$PAQUETES patroni etcd-server etcd-client"; fi
 apt_r install -y $PAQUETES
 rm -f /usr/sbin/policy-rc.d
+systemctl disable --now haproxy.service 2>/dev/null || true
 log "paquetes: $(dpkg-query -W -f='${Package} ${Version}; ' postgresql-$VERSION_PG pgbackrest 2>/dev/null) $( [ "$ROL" = miembro ] && dpkg-query -W -f='${Package} ${Version}; ' patroni etcd-server)"
 
 # Directorios con dueño y permisos mínimos

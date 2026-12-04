@@ -10,3 +10,4 @@ tipo_instancia      = "t3.micro"
 habilitar_nat       = false
 salida_temporal     = false # true solo mientras se instalan paquetes (bastión como NAT gratuito)
 crear_restauracion  = true
+miembros_pg         = 3 # 1 si la cuota de vCPU de la cuenta no alcanza (Tarea 4: 16 vCPU = 8 instancias t3.micro)

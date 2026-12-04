@@ -32,6 +32,9 @@ def escribir(ruta: str, contenido: str, modo: int, usuario: str = "root", grupo:
     print(f"escrito {ruta} ({oct(modo)} {usuario}:{grupo})")
 
 
+# CA del laboratorio (todos los nodos): verificación TLS de PostgreSQL y de MinIO
+escribir("/etc/logiandes/ca.crt", leer("tls/ca"), 0o644, "root", "root")
+
 # Clave de cifrado del repositorio de pgBackRest (todos los nodos)
 escribir("/etc/pgbackrest/conf.d/cifrado.conf",
          "[global]\nrepo1-cipher-pass=" + leer("pgbackrest/cifrado") + "\n", 0o640, "root", "postgres")

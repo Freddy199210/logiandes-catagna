@@ -1,0 +1,118 @@
+﻿# pgBackRest con repo2 en MinIO - 2026-12-03T18:52:43
+18:53:19.634 repo2 configurado en pg-a (svc-pgbackrest sin borrado; expiración con svc-pgbackrest-expira)
+
+## Línea base de control antes del respaldo  [nodo-a-1]
+INSERT 0 30000
+total|60000|14956638.61|b1d6d02598e1a1d2458f595dfa680be8
+estado|cancelado|15024
+estado|en_ruta|15040
+estado|entregado|15152
+estado|registrado|14784
+
+## stanza-create y check en repo2 (primario pg-a)  [pg-a]
+2026-12-03 23:53:41.557 P00   INFO: stanza-create command begin 2.60.1: --exec-id=9604-ee469703 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/17/pedidos --pg1-socket-path=/var/run/postgresql --pg1-user=postgres --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/pgbackrest/pg-pedidos --repo2-path=/pgbackrest/pg-pedidos --repo1-s3-bucket=logiandes-catagna-pgbackrest-857145818011 --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=s3.us-east-2.amazonaws.com --repo2-s3-endpoint=localhost --repo2-s3-key=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-key-type=auto --repo2-s3-key-type=shared --repo1-s3-region=us-east-2 --repo2-s3-region=us-east-1 --repo1-s3-uri-style=host --repo2-s3-uri-style=path --repo2-storage-ca-file=/etc/logiandes/ca.crt --repo2-storage-port=9000 --repo1-type=s3 --repo2-type=s3 --stanza=logiandes
+2026-12-03 23:53:41.566 P00   INFO: stanza-create for stanza 'logiandes' on repo1
+2026-12-03 23:53:41.770 P00   INFO: stanza-create for stanza 'logiandes' on repo2
+2026-12-03 23:53:42.066 P00   INFO: stanza-create command end: completed successfully (512ms)
+2026-12-03 23:53:42.098 P00   INFO: check repo1 configuration (primary)
+2026-12-03 23:53:42.216 P00   INFO: check repo2 configuration (primary)
+2026-12-03 23:53:42.252 P00   INFO: check repo1 archive for WAL (primary)
+2026-12-03 23:53:42.937 P00   INFO: WAL segment 00000001000000000000000A successfully archived to '/pgbackrest/pg-pedidos/archive/logiandes/17-1/0000000100000000/00000001000000000000000A-7d95612c7ffda480556f7376fc90580db4d9e8dc.zst' on repo1
+2026-12-03 23:53:42.937 P00   INFO: check repo2 archive for WAL (primary)
+2026-12-03 23:53:42.942 P00   INFO: WAL segment 00000001000000000000000A successfully archived to '/pgbackrest/pg-pedidos/archive/logiandes/17-1/0000000100000000/00000001000000000000000A-7d95612c7ffda480556f7376fc90580db4d9e8dc.zst' on repo2
+2026-12-03 23:53:42.942 P00   INFO: check command end: completed successfully (856ms)
+
+## Respaldo completo en repo2  [pg-a]
+2026-12-03 23:53:48.546 P00   INFO: new backup label = 20261203-235346F
+2026-12-03 23:53:48.651 P00  ERROR: [039]: HTTP request failed with 403 (Forbidden):
+18:53:48.901 respaldo completo en repo2 en 5.7 s
+
+## pgbackrest verify en repo2 (sumas de comprobación de respaldos y WAL)  [pg-a]
+2026-12-03 23:53:53.104 P00   INFO: verify command begin 2.60.1: --exec-id=9750-d9d25c0e --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --process-max=2 --repo=2 --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/pgbackrest/pg-pedidos --repo2-path=/pgbackrest/pg-pedidos --repo1-s3-bucket=logiandes-catagna-pgbackrest-857145818011 --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=s3.us-east-2.amazonaws.com --repo2-s3-endpoint=localhost --repo2-s3-key=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-key-type=auto --repo2-s3-key-type=shared --repo1-s3-region=us-east-2 --repo2-s3-region=us-east-1 --repo1-s3-uri-style=host --repo2-s3-uri-style=path --repo2-storage-ca-file=/etc/logiandes/ca.crt --repo2-storage-port=9000 --repo1-type=s3 --repo2-type=s3 --stanza=logiandes --verbose
+2026-12-03 23:53:53.132 P00   WARN: backup '20261203-235346F' found in the repository but not in backup.info
+2026-12-03 23:53:56.814 P00   INFO: stanza: logiandes
+                                    status: ok
+                                      archiveId: 17-1, total WAL checked: 5, total valid WAL: 5
+                                        missing: 0, checksum invalid: 0, size invalid: 0, other: 0
+                                      backup: 20261203-235346F, status: valid, total files checked: 1283, total valid files: 1283
+                                        missing: 0, checksum invalid: 0, size invalid: 0, other: 0
+2026-12-03 23:53:56.814 P00   INFO: verify command end: completed successfully (3713ms)
+
+## pgbackrest info: ambos repositorios  [pg-a]
+stanza: logiandes
+    status: mixed
+        repo1: ok
+        repo2: error (no valid backups)
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (17): 000000010000000000000001/00000001000000000000000C
+
+        full backup: 20261203-224842F
+            timestamp start/stop: 2026-12-03 22:48:42+00 / 2026-12-03 22:48:43+00
+            wal start/stop: 000000010000000000000004 / 000000010000000000000005
+            database size: 29.9MB, database backup size: 29.9MB
+            repo1: backup size: 3.6MB
+
+## Segundo respaldo completo en repo2 (para tener algo que expirar)  [pg-a]
+2026-12-03 23:54:07.479 P00   INFO: new backup label = 20261203-235404F
+2026-12-03 23:54:07.587 P00  ERROR: [039]: HTTP request failed with 403 (Forbidden):
+
+## expire con la cuenta de respaldos (svc-pgbackrest, sin s3:DeleteObject): debe fallar  [pg-a]
+2026-12-03 23:54:10.934 P00  ERROR: [039]: repo2: HTTP request failed with 403 (Forbidden):
+                                    <Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>pgbackrest/pg-pedidos/backup/logiandes/20261203-235346F/backup.manifest</Key><BucketName>pg-backups</BucketName><R
+2026-12-03 23:54:10.934 P00  ERROR: [104]: expire command encountered 1 error(s), check the log file for details
+
+## expire con la unidad de expiración (svc-pgbackrest-expira): debe funcionar  [pg-a]
+2026-12-03 23:54:15.295 P00   INFO: expire command begin 2.60.1: --exec-id=10005-03543d62 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --repo1-cipher-pass=<redacted> --repo2-cipher-pass
+2026-12-03 23:54:15.568 P00   INFO: repo2: expire full backup 20261203-235346F
+2026-12-03 23:54:15.598 P00   INFO: repo2: remove expired backup 20261203-235346F
+2026-12-03 23:54:15.695 P00   INFO: repo2: 17-1 remove archive, start = 000000010000000000000008, stop = 00000001000000000000000D
+2026-12-03 23:54:15.704 P00   INFO: expire command end: completed successfully (412ms)
+    status: ok
+        full backup: 20261203-235404F
+
+## Capa 1 (MinIO SSE-KMS clave-respaldos) y capa 2 (pgBackRest aes-256-cbc): el objeto está cifrado aun para quien puede leerlo  [nodo-a-1]
+Name      : backup.info
+Encryption: SSE-KMS (arn:aws:kms:clave-respaldos)
+Name      : backup.info.copy
+Encryption: SSE-KMS (arn:aws:kms:clave-respaldos)
+primeros bytes (texto cifrado por pgBackRest):
+   S   a   l   t   e   d   _   _ 034 251 276   + 036   q   : 020
+   d   | 352 302 001  \b 032   e   S   \   ) 027   / 350   = 305
+ 313 254   S 266 272 274 340 247   X   g   F 231 353   )   [    
+
+## Restauración de prueba desde repo2 en el nodo aislado (svc-restauracion, solo lectura)  [pg-restauracion]
+2026-12-03 23:54:49.876 P00   INFO: repo2: restore backup set 20261203-235404F, recovery will start at 2026-12-03 23:54:04
+2026-12-03 23:54:55.234 P00   INFO: restore size = 35.5MB, file total = 1283
+2026-12-03 23:54:55.234 P00   INFO: restore command end: completed successfully (5406ms)
+tiempo de restauración desde MinIO: 6.7 s
+2026-12-03 23:54:55.833 UTC [6360] LOG:  consistent recovery state reached at 0/E000120
+2026-12-03 23:54:55.833 UTC [6360] LOG:  recovery stopping after reaching consistency
+2026-12-03 23:54:56.263 UTC [6360] LOG:  archive recovery complete
+18:55:00.359 Control antes del respaldo:  total | 60000 | 14956638.61 | b1d6d02598e1a1d2458f595dfa680be8 / estado | cancelado | 15024 / estado | en_ruta | 15040 / estado | entregado | 15152 / estado | registrado | 14784
+18:55:00.365 Control en la restauración: total | 60000 | 14956638.61 | b1d6d02598e1a1d2458f595dfa680be8 / estado | cancelado | 15024 / estado | en_ruta | 15040 / estado | entregado | 15152 / estado | registrado | 14784
+18:55:00.379 ¿Coinciden? True
+
+## La cuenta de restauración no puede escribir ni borrar en pg-backups  [pg-restauracion]
+2026-12-03 23:55:04.436 P00  ERROR: [087]: archive_mode must be enabled
+
+## Hallazgo: pgBackRest borra el puntero 'latest' al final de cada respaldo -> se permite DeleteObject SOLO en ese objeto  [minio1]
+Created policy `svc-pgbackrest` successfully.
+"ListarRepositorio"
+"LeerEscribirSinBorrar"
+"PunteroLatest"
+
+## Respaldo completo en repo2 con la política ajustada; expire con svc-pgbackrest sigue denegado  [pg-a]
+2026-12-03 23:56:11.536 P00   INFO: new backup label = 20261203-235609F
+2026-12-03 23:56:11.897 P00   INFO: full backup size = 35.5MB, file total = 1283
+2026-12-03 23:56:11.897 P00   INFO: backup command end: completed successfully (2732ms)
+2026-12-03 23:56:11.963 P00  ERROR: [039]: repo2: HTTP request failed with 403 (Forbidden):
+                                    <Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>pgbackrest/pg-pedidos/backup/logiandes/20261203-235404F/backup.manifest</Key><BucketName>pg-ba
+2026-12-03 23:56:11.964 P00  ERROR: [104]: expire command encountered 1 error(s), check the log file for details
+    status: ok
+        full backup: 20261203-235404F
+        full backup: 20261203-235609F
+
+## svc-pgbackrest sigue sin poder borrar otros objetos  [nodo-a-1]
+mc: <ERROR> Failed to remove `svc-pgbackrest/pg-backups/pruebas/semilla.txt`. Access Denied.

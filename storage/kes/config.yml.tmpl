@@ -1,0 +1,58 @@
+# KES - servidor de claves entre MinIO y Vault (LogiAndes, Tarea 4). Archivo /etc/kes/config.yml.
+# Plantilla sin valores sensibles. En el nodo, el script de despliegue reemplaza __IDENTIDAD_MINIO__ (hash del
+# certificado cliente de MinIO, público) y las credenciales AppRole __ROLE_ID__ / __SECRET_ID__
+# (generadas por Vault en el despliegue; el archivo final es 0600 y nunca sale del nodo).
+version: v1
+address: 0.0.0.0:7373
+
+admin:
+  identity: disabled   # sin identidad administradora: solo las políticas de abajo
+
+tls:
+  key:  /etc/kes/tls/servidor.key
+  cert: /etc/kes/tls/servidor.crt
+  auth: on                         # exige y verifica el certificado cliente (mTLS)...
+  ca:   /etc/kes/tls/ca.crt        # ...contra la CA del laboratorio
+
+policy:
+  minio:
+    allow:
+    - /v1/key/create/clave-*
+    - /v1/key/generate/clave-*
+    - /v1/key/decrypt/clave-*
+    - /v1/key/delete/clave-*
+    - /v1/key/describe/clave-*
+    - /v1/key/list/*
+    - /v1/status
+    - /v1/metrics
+    - /v1/api
+    identities:
+    - __IDENTIDAD_MINIO__
+
+cache:
+  expiry:
+    any: 5m0s
+    unused: 30s
+    offline: 0s      # sin caché fuera de línea: si Vault está sellado, KES deja de servir claves
+
+log:
+  error: on
+  audit: on
+
+keystore:
+  vault:
+    endpoint: https://127.0.0.1:8200
+    engine: kv
+    version: v1
+    prefix: kes
+    transit:
+      engine: transit
+      key: kes-raiz
+    approle:
+      engine: approle
+      id: __ROLE_ID__
+      secret: __SECRET_ID__
+    tls:
+      ca: /etc/kes/tls/ca.crt
+    status:
+      ping: 10s

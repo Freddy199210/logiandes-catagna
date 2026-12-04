@@ -53,6 +53,21 @@ output "ca_datos_pem" {
   value       = module.datos.ca_pem
 }
 
+output "almacen_minio" {
+  description = "Nodos MinIO (Tarea 4)."
+  value       = module.almacen.minio
+}
+
+output "almacen_kms" {
+  description = "Nodo de claves Vault + KES (Tarea 4)."
+  value       = module.almacen.kms
+}
+
+output "prefijo_ssm_almacen" {
+  description = "Prefijo de Parameter Store del almacenamiento."
+  value       = module.almacen.prefijo_ssm
+}
+
 output "salida_temporal" {
   description = "Indica si la salida temporal de aprovisionamiento está activa (debe ser false al terminar)."
   value       = var.salida_temporal

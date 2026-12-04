@@ -68,7 +68,7 @@ data "aws_iam_policy_document" "restauracion" {
   statement {
     sid       = "ClaveDelRepositorio"
     actions   = ["ssm:GetParameter"]
-    resources = [aws_ssm_parameter.secreto["pgbackrest/cifrado"].arn]
+    resources = [aws_ssm_parameter.secreto["pgbackrest/cifrado"].arn, aws_ssm_parameter.tls_ca.arn]
   }
 }
 

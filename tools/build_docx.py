@@ -420,6 +420,16 @@ CARATULA_T3 = {
 }
 
 
+CARATULA_T4 = {
+    "tarea": "TAREA 4",
+    "titulo": "Almacenamiento de objetos de LogiAndes: cifrado, gestión de claves y control de acceso de mínimo privilegio",
+    "curso": " Arquitectura de Soluciones en la Nube",
+    "semana": "Semana 2 | Entregable 4 del proyecto integrador",
+    "organizacion": " LogiAndes (caso del curso)",
+    "fecha": " 3 de diciembre de 2026",
+}
+
+
 def construir_informe(plantilla: Path, salida: Path, repo: str, md_ruta: Path, caratula: dict):
     """Informe autocontenido: carátula + Markdown (los anexos van dentro del propio Markdown)."""
     CARATULA.update(caratula)
@@ -505,7 +515,9 @@ if __name__ == "__main__":
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--entregable", type=int, default=1, help="1: documento de arquitectura; 2: informe de la Tarea 2")
     a = ap.parse_args()
-    if a.entregable == 3:
+    if a.entregable == 4:
+        construir_informe(a.plantilla, a.salida.resolve(), a.repo + " (etiqueta entregable-4)", DOCS / "informe-tarea4.md", CARATULA_T4)
+    elif a.entregable == 3:
         construir_informe(a.plantilla, a.salida.resolve(), a.repo + " (etiqueta entregable-3)", DOCS / "informe-tarea3.md", CARATULA_T3)
     elif a.entregable == 2:
         construir_informe(a.plantilla, a.salida.resolve(), a.repo + " (etiqueta entregable-2)", DOCS / "informe-tarea2.md", CARATULA_T2)
